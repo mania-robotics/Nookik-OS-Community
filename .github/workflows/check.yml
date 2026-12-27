@@ -1,0 +1,108 @@
+name: Source checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  host:
+    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tools/release_check.py
+      - run: python3 tools/inventory.py --check
+      - run: python3 tools/source_candidate.py
+      - run: sh tools/check.sh
+      - run: sh tools/desktop.sh stroke tickle > "$RUNNER_TEMP/face.ppm"
+  mini:
+    needs: host
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2
+        with:
+          version: "1.6.0"
+      - name: Install ESP32 core and pinned board driver
+        shell: bash
+        run: |
+          set -euo pipefail
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.12
+          src="$RUNNER_TEMP/vendor"
+          git init -q "$src"
+          git -C "$src" fetch --depth 1 https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.75.git 54816190c194c3a9cf612f85063899c89b18a776
+          git -C "$src" checkout FETCH_HEAD -- examples/arduino
+          mkdir -p "$HOME/Arduino/libraries"
+          driver="$src/examples/arduino/libraries/GFX_Library_for_Arduino"
+          grep -Eq '^version=1[.]6[.]4[[:space:]]*$' "$driver/library.properties"
+          cmp "$driver/license.txt" LICENSES/Arduino-GFX.txt
+          cp -R "$driver" "$HOME/Arduino/libraries/"
+          test -f "$HOME/Arduino/libraries/GFX_Library_for_Arduino/src/Arduino_GFX_Library.h"
+      - name: Compile on disposable runner
+        run: sh tools/build.sh
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            export PATH="$(brew --prefix openssl@3)/bin:$PATH"
+          elif [[ "$RUNNER_OS" == Windows ]]; then
+            for dir in "/c/Program Files/OpenSSL-Win64/bin" "/c/Program Files/Git/usr/bin" "/c/msys64/usr/bin" "/c/Program Files/OpenSSL/bin"; do
+              if [[ -x "$dir/openssl.exe" ]] && "$dir/openssl.exe" version | grep -q '^OpenSSL 3[.]'; then
+                export PATH="$dir:$PATH"
+                break
+              fi
+            done
+          fi
+          python -c "import subprocess; print(subprocess.check_output(['openssl','version'], text=True))"
+          python -m pip install --only-binary=:all: --require-hashes -r tools/installer-requirements.txt
+          python -B tools/mini.py test
+          python -B tests/installer_gui.py
+      - name: Install Go from a verified archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$RUNNER_OS-$RUNNER_ARCH" in
+            macOS-X64) file=go1.27.5.darwin-amd64.tar.gz; sha=830cfc7aa9cac957f03908131bee2a0e0e5d5b22f1596e2b5dcdd8740e1ee597 ;;
+            macOS-ARM64) file=go1.27.5.darwin-arm64.tar.gz; sha=fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0 ;;
+            Linux-X64) file=go1.27.5.linux-amd64.tar.gz; sha=174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91 ;;
+            Linux-ARM64) file=go1.27.5.linux-arm64.tar.gz; sha=6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb ;;
+            Windows-X64) file=go1.27.5.windows-amd64.zip; sha=d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847 ;;
+            Windows-ARM64) file=go1.27.5.windows-arm64.zip; sha=b7e41817ec8dac63a69df507c489b0ea4d958e7fd14fd16e2cf3656b14abf2ef ;;
+            *) exit 1 ;;
+          esac
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 --proto '=https' --proto-redir '=https' "https://go.dev/dl/$file" -o "$file"
+          python -c 'import hashlib,sys;sys.exit(hashlib.file_digest(open(sys.argv[1],"rb"),"sha256").hexdigest()!=sys.argv[2])' "$file" "$sha"
+          mkdir go-toolchain
+          if [[ "$file" == *.zip ]]; then
+            python -m zipfile -e "$file" go-toolchain
+            cygpath -w "$PWD/go-toolchain/go/bin" >> "$GITHUB_PATH"
+          else
+            tar -xzf "$file" -C go-toolchain
+            echo "$PWD/go-toolchain/go/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Standalone 1.1.4 backup and installation simulation
+        env:
+          GOTOOLCHAIN: local
+        run: python tools/standalone/test_desktop.py

@@ -1,0 +1,16 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nookik Installer · Mini</title><link rel="stylesheet" href="/app.css">
+<header><b>Nookik<span>.</span></b><small>INSTALLER 1.1.4</small><button id="exit">Beenden</button></header>
+<main><aside><small>MINI &nbsp; / &nbsp; M02</small><h1>Dein Nookik<br>ist gleich bereit<span>.</span></h1>
+<p id="edition"></p><ol><li>Gerät auswählen<li>Sicherung erstellen<li>Firmware installieren</ol>
+<p>Nur für das Waveshare ESP32-S3-Touch-AMOLED-1.75 Standard mit 16 MB. Bei aktiviertem Secure Boot oder Flash-Verschlüsselung hier stoppen.</p></aside>
+<section><small id="count"></small><h2 id="title">Installer startet …</h2><p id="hint" role="status"></p><progress hidden></progress>
+<div id="setup" hidden><label>USB-Anschluss<select id="port"></select></label>
+<label class="row"><input type="checkbox" id="model">Ich habe das Modell M02 auf der Platine geprüft.</label>
+<button id="prepare">Mini auslesen →</button></div><div hidden id="protect"><label>Passwort für die Sicherung<input id="pw" type="password" maxlength="256" placeholder="Mindestens 12 Zeichen" autocomplete="new-password"></label>
+<label>Passwort wiederholen<input id="repeat" type="password" maxlength="256" autocomplete="new-password"></label>
+<p id="warning" role="alert"></p><button id="save">Sicherung verschlüsseln</button><button id="discard">Abbrechen</button></div>
+<p id="file"></p><div hidden id="approval"><button id="yes">Jetzt installieren</button><button id="no">Abbrechen</button></div>
+<button hidden id="scan">Erneut suchen</button></section></main>
+<footer>Lokale USB-Installation &nbsp; · &nbsp; Nookik 4.4.0 &nbsp; · &nbsp; Das Backup bleibt auf deinem Computer.</footer>
+<script src="/app.js"></script></html>

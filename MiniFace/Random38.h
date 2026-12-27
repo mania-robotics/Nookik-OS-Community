@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+// Called after the paired-device check, on the display thread.
+int randomSettings38(const char* args,char* out){
+ if(!storageOK)return 409;
+ const auto& pack=MiniSkills::pack;
+ auto revision=[&](){
+   char r[70];
+   snprintf(r,sizeof r,"%u-%u-%u-%u-%u-%u",pack.rev,pack.mask,unsigned(displayCycle.mask),MiniSkills::rotate,unsigned(displayCycle.seconds),unsigned(displayCycle.enabled));
+   return String(r);
+ };
+ if(strcmp(args,"state")){
+   const char* p=args;
+   unsigned mask,extra,seconds,enabled;
+   if(!SkillPack::number(p,mask,2,'/')||!SkillPack::number(p,extra,3,'/')||
+      !SkillPack::number(p,seconds,3,'/')||!SkillPack::number(p,enabled,1,'/')||
+      !(mask&1)||mask>63||extra>511||seconds<5||seconds>120||seconds%5||enabled>1)return 400;
+   if(revision()!=p||(extra&~pack.mask)||Net::ota)return 409;
+   if(page&&!(page==18&&UI::Play::automatic)&&!(page==23&&MiniSkills::passive)&&!(page==34&&UI::News35::passive))return 409;
+   if((mask!=displayCycle.mask&&!prefs.putUChar("skillMask",mask))||
+      (extra!=MiniSkills::rotate&&!prefs.putUShort("rotation22",extra))||
+      (seconds!=displayCycle.seconds&&!prefs.putUChar("skillSecs",seconds))||
+      (enabled!=displayCycle.enabled&&!prefs.putBool("random",enabled)))return 409;
+   if(page==18)UI::Play::close(false);
+   if(page==23||page==34){MiniSkills::passive=false;UI::News35::passive=false;page=0;screen.fillScreen(0);}
+   MiniSkills::rotate=extra;
+   displayCycle.configure(mask,seconds);
+   displayCycle.enabled=enabled;
+ }
+ String timer=(pack.mask&8)?String(pack.text[0]):String("");
+ timer.replace("\\","\\\\");timer.replace("\"","\\\"");
+ snprintf(out,400,"{\"mask\":%u,\"extra\":%u,\"installed\":%u,\"seconds\":%u,\"enabled\":%u,\"timer\":\"%s\",\"rev\":\"%s\"}",
+ unsigned(displayCycle.mask),MiniSkills::rotate,pack.mask,unsigned(displayCycle.seconds),unsigned(displayCycle.enabled),timer.c_str(),revision().c_str());
+ return 200;
+}

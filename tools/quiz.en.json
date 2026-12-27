@@ -1,0 +1,402 @@
+[
+ [
+  "Geography",
+  "Which capital is on the\nDanube?",
+  [
+   "Warsaw",
+   "Prague",
+   "Vienna"
+  ],
+  2
+ ],
+ [
+  "Biology",
+  "Which organ makes\ninsulin?",
+  [
+   "Liver",
+   "Pancreas",
+   "Spleen"
+  ],
+  1
+ ],
+ [
+  "History",
+  "When did the Berlin Wall\nfall?",
+  [
+   "1989",
+   "1991",
+   "1985"
+  ],
+  0
+ ],
+ [
+  "Technology",
+  "What is measured in\nhertz?",
+  [
+   "Power",
+   "Voltage",
+   "Frequency"
+  ],
+  2
+ ],
+ [
+  "Politics",
+  "Who elects the German\nchancellor?",
+  [
+   "Bundesrat",
+   "Bundestag",
+   "Federal Convention"
+  ],
+  1
+ ],
+ [
+  "Nature",
+  "Which gas do plants\nabsorb during\nphotosynthesis?",
+  [
+   "Carbon dioxide",
+   "Helium",
+   "Hydrogen"
+  ],
+  0
+ ],
+ [
+  "Culture",
+  "Who wrote the novel\nTschick?",
+  [
+   "Erich Kästner",
+   "Wolfgang Herrndorf",
+   "Cornelia Funke"
+  ],
+  1
+ ],
+ [
+  "Sports",
+  "How many volleyball\nplayers per team are on\ncourt?",
+  [
+   "Seven",
+   "Six",
+   "Five"
+  ],
+  1
+ ],
+ [
+  "Space",
+  "Which planet orbits the\nSun fastest?",
+  [
+   "Venus",
+   "Mercury",
+   "Mars"
+  ],
+  1
+ ],
+ [
+  "Everyday",
+  "What does inflation\nmean?",
+  [
+   "Rising interest rates",
+   "Falling prices",
+   "General rise in prices"
+  ],
+  2
+ ],
+ [
+  "Geography",
+  "Which country borders\nPortugal?",
+  [
+   "Spain",
+   "France",
+   "Italy"
+  ],
+  0
+ ],
+ [
+  "Biology",
+  "Where in the lungs does\ngas exchange occur?",
+  [
+   "Larynx",
+   "Windpipe",
+   "Alveoli"
+  ],
+  2
+ ],
+ [
+  "History",
+  "Where did the Industrial\nRevolution begin?",
+  [
+   "Germany",
+   "France",
+   "Great Britain"
+  ],
+  2
+ ],
+ [
+  "Technology",
+  "What does a QR code\nstore directly?",
+  [
+   "Electric charge",
+   "Digital data",
+   "Radio waves"
+  ],
+  1
+ ],
+ [
+  "Politics",
+  "What is the German\nconstitution called?",
+  [
+   "State Treaty",
+   "Federal Order",
+   "Basic Law"
+  ],
+  2
+ ],
+ [
+  "Nature",
+  "What measures the size\nof an earthquake?",
+  [
+   "Air pressure",
+   "Magnitude",
+   "Latitude"
+  ],
+  1
+ ],
+ [
+  "Culture",
+  "Who painted the Mona\nLisa?",
+  [
+   "Pablo Picasso",
+   "Claude Monet",
+   "Leonardo da Vinci"
+  ],
+  2
+ ],
+ [
+  "Sports",
+  "How long is a marathon,\nroughly?",
+  [
+   "52 km",
+   "32 km",
+   "42 km"
+  ],
+  2
+ ],
+ [
+  "Space",
+  "What keeps the Moon in\norbit around Earth?",
+  [
+   "Gravity",
+   "Friction",
+   "Magnetism"
+  ],
+  0
+ ],
+ [
+  "Everyday",
+  "Which unit shows\nelectricity use on a\nbill?",
+  [
+   "Volts",
+   "Kilowatt-hours",
+   "Amperes"
+  ],
+  1
+ ],
+ [
+  "Geography",
+  "Which sea does the Nile\nflow into?",
+  [
+   "Mediterranean Sea",
+   "Red Sea",
+   "Black Sea"
+  ],
+  0
+ ],
+ [
+  "Biology",
+  "What carries oxygen in\nblood?",
+  [
+   "Adrenaline",
+   "Insulin",
+   "Haemoglobin"
+  ],
+  2
+ ],
+ [
+  "History",
+  "When did World War I\nbegin?",
+  [
+   "1914",
+   "1918",
+   "1939"
+  ],
+  0
+ ],
+ [
+  "Technology",
+  "What is the unit of\nelectric voltage?",
+  [
+   "Volt",
+   "Watt",
+   "Ohm"
+  ],
+  0
+ ],
+ [
+  "Politics",
+  "Which branch of\ngovernment includes the\ncourts?",
+  [
+   "Legislative",
+   "Executive",
+   "Judicial"
+  ],
+  2
+ ],
+ [
+  "Nature",
+  "What is the change from\nwater vapour to liquid\ncalled?",
+  [
+   "Evaporation",
+   "Condensation",
+   "Sublimation"
+  ],
+  1
+ ],
+ [
+  "Culture",
+  "Who wrote Romeo and\nJuliet?",
+  [
+   "Schiller",
+   "Shakespeare",
+   "Goethe"
+  ],
+  1
+ ],
+ [
+  "Sports",
+  "Which sport features a\nslam dunk?",
+  [
+   "Volleyball",
+   "Handball",
+   "Basketball"
+  ],
+  2
+ ],
+ [
+  "Space",
+  "How long does sunlight\ntake to reach Earth?",
+  [
+   "8 minutes",
+   "8 seconds",
+   "8 hours"
+  ],
+  0
+ ],
+ [
+  "Everyday",
+  "What does net pay mean?",
+  [
+   "Before deductions",
+   "After deductions",
+   "Bonuses only"
+  ],
+  1
+ ],
+ [
+  "Geography",
+  "Which city spans two\ncontinents?",
+  [
+   "Rome",
+   "Athens",
+   "Istanbul"
+  ],
+  2
+ ],
+ [
+  "Biology",
+  "What carries genetic\ninformation in a cell?",
+  [
+   "Starch",
+   "DNA",
+   "Fat"
+  ],
+  1
+ ],
+ [
+  "History",
+  "When did Germany\nintroduce euro cash?",
+  [
+   "2002",
+   "1999",
+   "2005"
+  ],
+  0
+ ],
+ [
+  "Technology",
+  "Which is an operating\nsystem?",
+  [
+   "Linux",
+   "Firefox",
+   "Bluetooth"
+  ],
+  0
+ ],
+ [
+  "Politics",
+  "Where is the\nInternational Court of\nJustice?",
+  [
+   "The Hague",
+   "Geneva",
+   "Brussels"
+  ],
+  0
+ ],
+ [
+  "Nature",
+  "Which gas makes up most\nof the air?",
+  [
+   "Oxygen",
+   "Nitrogen",
+   "Carbon dioxide"
+  ],
+  1
+ ],
+ [
+  "Culture",
+  "Which instrument usually\nhas 88 keys?",
+  [
+   "Piano",
+   "Accordion",
+   "Harpsichord"
+  ],
+  0
+ ],
+ [
+  "Sports",
+  "How many rings are in\nthe Olympic symbol?",
+  [
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  0
+ ],
+ [
+  "Space",
+  "What causes the seasons\non Earth?",
+  [
+   "Distance from the Sun",
+   "Tilt of Earth's axis",
+   "Phases of the Moon"
+  ],
+  1
+ ],
+ [
+  "Everyday",
+  "What is interest on a\nloan?",
+  [
+   "Cost of borrowing",
+   "Principal repayment",
+   "Account balance"
+  ],
+  0
+ ]
+]

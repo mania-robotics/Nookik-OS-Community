@@ -1,0 +1,3239 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "firmware",
+      "name": "Nookik OS",
+      "version": "4.4.3",
+      "bom-ref": "nookik-os"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "input:esp32",
+      "name": "esp32",
+      "description": "Arduino build input. 3.3.12. Header evidence: LGPL notice (40), unclassified (80), Apache-2.0 (10), MIT notice (1)",
+      "version": "3.3.12"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:esp32s3",
+      "name": "esp32s3",
+      "description": "Arduino build input. 3.3.12. Header evidence: unclassified (1)",
+      "version": "3.3.12"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:GFX_Library_for_Arduino",
+      "name": "GFX_Library_for_Arduino",
+      "description": "Arduino build input. 1.6.4. Header evidence: unclassified (208)",
+      "version": "1.6.4"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:SPI",
+      "name": "SPI",
+      "description": "Arduino build input. 3.3.12. Header evidence: LGPL notice (2)",
+      "version": "3.3.12"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:Wire",
+      "name": "Wire",
+      "description": "Arduino build input. 3.3.12. Header evidence: LGPL notice (2)",
+      "version": "3.3.12"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:ESP_I2S",
+      "name": "ESP_I2S",
+      "description": "Arduino build input. 3.3.12. Header evidence: unclassified (3)",
+      "version": "3.3.12"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:Preferences",
+      "name": "Preferences",
+      "description": "Arduino build input. 3.3.12. Header evidence: unclassified (2)",
+      "version": "3.3.12"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:WiFi",
+      "name": "WiFi",
+      "description": "Arduino build input. 3.3.12. Header evidence: LGPL notice (13), unclassified (3), Apache-2.0 (2)",
+      "version": "3.3.12"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:Network",
+      "name": "Network",
+      "description": "Arduino build input. 3.3.12. Header evidence: LGPL notice (5), Apache-2.0 (7), MIT notice (1)",
+      "version": "3.3.12"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:ArduinoOTA",
+      "name": "ArduinoOTA",
+      "description": "Arduino build input. 3.3.12. Header evidence: unclassified (2)",
+      "version": "3.3.12"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:Update",
+      "name": "Update",
+      "description": "Arduino build input. 3.3.12. Header evidence: Apache-2.0 (6), unclassified (2)",
+      "version": "3.3.12"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:ESPmDNS",
+      "name": "ESPmDNS",
+      "description": "Arduino build input. 3.3.12. Header evidence: MIT notice (2)",
+      "version": "3.3.12"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:Hash",
+      "name": "Hash",
+      "description": "Arduino build input. 3.3.12. Header evidence: unclassified (8)",
+      "version": "3.3.12"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:core.a",
+      "name": "core.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libapp_update.a",
+      "name": "libapp_update.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libbootloader_support.a",
+      "name": "libbootloader_support.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (20)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libbt.a",
+      "name": "libbt.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (190), unclassified (78), Unlicense OR CC0-1.0 (8), BSD notice (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libbtbb.a",
+      "name": "libbtbb.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libbtdm_app.a",
+      "name": "libbtdm_app.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libc.a",
+      "name": "libc.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libchmorgan__esp-libhelix-mp3.a",
+      "name": "libchmorgan__esp-libhelix-mp3.a",
+      "description": "Map reference only. 1.0.3. Header evidence: unclassified (4)",
+      "version": "1.0.3"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libcoexist.a",
+      "name": "libcoexist.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libcore.a",
+      "name": "libcore.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libcxx.a",
+      "name": "libcxx.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libefuse.a",
+      "name": "libefuse.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (4)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp-tls.a",
+      "name": "libesp-tls.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (8)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_app_format.a",
+      "name": "libesp_app_format.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_coex.a",
+      "name": "libesp_coex.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (6)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_common.a",
+      "name": "libesp_common.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (10)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_driver_gpio.a",
+      "name": "libesp_driver_gpio.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (8)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_driver_i2c.a",
+      "name": "libesp_driver_i2c.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (4)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_driver_i2s.a",
+      "name": "libesp_driver_i2s.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (13)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_driver_rmt.a",
+      "name": "libesp_driver_rmt.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (6)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_driver_spi.a",
+      "name": "libesp_driver_spi.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (8)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_driver_tsens.a",
+      "name": "libesp_driver_tsens.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (2)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_driver_uart.a",
+      "name": "libesp_driver_uart.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (7)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_driver_usb_serial_jtag.a",
+      "name": "libesp_driver_usb_serial_jtag.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (4)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_eth.a",
+      "name": "libesp_eth.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (14)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_event.a",
+      "name": "libesp_event.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (3)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_http_client.a",
+      "name": "libesp_http_client.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_http_server.a",
+      "name": "libesp_http_server.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_https_ota.a",
+      "name": "libesp_https_ota.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_https_server.a",
+      "name": "libesp_https_server.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_hw_support.a",
+      "name": "libesp_hw_support.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (111)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_lcd.a",
+      "name": "libesp_lcd.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (16)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_mm.a",
+      "name": "libesp_mm.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (6)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_netif.a",
+      "name": "libesp_netif.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (11)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_partition.a",
+      "name": "libesp_partition.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (2)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_phy.a",
+      "name": "libesp_phy.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (7)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_pm.a",
+      "name": "libesp_pm.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (10)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_psram.a",
+      "name": "libesp_psram.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (7)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_ringbuf.a",
+      "name": "libesp_ringbuf.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_rom.a",
+      "name": "libesp_rom.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (40), unclassified (3), BSD-3-Clause (5)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_security.a",
+      "name": "libesp_security.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (2)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_system.a",
+      "name": "libesp_system.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (32)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_timer.a",
+      "name": "libesp_timer.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (2)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_vfs_console.a",
+      "name": "libesp_vfs_console.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (3)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libesp_wifi.a",
+      "name": "libesp_wifi.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (24)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libespcoredump.a",
+      "name": "libespcoredump.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (3)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libespnow.a",
+      "name": "libespnow.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libespressif__cjson.a",
+      "name": "libespressif__cjson.a",
+      "description": "Map reference only. 1.7.19~2. Header evidence: MIT notice (3), unclassified (20)",
+      "version": "1.7.19~2"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libespressif__esp_diagnostics.a",
+      "name": "libespressif__esp_diagnostics.a",
+      "description": "Map reference only. 1.3.4. Header evidence: Apache-2.0 (5)",
+      "version": "1.3.4"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libespressif__mdns.a",
+      "name": "libespressif__mdns.a",
+      "description": "Map reference only. 1.13.1. Header evidence: Apache-2.0 (2)",
+      "version": "1.13.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libespressif__network_provisioning.a",
+      "name": "libespressif__network_provisioning.a",
+      "description": "Map reference only. 1.0.2. Header evidence: Apache-2.0 (6)",
+      "version": "1.0.2"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libfreertos.a",
+      "name": "libfreertos.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (6), MIT (20)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libgcc.a",
+      "name": "libgcc.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libhal.a",
+      "name": "libhal.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (214), unclassified (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libheap.a",
+      "name": "libheap.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (7), BSD-3-Clause (3)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libhttp_parser.a",
+      "name": "libhttp_parser.a",
+      "description": "Map reference only. IDF bundle. Header evidence: MIT notice (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:liblog.a",
+      "name": "liblog.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (20)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:liblwip.a",
+      "name": "liblwip.a",
+      "description": "Map reference only. IDF bundle. Header evidence: BSD notice (155), unclassified (11), Apache-2.0 (17), BSD-3-Clause (6)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libm.a",
+      "name": "libm.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libmbedcrypto.a",
+      "name": "libmbedcrypto.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libmbedtls.a",
+      "name": "libmbedtls.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (38), Apache-2.0 OR GPL-2.0-or-later (163), unclassified (15)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libmbedtls_2.a",
+      "name": "libmbedtls_2.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libmbedx509.a",
+      "name": "libmbedx509.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libmesh.a",
+      "name": "libmesh.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libnet80211.a",
+      "name": "libnet80211.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libnewlib.a",
+      "name": "libnewlib.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (26), BSD-2-Clause-FreeBSD AND Apache-2.0 (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libnvs_flash.a",
+      "name": "libnvs_flash.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (3), unclassified (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libnvs_sec_provider.a",
+      "name": "libnvs_sec_provider.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (2)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libphy.a",
+      "name": "libphy.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libpp.a",
+      "name": "libpp.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libprotobuf-c.a",
+      "name": "libprotobuf-c.a",
+      "description": "Map reference only. IDF bundle. Header evidence: BSD notice (14), unclassified (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libprotocomm.a",
+      "name": "libprotocomm.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (7), unclassified (7)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libpthread.a",
+      "name": "libpthread.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libsmartconfig.a",
+      "name": "libsmartconfig.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libsoc.a",
+      "name": "libsoc.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (166), unclassified (8)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libspi_flash.a",
+      "name": "libspi_flash.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (19), unclassified (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libstdc++.a",
+      "name": "libstdc++.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libtcp_transport.a",
+      "name": "libtcp_transport.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (4), unclassified (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libvfs.a",
+      "name": "libvfs.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (8), unclassified (1)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libwpa_supplicant.a",
+      "name": "libwpa_supplicant.a",
+      "description": "Map reference only. IDF bundle. Header evidence: GPL notice (3), unclassified (1), Apache-2.0 (10)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libxt_hal.a",
+      "name": "libxt_hal.a",
+      "description": "Map reference only. toolchain/core. Header evidence: no local source headers"
+    },
+    {
+      "type": "library",
+      "bom-ref": "input:libxtensa.a",
+      "name": "libxtensa.a",
+      "description": "Map reference only. IDF bundle. Header evidence: Apache-2.0 (12), unclassified (5), MIT (4), MIT notice (26)",
+      "version": "5.5.5"
+    },
+    {
+      "type": "framework",
+      "bom-ref": "sdk",
+      "name": "ESP-IDF",
+      "description": "M02 reference SDK b774170ff46",
+      "version": "5.5.5"
+    },
+    {
+      "type": "application",
+      "bom-ref": "cli",
+      "name": "arduino-cli",
+      "description": "CI compiler frontend",
+      "version": "1.6.0"
+    },
+    {
+      "type": "application",
+      "bom-ref": "ci:actions/checkout",
+      "name": "actions/checkout",
+      "description": "GitHub Action",
+      "version": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    {
+      "type": "application",
+      "bom-ref": "ci:arduino/setup-arduino-cli",
+      "name": "arduino/setup-arduino-cli",
+      "description": "GitHub Action",
+      "version": "b3cda96fddef6af6c56b4c5efb5c47e2357935db"
+    },
+    {
+      "type": "application",
+      "bom-ref": "ci:actions/setup-python",
+      "name": "actions/setup-python",
+      "description": "GitHub Action",
+      "version": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:.gitattributes",
+      "name": ".gitattributes",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:.github/CODE_OF_CONDUCT.md",
+      "name": ".github/CODE_OF_CONDUCT.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd8aa12a959eaf73f029fe7a5d04bb446a2a35821b598a2601ca2de141baf19e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:.github/ISSUE_TEMPLATE/bug.md",
+      "name": ".github/ISSUE_TEMPLATE/bug.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2471b7fb9056947914190a345d4fe4710a276912b5093ea38bb77451050c8981"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:.github/ISSUE_TEMPLATE/feature.md",
+      "name": ".github/ISSUE_TEMPLATE/feature.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2824505ec75a40141be83868f74200e701bfbb6b2423bee62fb486e3d8521727"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:.github/dependabot.yml",
+      "name": ".github/dependabot.yml",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "496620c2bece95fb98219560a7139467912fdfa23f053e500806333eb063b285"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:.github/pull_request_template.md",
+      "name": ".github/pull_request_template.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f5e6fbe902c88432fe65a40e0213dfad4b54fc57914e8bb0facdd918cb761f7c"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:.github/workflows/check.yml",
+      "name": ".github/workflows/check.yml",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "693a6810dca7df7f017465fe3d796caea96f918bcf4d0700ea987469e7ff74f1"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:.gitignore",
+      "name": ".gitignore",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5126272d86159c8e4dac8f9348807bd75939df314809a733b8385ce29475e01a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:CHANGELOG.md",
+      "name": "CHANGELOG.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "190bfd3872aadf8751c8ef07358e711076e870ba91becafdb37993252c5707aa"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:CONTRIBUTING.md",
+      "name": "CONTRIBUTING.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6ebd6a55793cb6cc4be2d8dc138a067956669a4d6be099276d9159b997e79c2e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:LICENSE",
+      "name": "LICENSE",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:LICENSES/Arduino-ESP32-3.3.12.txt",
+      "name": "LICENSES/Arduino-ESP32-3.3.12.txt",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "62e54861b30e953735dc187f036917c588665dbe3c5dd88449e34317608bbf5e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:LICENSES/Arduino-GFX.txt",
+      "name": "LICENSES/Arduino-GFX.txt",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3e7bede50526352926c2283e640f2823d9f9f2165d1852044c4fb1bbac283106"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:LICENSES/ESP-IDF-5.5.5.txt",
+      "name": "LICENSES/ESP-IDF-5.5.5.txt",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:LICENSES/LICENSE-ES8311.txt",
+      "name": "LICENSES/LICENSE-ES8311.txt",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:LICENSES/LICENSE-Vera.txt",
+      "name": "LICENSES/LICENSE-Vera.txt",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3361d054759a2fc686a2c058be82deaf9c2e6fe549be9004d7935a6c1736315d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:LICENSES/age@v1.4.0.txt",
+      "name": "LICENSES/age@v1.4.0.txt",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c5d65279d02955c0fc2294ae417c3add650d228f4f5c82bd6d531fc26c89cd96"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:LICENSES/crypto@v0.62.0.txt",
+      "name": "LICENSES/crypto@v0.62.0.txt",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:LICENSES/esptool-5.3.1.txt",
+      "name": "LICENSES/esptool-5.3.1.txt",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:LICENSES/hpke@v0.4.0.txt",
+      "name": "LICENSES/hpke@v0.4.0.txt",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:LICENSES/sys@v0.51.0.txt",
+      "name": "LICENSES/sys@v0.51.0.txt",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/BoardM02.h",
+      "name": "MiniFace/BoardM02.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "25d72b3aa533197b19099539fda342456650f8240a1af9e708f25ecb2ab70167"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/Bulletin36.h",
+      "name": "MiniFace/Bulletin36.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fcbd5292196f17e33f6e0619708b46f0b8e9383c33b6d5e3e04c1d39c7e8e046"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/Clips31.h",
+      "name": "MiniFace/Clips31.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "45e8034320c83420bd59fd55a6918191a6ae22b4b62d00fc0f1c4183cdd199f5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/ClockFace.h",
+      "name": "MiniFace/ClockFace.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "abe9a550a02e6874715f3b6370ec251c3cdbfb054d1039cdb113477afdca3d5d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/Companion.h",
+      "name": "MiniFace/Companion.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4d7e0824be7840afff8b491758b3e6354e3e2cd152c1bdbce00a0b01dd035811"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/DayMenu31.h",
+      "name": "MiniFace/DayMenu31.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c97efd4cca2fad6bd49e69e64ff1279d0ad6bdd8a3b71d085d0a66f64bcb8ac0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/DeviceTalk.h",
+      "name": "MiniFace/DeviceTalk.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "300cf211a550cc7564591a7a043e33f3d8fd9e6f068b16644b2440d760f33665"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/Dialog.h",
+      "name": "MiniFace/Dialog.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "57b079bf7193e94fe0093bfb68755f225801044501c42dfb533939f37f2a67a3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/FeelingTiles39.h",
+      "name": "MiniFace/FeelingTiles39.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f836a0d81bf5b7d5ea0e2c800e690be6f41bb32806d27a9d409ebb304fbbd0b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/GameDisplay22.h",
+      "name": "MiniFace/GameDisplay22.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "08b3d0666d6d5dd83ac404f17e4b3de54644d33d0c5e5e25d4eb0796f605b7cd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/LanguageSync.h",
+      "name": "MiniFace/LanguageSync.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cb2b3997483ec743b2b17d66b1af3234bf00efba6c1672d436db8ecdd649f455"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/LocalBehavior.h",
+      "name": "MiniFace/LocalBehavior.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "60984a5c51a0b4d51b72f87752c22f71f6cb0fd5d40a823872f433e45af26ae7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/MenuFont.h",
+      "name": "MiniFace/MenuFont.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "988a1d4d38cfc4d6b8b8bb3774d5053317a3a91721d96092cb8b0ba2cb5e68ef"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/MiniDisplay.h",
+      "name": "MiniFace/MiniDisplay.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fcc490996581a87964002848b222ba0492d2351f5dcd13edeb5683c1b2dde40e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/MiniFace.ino",
+      "name": "MiniFace/MiniFace.ino",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f8b597fdf0992136c3fbcef4b99918ab50fc0539045ee9db739b123619cd0804"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/MiniSkillUI.h",
+      "name": "MiniFace/MiniSkillUI.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "872d77b3a0fd89a7cda4de5db47af3ec45188b4840a3853c4b8a1dbbca74283c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/MiniSkills.h",
+      "name": "MiniFace/MiniSkills.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0e30424b82db271fb1f4966dcf79933c3bd92d39d6406432554746d8beb056c5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/MomentAPI.h",
+      "name": "MiniFace/MomentAPI.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d9411e93b9084b76ef744e72d2d82bfe134647cce1b087192659304b596bbf59"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/NetworkMenu.h",
+      "name": "MiniFace/NetworkMenu.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fe7f985b26bf5f84387cffa6b3a5a5ef1facd27c1c973cf962354c3672c391ab"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/News35.h",
+      "name": "MiniFace/News35.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "805815a57387c8f6088e7df55451d6c1fa0d9e55f5c514ed2abda5f6e2832ff6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/Pack42.h",
+      "name": "MiniFace/Pack42.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "59b568dde4ca2c2b4c11998c942e14632535eaf2361c91a622c17dd6b2f82563"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/Pairing.h",
+      "name": "MiniFace/Pairing.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "40ca6e559da7f456aae9b8208bd306b17569ccfc5353424667510740292d0fdd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/Privacy44.h",
+      "name": "MiniFace/Privacy44.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "682c5ada54717037f423b7680c315455daf6f956a1c6e3a72acbaccb5438366e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/QuizPanel.h",
+      "name": "MiniFace/QuizPanel.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c2a8b3fc691dc805628184c94d05dd1cfc511749b204da4d794c2114cd0a316f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/Random38.h",
+      "name": "MiniFace/Random38.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1df61a6d4e546c93eaafd1d1cda84a566aa1c999673205c9026d0f04220ab952"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/ScanCodes.h",
+      "name": "MiniFace/ScanCodes.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "46b06c18f3f6819911d2df59b13de1a679db4b519fa73dd14657e0435f29df42"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/SkillMenu.h",
+      "name": "MiniFace/SkillMenu.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cf807901d719a10a4064eff6bf5a42ea1fdd09c258c5efd15a476925179b4ca4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/SkillPack.h",
+      "name": "MiniFace/SkillPack.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3669abcd7bf25378f63dfd481c1527aaa9a769708995da09d5101775ad5588aa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/SocialLink.h",
+      "name": "MiniFace/SocialLink.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7b5a9e73fc9ae900d8a60220b49aac260ba8779d45f57cf906b33ab9b5a641c7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/TouchMenu.h",
+      "name": "MiniFace/TouchMenu.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dcb254bf92c645fcf0ccc14a3c5bf16115d1ec621f582573aca8b27259641168"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/Weather.h",
+      "name": "MiniFace/Weather.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c3f39d2083fce9d0c0a22c782da01d8e4c53b4a7ac691791c7894efa56c8138f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/WeatherView.h",
+      "name": "MiniFace/WeatherView.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c4f9b1bb7b3e657a033d2ca0ecf328bd00f242ca34150a284ec7a8b7787bb27f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/es8311.c",
+      "name": "MiniFace/es8311.c",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1415a13a058d881f5964c0bfcc4db6d4c91e63684af5779250f0582cd46826cb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/es8311.h",
+      "name": "MiniFace/es8311.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "db17f2ba40e79280e1c9f9ae2bdf8c347f739da7c5b1fb72ba9879c59d4e5743"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/es8311_reg.h",
+      "name": "MiniFace/es8311_reg.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fa76f643f51eb6d6a2079a669d3b9048a4456adf4cc7d9e8f52b80d7ee55d813"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/partitions.csv",
+      "name": "MiniFace/partitions.csv",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ecd76949396608b186207b6bea5c6672cf800beb0142419c6e3ece7def8f9fb"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/pin_config.h",
+      "name": "MiniFace/pin_config.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1424ca0e61249b671a060497c4c24a25f46f60b9d6bd431732423abaea2ff4ee"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:README.de.md",
+      "name": "README.de.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b0448a348222cdfc629197907fe0cc12e9238cd517a3efb30ecc37cb598def3f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:README.md",
+      "name": "README.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "12ef1cf8c19bc035e62cb56e3fa887bce448bf8094efa24d019151ca4e416905"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:ROADMAP.md",
+      "name": "ROADMAP.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2c1791cfdc7cf47a04c2d9e433bcf26a9d24bf8365664df5504472db832a8c26"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:SECURITY.md",
+      "name": "SECURITY.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8fd2e0501ee590c3faf9eebe62fd2911a16963b78910be10c8e5f7d7ac0ac143"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:THIRD_PARTY_NOTICES.md",
+      "name": "THIRD_PARTY_NOTICES.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "92856c17393f3e6df5319a18e41ccd0e1dbcbaad8f2bc8a950eb1b07ee31c2fe"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:VERSION",
+      "name": "VERSION",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2c3e997bdb234d5b36999858897763b30d13b32e7ee5747e05d4bfe2ab6cc2b5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Behavior.h",
+      "name": "core/Behavior.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "413094d1f8b095c96d9ef87331c3ec81d5203e8b82e29d56959eb9ffe80ba742"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Companion30.h",
+      "name": "core/Companion30.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d6485dbf5cb336452b6a17b294b86f0ff71ce148d8431bce88517c5b563fed9e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Day31.h",
+      "name": "core/Day31.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8cdf2134fb94e46af4b52340f452f8f44e9b6dca8839d72ca245664b68e0c726"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/DisplayCycle.h",
+      "name": "core/DisplayCycle.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "026c5e28dfbfbc127676485701a113493d2a929adc2ef0c9a3349a299b082f25"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/EmotionState.h",
+      "name": "core/EmotionState.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e770627ac5994140f34de95d9e9bef060cfecc029d669b70d4816487f93130de"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/EmotionStorage.h",
+      "name": "core/EmotionStorage.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3cfd5e57e9183f4460b6b3aeae9c1f3b061b675f69c46ea19a14b4e0b663df4f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Face.h",
+      "name": "core/Face.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d4d7c2ce3456ef43cb87dced2abd0fcea66c522edc0ffc5b49fac34753c656b6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/FaceWasmMath.h",
+      "name": "core/FaceWasmMath.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2a7ca680ea5620fa9dd09b15bc7321fcc5a509f747247945a6b4ed28daa93dba"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Games22.h",
+      "name": "core/Games22.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb77722645aa9e3b34e8207b0b76fba9c267d755188744c8f5792817c23c6676"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/MenuTimeout.h",
+      "name": "core/MenuTimeout.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "23dba05c9d24a7599da026d66ad338793910c01c24d6b4331ce0a0834e59aff7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Moments.h",
+      "name": "core/Moments.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d8cdd2d9afbca675c7a13d92fa87a198a114de3c15da52597c61987fc4f0d3fb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/PanelRules.h",
+      "name": "core/PanelRules.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "10d118ceb98664a994e27f4b795a52f06710df039fb900610f27e7234f98e918"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/QuizBank.h",
+      "name": "core/QuizBank.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "26fdcdfa7a8ce079fbf9fb4a66f3b66940dafdd30aecfa324212e9a529824b8f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/QuizRules.h",
+      "name": "core/QuizRules.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ee492ffea902b979706bca9ca8f027aa6126e137d2adfa34848f85f59f63df51"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Runtime.h",
+      "name": "core/Runtime.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c3f04ff01d3e175a354358223f177faaed151337d99b013947babccf960c15ff"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/SkillRuntime.h",
+      "name": "core/SkillRuntime.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ad1e22c4b8e9978238cc77aa5089aac401dd7757fba681ff4e670c210f7b9306"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/VoiceTone.h",
+      "name": "core/VoiceTone.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "30b154b1ab0eeac006cf0995b8150a441785a08aa389c8b2c5d04f941d8bdb03"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/BRAND.md",
+      "name": "docs/BRAND.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4cc772b5a9ddd5bcdb480e81cc52b6dff3a339f5191ad6a4ebec500e09d2c3eb"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/COMMUNITY_VOICE.md",
+      "name": "docs/COMMUNITY_VOICE.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "22ce6327018435a6ca4671335d1098d4c5f37e0b247137d005b1a51c1ee9f956"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/COMPLIANCE.md",
+      "name": "docs/COMPLIANCE.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f85671f711110bbc3ebd012bae5f9c99bf1037e5050b59f161bee1dd11d179c2"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/DEPENDENCIES.md",
+      "name": "docs/DEPENDENCIES.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a06f0c63516569a88f218361a25162246a72ffaedf05c7d00edf6de37f3de812"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/DISTRIBUTION.md",
+      "name": "docs/DISTRIBUTION.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a7b23242306b74e6d9acb20f6fabc94d5d517a6dab91d3aeb6dba43d4048f587"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/HARDWARE.md",
+      "name": "docs/HARDWARE.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "59480cbc4423b3c74ef3011e0b22e7f803c80ae6acd462c7bb75eee8e4073b04"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/INSTALL.md",
+      "name": "docs/INSTALL.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e8bfd1072fabcdd9e3f86be55a4107b38b6c380d627b876b8764ba30f359db9"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/LANGUAGE_PACKS.md",
+      "name": "docs/LANGUAGE_PACKS.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6097f6c842c1529da29fe6bea796d10429430551f210669be69e1ed298b58e98"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/LANGUAGE_SYNC.md",
+      "name": "docs/LANGUAGE_SYNC.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4dd6757d8b24a88e48049415eccee9a0ebaebe43986b2830d54d19973c3790dc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/LAUNCH.md",
+      "name": "docs/LAUNCH.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6c64a2d03fdedeff26a31e91ea899e316350476f7814b4545b24d3a554071a04"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/PORTING.md",
+      "name": "docs/PORTING.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bbef4fc8e5bdd42ad5ed491bf4a909931fa30bc00ea2306a676566f47b10c254"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/PRIVACY44.md",
+      "name": "docs/PRIVACY44.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a7f14f8d7d554017882a0519502131d28a802c51d694f6b79abff977c9ffda7c"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/STANDALONE.md",
+      "name": "docs/STANDALONE.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a7ee18d9e5b1622ab86a498ece07d9865e2edf357845e75e1672141b307079b5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/media/preview.mp4",
+      "name": "docs/media/preview.mp4",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "79100411f9799f81ceb6191ba7909142aed48c8cb3167c9330903cbfee20c03b"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:ports/desktop/main.cpp",
+      "name": "ports/desktop/main.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8a974fe2e3e1a663194a56f3695233ca23be00d3cfe20a038af116d072b0a45c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/emotion_storage.cpp",
+      "name": "tests/emotion_storage.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a7c46bb2ce377a80137c425701ef89ddeb4b01bb0b111cd1973b34bbf2340fd8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/installer_gui.py",
+      "name": "tests/installer_gui.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cf0899339fa3567b7e045dff8fd4aa6444381d3bb48841027eaa91ca60c35a05"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/moments.cpp",
+      "name": "tests/moments.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "900d88e87414cb5fd1bf56704e0068faa1abde17e60c532797662c9645e3739d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/quiz_example.cpp",
+      "name": "tests/quiz_example.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e5a45d4d41a37af478eb86177a0af6c9ee5cd094f2df78137866bf85bc0cb4f7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/rotation.cpp",
+      "name": "tests/rotation.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "95a0e099a60a60f4248cc623770bceff30d7970eb06ace601cae0ca795e96a4a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/runtime.cpp",
+      "name": "tests/runtime.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ac8e1c3e2679b279fa3d5a4b4b09c20272074c5e953cf51c23cd593ce400a9eb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/security44.py",
+      "name": "tests/security44.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e1fa3411758082f5e53999d7c4495af83c989c9b209913c40571c09f6fbd0455"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/textures.py",
+      "name": "tests/textures.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fed86e539227dd0c7829532cd8e86a18fc10cbe56c461dd2ffff777cb060bed9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/voice.py",
+      "name": "tests/voice.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d0743b3ac9d16787c87d54e38533037e0afa3d0693f76e2b76c8fc7fae60b62c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/voice_tone.cpp",
+      "name": "tests/voice_tone.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bc73402fd19e79e1443490560237a23e349662ace88825869fc886479ea58177"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/Nookik.cmd",
+      "name": "tools/Nookik.cmd",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3546b81d6a26c7309562f0c38af8e25c251d4831eeff607ff6002fe9bef2e6f4"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/Nookik.command",
+      "name": "tools/Nookik.command",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b44609dda687736685848c100f66291c963b9308c371a1d3b89e141f902b52ae"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/Nookik.sh",
+      "name": "tools/Nookik.sh",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b44609dda687736685848c100f66291c963b9308c371a1d3b89e141f902b52ae"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/build.sh",
+      "name": "tools/build.sh",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "46335a4cf83e59451ab4c07bddfaefc80debe29cf343d45f0030c0abbccb3060"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/check.sh",
+      "name": "tools/check.sh",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "853737b3a968b54d9f2c2582d36d367afebd4f14f80180e468e6eaf03a8ed2d6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/check_font.py",
+      "name": "tools/check_font.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1a84e04b3a3304147c36c9ae4ad811616b1e0a75cf68911403ad070b0cf1ceb5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/community.py",
+      "name": "tools/community.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7b61ddeaab3eca23479eb3c5201f72b42355f0133ac605084b1bf678598e363c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/desktop.sh",
+      "name": "tools/desktop.sh",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4932b839268760a965fe43f8b1a4feedc35440ca66e991790b77db3a9c30737e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/english.json",
+      "name": "tools/english.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "37ba3b5307edef95a0db3b41b7e146a0cb1ac1e022b7785b93af7eb4daf6c20d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/face-data.h",
+      "name": "tools/face-data.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "77416e461599e145b32c004cb2f15d4c9f4d47a5a0489a87806ff9bbd750b536"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/face.py",
+      "name": "tools/face.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fc04c52472825ab7d4a77d115d8038b0cb699d2aae2977d3e527d7fc7b9aa873"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/installer-requirements.txt",
+      "name": "tools/installer-requirements.txt",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bc3a9c8a912935ffbfe65e82d70eea9b8f0404bb1a99032822e620796782aaec"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/installer.css",
+      "name": "tools/installer.css",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5a5a62495edae4c83676162781be0aab09feb650131a7d3ac60e62fd1c59a741"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/installer.html",
+      "name": "tools/installer.html",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d9daca2a5e028b8c8cf6c790c08c967d9bff3fb4fd370a98d84572df5dbd2766"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/installer.js",
+      "name": "tools/installer.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "815da9a21a69dfb023d7db15d2456798af1f41072852ef68317ff7a96a95abe6"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/installer.py",
+      "name": "tools/installer.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f2efa6e1299e8dec4710389d773b814810c72ca36675d83a5b576199407540c1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/inventory.py",
+      "name": "tools/inventory.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "01fd7c1611d1b9d4b267d48e8a56e6cf920c6fe491e25fdfbb6d42f6c8c12a97"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/language.py",
+      "name": "tools/language.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7d34fc55eec7afba77b1d2737a12b70467ddf743301ce1ab88a7cb5b47cad3b0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/local.html",
+      "name": "tools/local.html",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "22203577deffa22d8ecbb921ff85608a8102bf5556c8e465765dfb9a3fc50135"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/mini-mac.sh",
+      "name": "tools/mini-mac.sh",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e412e72b4033671b27492fd2785068d9e8d496c3959d2fe2297f3cd8e252983c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/mini.py",
+      "name": "tools/mini.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f012975e048326a23bfe52ccbdb2d7d2eb5e6f78403dba01d7c73acca5899993"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/pack.py",
+      "name": "tools/pack.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47ba55213ce1fe74f4d0395e02e635b6599c12fa60799e362469b85290af26ee"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/prepare.py",
+      "name": "tools/prepare.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "21e122cd344742ef6b9a35c2b882f6a48ce9aae086f073a5a82fe18851e6106e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/quiz.en.json",
+      "name": "tools/quiz.en.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3d8bfce40a6cc506421d7d69fc5102653506d42702cd0332b89b3b5e3b709365"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/release_check.py",
+      "name": "tools/release_check.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2c56de15bc233947f8b2d1e4535605908bdb63c820c18c32727813a986492cf7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/security44.py",
+      "name": "tools/security44.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "edf066db439f2d2720841008dc63596dbe41f39b59ea4500dcba6e5b3992fba8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/sign-ota.py",
+      "name": "tools/sign-ota.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7709e53cc61975bb3da2a7d5a6255996337616842903c15e3101cebacac632ce"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/source_candidate.py",
+      "name": "tools/source_candidate.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c384edc1884dd294556bc06c6a70abe901391ba3e81212537a9c5c352688f4d7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/START.txt",
+      "name": "tools/standalone/START.txt",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fa468822294ced84db531042bfad9a3dc7560378449d2d4f96ef2f094dfe396e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/adaptive_test.go",
+      "name": "tools/standalone/adaptive_test.go",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "75f9d350bc209ec52dc206498123fd808baa1c4f3da78488d92b1400bbc275c1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/firmware.go",
+      "name": "tools/standalone/firmware.go",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "305d2c6da80a948d32daed79f069d1b41667f485292c34444714d6b3e915e154"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/go.mod",
+      "name": "tools/standalone/go.mod",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "df1adeadabd089ce834e7b49674e82b7603bc0010ddc0fe1356aefcb8ed4e8e1"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/go.sum",
+      "name": "tools/standalone/go.sum",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2aeeabfcc2865c30bc06316f2b3cfa85ddfdbb19a21f8fa0a4b5f9c863874f7e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/installer.css",
+      "name": "tools/standalone/installer.css",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5a5a62495edae4c83676162781be0aab09feb650131a7d3ac60e62fd1c59a741"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/installer.html",
+      "name": "tools/standalone/installer.html",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ab1f34357c58e4f72dfeaf50c614801738fc31f20e29904d32bfe0846bc4713f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/installer.js",
+      "name": "tools/standalone/installer.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "15676ff45eb22f8b44948c5b62923a7c577ed0500f023727aa21485592763312"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/main.go",
+      "name": "tools/standalone/main.go",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4ce7407282126739c25f185f2a90157fd34c0bf588d49bd865669bad155e13eb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/main_test.go",
+      "name": "tools/standalone/main_test.go",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e53ce2c624bf2cd34083bf7f946f7f03663f71ead1344e79c3d393986795206e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/package.py",
+      "name": "tools/standalone/package.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3d4f1b155731b22fa61913699132dec7e863d1313280b05b845b0917e67d258b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/template.py",
+      "name": "tools/standalone/template.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "70d99eb2f5aa29d4ec5d7779788dcfa4bc13de3a2a073b04687f6a4c726536be"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/test_desktop.py",
+      "name": "tools/standalone/test_desktop.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5d186d0404f7e6b4c71c8c0980cdc56ef2f43e64377b620cab592704e47b9fe5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/standalone/tools.json",
+      "name": "tools/standalone/tools.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94350995c9a0d53392c3413b432abfa62dc502f0583a6d805f8dbefb115dc765"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/start.py",
+      "name": "tools/start.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "36018808419c2d36a9886c214d0290d950fe6d85a009495ab3e2c2cb23ba0e36"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/voice.py",
+      "name": "tools/voice.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e5122b53c8acaa866014c3169227e63431664016dc9875404543721f8bc86b8a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "go:filippo.io/age",
+      "name": "filippo.io/age",
+      "description": "Standalone installer module",
+      "version": "1.4.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "go:filippo.io/hpke",
+      "name": "filippo.io/hpke",
+      "description": "Standalone installer module",
+      "version": "0.4.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "go:golang.org/x/crypto",
+      "name": "golang.org/x/crypto",
+      "description": "Standalone installer module",
+      "version": "0.62.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "go:golang.org/x/sys",
+      "name": "golang.org/x/sys",
+      "description": "Standalone installer module",
+      "version": "0.51.0"
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:go",
+      "name": "Go",
+      "description": "Installer module Go directive",
+      "version": "1.27.5"
+    },
+    {
+      "type": "application",
+      "bom-ref": "archive:esptool-v5.3.1-linux-aarch64.tar.gz",
+      "name": "esptool",
+      "description": "esptool-v5.3.1-linux-aarch64.tar.gz",
+      "version": "5.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd2613cdc8e73d1200a3daff2025ff51daa5bbdb3a352fe35d6b7377891aecc8"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "archive:esptool-v5.3.1-linux-amd64.tar.gz",
+      "name": "esptool",
+      "description": "esptool-v5.3.1-linux-amd64.tar.gz",
+      "version": "5.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e9cc641f8e4a0b644b52836d7a6b59f3c6d3261213c5ccc41f8f3c3035d06aa4"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "archive:esptool-v5.3.1-macos-amd64.tar.gz",
+      "name": "esptool",
+      "description": "esptool-v5.3.1-macos-amd64.tar.gz",
+      "version": "5.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f8ec4fcaf7d79845a0e8ad60b24be9f584d8fe03f341b5ad4ec0df0ec855e670"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "archive:esptool-v5.3.1-macos-arm64.tar.gz",
+      "name": "esptool",
+      "description": "esptool-v5.3.1-macos-arm64.tar.gz",
+      "version": "5.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f63f7203d88cfe4c17aea34d6cf82769458ce204e49a05816c6384c2d299e6ca"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "archive:esptool-v5.3.1-windows-amd64.zip",
+      "name": "esptool",
+      "description": "esptool-v5.3.1-windows-amd64.zip",
+      "version": "5.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2b4a73c45db27426685896f64ce3e557f63a64f43cc100cb65c0cc3486af96d3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pip:pyrage",
+      "name": "pyrage",
+      "description": "Portable installer",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ]
+}

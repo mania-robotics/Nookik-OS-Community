@@ -1,0 +1,600 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!doctype html><html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081225"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nookik"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2226%22 fill=%22teal%22/%3E%3C/svg%3E"><title>Nookik</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--a:#65f3dc;--muted:#a5b8d5;--line:#ffffff16}
+body{margin:0;color:#f6faff;background:radial-gradient(ellipse at 50% 20%,#12365e,transparent 52%),#070f20;min-height:100svh;font:16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{width:min(100%,490px);margin:auto;padding:max(20px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+header,.row,footer,label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+strong{font-size:25px;letter-spacing:-1.3px}strong i{color:var(--a);font-style:normal}
+#link{font-weight:600;font-size:12px;border:1px solid var(--line);border-radius:24px;padding:7px 12px;color:var(--muted)}
+#link.good{color:var(--a);background:#65f3dc0d}
+#link:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px}
+#orbit{margin:22px auto 16px;width:clamp(154px,23svh,210px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;background:#02040a;box-shadow:0 0 0 1px #50d7ff70,0 0 0 7px #020f24,0 0 0 8px #5feaff27,0 0 56px #2376dc55}
+#orbit:before{content:"";position:absolute;inset:-14px;border:2px solid transparent;border-left-color:#58f8ea77;border-right-color:#54bafa66;transform:rotate(38deg);border-radius:50%}
+#orbit img{width:85%;mix-blend-mode:screen;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-3px)}}
+#time{font-size:clamp(38px,6.8svh,54px);font-weight:700;color:#78edff;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+#caption,small{font-size:12px;font-weight:650;letter-spacing:1.5px;text-transform:uppercase;color:#98dcee}
+#caption{text-align:center;margin:24px auto 15px}
+section{padding:18px;border:1px solid var(--line);background:linear-gradient(120deg,#172e49cc,#111e35e0);border-radius:24px;margin-top:12px;box-shadow:0 8px 26px #0001}
+h1{font-size:27px;letter-spacing:-1px;margin:6px 0}
+p{line-height:1.5;color:var(--muted);font-size:15px;margin:8px 0 16px}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer;touch-action:manipulation;min-height:48px;border-radius:16px;background:#ffffff0b;border:1px solid var(--line);font-size:15px;font-weight:600}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.55}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.modes button{flex:1;display:grid;justify-items:center;gap:5px;padding:12px 0;color:#bbcee9}
+button[aria-pressed=true],.cta{color:#04262e;background:linear-gradient(115deg,#77f4cf,#5ce2f9);border-color:transparent;box-shadow:0 4px 24px #4deceb19}
+.cta{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;min-height:54px}
+label{font-weight:600}label span{flex:1}output{color:var(--a);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:43px;appearance:none;-webkit-appearance:none;background:transparent;margin:0;display:block}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,#64efd3,#60d7ff var(--fill),#334561 var(--fill));height:8px;border-radius:9px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:white;box-shadow:0 2px 9px #0006;margin-top:-9px}
+#settings{padding-bottom:8px}#settings label+input+label{margin-top:8px}
+#pin{width:100%;background:#071526;border:1px solid #65f3dc66;border-radius:16px;padding:14px;color:var(--a);font:600 26px ui-monospace,monospace;text-align:center;letter-spacing:.25em}
+#pair{text-align:center;padding:22px}#pair label{display:block;color:#b8cce6;font-size:14px;margin-bottom:10px}
+#note{text-align:center;color:#ffcd97;margin:12px 0}
+select{max-width:60%;padding:0 12px}
+#poseRow{padding:10px 16px}
+footer{color:var(--muted);font-size:12px;margin:14px 4px}
+footer button{border:0;background:none;font-size:13px;color:inherit}
+@media(prefers-reduced-motion:reduce){#orbit img{animation:none}}
+#journal14{padding:16px 0}#journal14 summary{color:#77f4cf;font-weight:700;cursor:pointer}#journal14 button{padding:8px 12px;margin:3px 0}#jcard{background:#ffffff0b;padding:16px;border-radius:20px;overflow-wrap:anywhere}#jstar{color:#ffadc9}#jclear,#jdelete{color:#ffbcb5}
+#feelings16{margin:16px 0;background:radial-gradient(ellipse at 90% 0,#154a60,transparent 58%),#101e35}
+#feelings16 h2{font-size:21px;letter-spacing:-.6px;margin:0}
+#feelings16 p{font-size:13px;color:#b1ccdf;margin:5px 0 16px}
+#feelings16 div{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;margin-top:12px;font-size:15px}
+#feelings16 b{color:var(--tone);font-variant-numeric:tabular-nums}
+#feelings16 i{grid-column:1/-1;background:#ffffff16;border-radius:9px;height:7px}
+#feelings16 i:before{display:block;content:"";height:100%;border-radius:9px;width:var(--value,0%);background:linear-gradient(90deg,color-mix(in srgb,var(--tone) 65%,#14294a),var(--tone));background-color:var(--tone);transition:width .5s ease}
+@media(prefers-reduced-motion:reduce){#feelings16 i:before{transition:none}}
+#talk18{background:linear-gradient(130deg,#133852,#101c39);margin:16px 0}
+#talk18 summary{font-weight:750;color:#83f5df;cursor:pointer;padding:6px 0}
+#talk18 p{font-size:14px;line-height:1.45;color:#c0d8e6}
+#talk18 .quick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#talk18 button{padding:8px 12px;min-height:44px;font-size:14px}
+#askMini{display:flex;gap:6px}#askMini button{width:auto;margin:0}
+#talk18 input:not([type=checkbox]){background:#071529;color:white;border:1px solid #49819d;padding:12px;border-radius:14px;width:100%;font-size:16px}
+#talk18 input[type=checkbox]{accent-color:#69f2de;width:18px;height:18px}
+#dialogLog{max-height:34svh;overflow:auto;overscroll-behavior:contain}
+#dialogLog p{margin:6px 0;border-radius:15px 15px 15px 3px;padding:10px 14px;max-width:90%;width:fit-content;background:#233e61;color:white;overflow-wrap:anywhere;font-size:16px}
+#dialogLog .mine{margin-left:auto;background:#94f3df;color:#09253a;border-radius:15px 15px 3px 15px}
+</style></head>
+<body><main>
+<header><strong>N<i>oo</i>kik</strong><span id="link">Verbinden …</span></header>
+<div id="orbit"><img alt="Nookik" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2226%22 fill=%22teal%22/%3E%3C/svg%3E"><span id="time" hidden></span></div>
+<div id="caption">Companion · V0.1</div>
+<p role="status" id="note" hidden></p>
+<section id="pair" hidden><h1>Hallo, ich bin Nookik!</h1><p>Tippe zweimal auf mein Display und öffne <b>App</b>. Unter dem Scan-Code findest du sechs Ziffern.</p>
+<form><label for="pin">Kopplungscode</label><input id="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" placeholder="000000">
+<button class="cta">Verbinden</button></form></section>
+<div id="controls" hidden>
+<div class="row modes">
+<button data-c="face"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 9v1m8-1v1m-8 4q4 5 8 0"/></svg>Gesicht</button>
+<button data-c="clock"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Uhr</button>
+<button data-c="random"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Random</button>
+</div>
+<section id="poseRow" class="row"><label for="pose">Ausdruck</label><select id="pose"><option value="-1">Automatisch</option></select></section>
+<!--R38--><style>
+#rotation38{background:#102541;border:1px solid #335478;border-radius:20px;margin:14px 0;padding:16px}
+#rotation38 summary{font-weight:700;color:#90f4df;cursor:pointer}
+#fields38{padding:0;border:none;min-width:0;margin:12px 0}
+#rotation38 label{justify-content:flex-start;min-height:44px;overflow-wrap:anywhere}
+#rotation38 input[type=checkbox]{accent-color:#69f2de;flex:none;width:21px;height:21px}
+#rotation38 h3{margin:18px 0 4px;font-size:16px}
+#rotation38 p{color:#c1d5e7;font-size:14px}
+#duration38{color:#90f4df}
+#rotation38 button{width:100%;border-radius:14px;min-height:46px}
+#save38{background:#83f7d1;color:#082137}
+#refresh38{background:#243957;color:white}
+</style>
+<details id="rotation38">
+<summary>Random · Skills und Dauer</summary>
+<fieldset disabled id="fields38">
+<label><input type="checkbox" id="active38"> Random aktiv</label>
+<h3>Skills auf dem Mini</h3>
+<p>Zwischen zwei Skills erscheint immer das Gesicht.</p>
+<div id="base38"></div>
+
+<div hidden id="extra38"></div>
+<label for="seconds38">Anzeigedauer pro Ansicht · <strong id="duration38"></strong></label>
+<input id="seconds38" type="range" min="5" max="120" step="5">
+<button type="button" id="save38">Auf dem Mini speichern</button>
+</fieldset>
+<p role="status" id="status38"></p>
+<button type="button" id="refresh38">Vom Mini neu laden</button>
+</details>
+<!--END38--><details hidden id="news37"><summary>News · Themen und Random</summary>
+<div id="choices37"></div>
+<label><input type="checkbox" id="rotate37"> News in Random anzeigen</label>
+<button type="button" id="save37" disabled>Auf dem Mini speichern</button>
+<p id="status37" role="status"></p></details>
+<nookik-quiz remote></nookik-quiz><section id="talk18">
+<details><summary>Mit Nookik sprechen</summary>
+<p>Schreib mir oder wähle eine Frage.</p>
+<div id="dialogLog" role="log" aria-label="Gespräch"></div>
+<div class="quick"><button>Hallo</button><button>Wie geht es dir?</button><button>Eine Idee?</button><button>Ja</button><button>Nein</button><button>Hilfe</button></div>
+<form id="askMini"><input aria-label="Deine Nachricht" placeholder="Sag etwas …" maxlength="240" required enterkeyhint="send"><button class="cta">Senden</button></form>
+<div class="quick"><button hidden id="listen18">Sprechen</button><button id="stop18">Ton stoppen</button><button id="clear18">Verlauf löschen</button></div>
+<label><input id="read18" type="checkbox" checked> Nookik liest Antworten vor</label>
+<p id="talkHint" role="status"></p>
+<details><summary>Mein Gesprächsprofil</summary>
+<input id="owner18" aria-label="Rufname" placeholder="Dein Rufname" maxlength="32">
+<input id="hobby18" aria-label="Hobby" placeholder="Dein Hobby" maxlength="32"></details>
+<p>Die letzten 12 Wortwechsel und das Profil bleiben in diesem Tab. Nookik erhält das Thema und bei Bedarf Name oder Hobby. Beim Diktieren kann dein Browser Ton an einen Sprachdienst senden.</p>
+</details></section><section id="feelings16" hidden><h2>Wie geht es Nookik?</h2>
+<p>Auf diesem Mini · 0 bis 100</p><div style="--tone:#ff94bd"><span>Stimmung</span><b>–</b><i></i></div><div style="--tone:#ffbd4a"><span>Energie</span><b>–</b><i></i></div><div style="--tone:#49ffc6"><span>Neugier</span><b>–</b><i></i></div><div style="--tone:#c694ff"><span>Vertrautheit</span><b>–</b><i></i></div><div style="--tone:#63bfff"><span>Kontaktfreude</span><b>–</b><i></i></div><div style="--tone:#9ce96b"><span>Aufmerksamkeit</span><b>–</b><i></i></div></section><details id="learn13"><summary>Persönlichkeit · <span id="learnState"></span></summary>
+<p>Code aus Virtual 1.4. Gespeichert werden nur drei Lernwerte und der Lieblingsgruß. Im Gesichtsmodus reagiert ein einfacher Tipp.</p>
+<input id="learnCode" maxlength="23" placeholder="N13-00000-00000-00000-1" aria-label="Profilcode">
+<button id="apply13">Übernehmen</button><button id="clear13">Löschen</button>
+<p><button id="arrive13">Ich bin da</button> <button id="away13">Ich gehe</button></p></details>
+<details id="journal14"><summary>♡ Unsere Momente · <span id="jstate"></span></summary>
+<p>Nur auf diesem Mini · bis zu 48 Momente. Ein Herz schützt vor automatischem Ersetzen. Ein Tipp auf das Gesicht oder ein Test legt einen Moment an.</p>
+<button class="cta" id="jenable">Erinnerungen einschalten</button>
+<div id="jbody" hidden>
+<p id="jinfo"></p><button id="jvisit"></button>
+<p><button id="jgreet">Testgruß</button> <button id="jmotion">Bewegung</button> <button id="jnoise">Geräusch</button></p>
+<div id="jcard" hidden><strong id="jtitle"></strong><p id="jdate"></p>
+<button id="jstar"></button> <button id="jplay">Erleben</button> <button id="jname">Titel</button>
+<p><button id="jnew">‹ Neuer</button> <span id="jpos"></span> <button id="jold">Älter ›</button></p>
+<button id="jdelete">Moment löschen</button></div>
+<p><button id="jclear">Erinnerungen löschen und ausschalten</button></p></div></details>
+<section id="settings">
+<label for="light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span>Helligkeit</span><output id="ol"></output></label>
+<input id="light" type="range" min="5" max="100">
+<label for="volume"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg><span>Lautstärke</span><output id="ov"></output></label>
+<input id="volume" type="range" min="0" max="100">
+<!-- voice12 -->
+<div id="voice12" style="margin-top:1rem">
+<label for="voiceLang">Sprache · Language</label>
+<select id="voiceLang" style="padding:12px;width:100%;font:inherit;border-radius:12px;color:#102537;background:#ecfffa">
+<option value="de">Deutsch</option><option value="en">English</option></select>
+<p><input type="file" id="file42" accept=".nklang" style="max-width:100%"></p>
+<button type="button" id="install42">Installieren / Install</button>
+<button type="button" id="remove42" hidden>Entfernen / Remove</button>
+<output id="result42" aria-live="polite"></output>
+</div><!-- endvoice12 --></section>
+<button class="cta" id="say"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg><span>Begrüßung abspielen</span></button>
+</div>
+<footer><span>Nookik Mini · M02</span><button id="forget" hidden>Hier abmelden</button></footer>
+</main><script>
+const $=s=>document.querySelector(s), modes=[...document.querySelectorAll('[data-c]')];
+let key=localStorage.getItem('nookik-v1')||'',pending=Promise.resolve(),state=null,editing=false,count=0;
+function note(msg){$('#note').hidden=!msg;$('#note').textContent=msg}
+function link(text,ok=false){$('#link').textContent=text;$('#link').className=ok?'good':''}
+function pairing(msg=''){
+ key='';state=null;localStorage.removeItem('nookik-v1');$('#pin').value='';
+ $('#controls').hidden=$('#forget').hidden=$('#time').hidden=true;$('#orbit img').hidden=$('#pair').hidden=false;
+ $('#caption').textContent='Companion · V0.1';link('Koppeln');note(msg)
+}
+function slider(el){
+ $('#o'+el.id[0]).value=el.value+' %';
+ el.style.setProperty('--fill',100*(el.value-el.min)/(el.max-el.min)+'%')
+}
+let pos14=0,item14=null,stamp14=''
+function page14(n){
+ if(!state?.memory||!state.total||!$('#journal14').open)return
+ pos14=Math.min(state.total-1,Math.max(0,n))
+ $('#jcard').hidden=true
+ send('j:r'+pos14)
+}
+function itemView(m){
+ item14=m
+ m.title=new TextDecoder().decode(Uint8Array.from(m.hex.match(/../g)||[],v=>parseInt(v,16)))
+ $('#jtitle').textContent=m.title||['','Berührung','Bewegung','Geräusch','Testgruß','Wieder da','Abschied'][m.event]
+ $('#jdate').textContent=new Date(m.at*1000).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})+' · '+['Neutral','Freude','Zwinkern','Neugier','Staunen','5','6','Müde','Ruhe'][m.pose]+(m.wait?' · nach '+Math.floor(m.wait/3600)+' h '+Math.floor(m.wait%3600/60)+' min':'')
+ $('#jstar').textContent=m.star?'♥':'♡'
+ $('#jstar').disabled=!m.star&&state.stars>=8
+ $('#jpos').textContent=(pos14+1)+' / '+state.total
+ $('#jnew').disabled=!pos14
+ $('#jold').disabled=pos14>=state.total-1
+ $('#jcard').hidden=false
+}
+function journalView(s){
+ $('#jstate').textContent=s.failed?'Speicher prüfen':s.memory?s.total+' / 48':'Aus'
+ $('#jenable').hidden=!!s.memory
+ $('#jbody').hidden=!s.memory
+ $('#jinfo').textContent=s.stars+' / 8 ♥ · '+(!s.sync?'Warte auf Uhrzeit':s.away?'Abwesend':'Zusammen')
+ $('#jvisit').textContent=s.away?'Ich bin da':'Ich gehe'
+ for(const k of ['motion','noise','greet'])$('#j'+k).disabled=!!s.away
+ if(!s.total)$('#jcard').hidden=true
+ const stamp=[s.seq,s.stars,s.total,s.memory].join('/')
+ if(stamp!==stamp14){stamp14=stamp;page14(0)}
+}
+$('#journal14').ontoggle=()=>page14(0)
+$('#jnew').onclick=()=>page14(pos14-1)
+$('#jold').onclick=()=>page14(pos14+1)
+$('#jvisit').onclick=()=>send(state.away?'arrive':'away')
+for(const k of ['enable','motion','noise','greet','clear'])$('#j'+k).onclick=()=>{if(k!=='clear'||confirm('Alle Momente auf dem Mini löschen und ausschalten?'))send('j:'+k)}
+$('#jstar').onclick=()=>send('j:s'+item14.item)
+$('#jplay').onclick=()=>send('j:p'+item14.item)
+$('#jdelete').onclick=()=>{if(confirm('Diesen Moment löschen?'))send('j:d'+item14.item)}
+$('#jname').onclick=()=>{
+ const t=prompt('Titel · maximal 60 UTF-8-Bytes',item14.title)
+ if(t===null)return
+ const b=new TextEncoder().encode(t)
+ if(b.length>60)return alert('Bitte kürze den Titel.')
+ send('j:t'+item14.item+':'+Array.from(b,v=>v.toString(16).padStart(2,'0')).join(''))
+}
+function render(s){
+ if(s.item){itemView(s);return}
+ $('#learnState').textContent=s.behavior?'Aktiv':'Aus';
+ $('#arrive13').disabled=$('#away13').disabled=!s.memory&&(!s.behavior||s.mode!=='face');
+ $('#clear13').disabled=!s.behavior;
+ const readings=s.feelings
+ const valid=Array.isArray(readings)&&readings.length===6&&readings.every(n=>Number.isInteger(n)&&n>=0&&n<=100)
+ $('#feelings16').hidden=!valid
+ if(valid)document.querySelectorAll('#feelings16 div').forEach((row,i)=>{
+  row.querySelector('b').textContent=readings[i]
+  row.style.setProperty('--value',readings[i]+'%')
+ })
+ state=s;journalView(s);link('Verbunden',true);$('#pair').hidden=true;$('#controls').hidden=$('#forget').hidden=false;
+ $('#time').hidden=!s.clock||!!s.talk;$('#orbit img').hidden=!!s.clock&&!s.talk;
+ $('#time').textContent=s.sync?new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'}):'–:–';
+ $('#caption').textContent=s.talk?'Nookik spricht':s.mode==='random'?'Random aktiv':s.clock?'Uhr · Berlin':'Gesichtsmodus';
+ modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===s.mode)));
+ $('#poseRow').hidden=s.mode!=='face';$('#pose').value=s.pose;
+ if(!$('#voiceLang').disabled)$('#voiceLang').value=s.voiceEN===2?'pack':s.voiceEN?'en':'de'
+ if(!editing)for(let id of ['light','volume']){let el=$('#'+id);el.value=s[id];slider(el)}
+ $('#say span').textContent=s.talk?'Wiedergabe stoppen':'Begrüßung abspielen';
+ note(s.busy?'Bitte zuerst das Menü auf Nookik schließen.':'')
+}
+async function request(c){
+ const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),7000);
+ try{
+  const res=await fetch('/v1',{method:'POST',headers:{'X-Nookik':c,'X-Device-Key':key||'-'},signal:ac.signal});
+  if(res.status===401){pairing('Bitte einen aktuellen Code von Nookik eingeben.');return}
+  if(!res.ok){note(res.status===409?'Nookik ist beschäftigt. Schließe das Menü und versuche es erneut.':'Befehl nicht übernommen.');return}
+  const s=await res.json();
+  if(c.startsWith("rotation:")||c.startsWith("news:")||c.startsWith("quiz:"))return s;
+  if(c.startsWith("talk:"))return s
+  if(s.key){key=s.key;localStorage.setItem('nookik-v1',key);$('#pin').value='';return await request('state')}
+  if(c.startsWith('j:')&&!s.item){stamp14='';return await request('state')}
+  render(s)
+ }catch(e){link('Offline');note('Nookik ist nicht erreichbar. Prüfe das WLAN.')}
+ finally{clearTimeout(timer)}
+}
+// voice12
+const select42=$('#voiceLang'),msg42=$('#result42')
+async function packet42(cmd){
+ const res=await fetch('/v1',{method:'POST',headers:{'X-Nookik':'pack:'+cmd,'X-Device-Key':key||'-'}})
+ if(!res.ok)throw Error('Paket prüfen / Check pack · '+res.status)
+ return res.json()
+}
+async function apply42(data){
+ const table=/*map42*/[]
+ if(!table.length||!data.active)return
+ const buf=new Uint8Array(data.size)
+ for(let pos=0;pos<data.size;pos+=190){
+  const r=await packet42('read'+pos.toString(16))
+  buf.set(r.hex.match(/../g).map(x=>parseInt(x,16)),pos)
+ }
+ const parts=new TextDecoder().decode(buf.slice(18,-32)).split(String.fromCharCode(0))
+ if(parts.length!==table.length+201)return
+ const tr=new Map()
+ table.forEach((v,i)=>{if(parts[i])tr.set(v.trim(),parts[i].trim())})
+ document.documentElement.lang=data.code
+ const quiz=globalThis.bank42||[]
+ quiz.forEach((row,i)=>{
+  const [cat,q,...a]=parts.slice(table.length+i*5,table.length+i*5+5)
+  if(cat)row[0]=cat
+  if(q)row[1]=q
+  a.forEach((v,j)=>{if(v)row[2][j]=v})
+ })
+ const paint=n=>{
+  if(n.nodeType===3){
+   const key=n.data.trim(),v=tr.get(key)
+   if(v&&v!==key)n.data=n.data.replace(key,()=>v)
+   return
+  }
+  if(n.matches?.('style,script,textarea,#dialogLog,#result42'))return
+  if(n.placeholder&&tr.has(n.placeholder))n.placeholder=tr.get(n.placeholder)
+  if(n.shadowRoot)watch(n.shadowRoot)
+  for(const child of n.childNodes)paint(child)
+ }
+ const roots=new WeakSet()
+ function watch(root){
+  if(roots.has(root))return
+  roots.add(root);paint(root)
+  new MutationObserver(list=>{for(const r of list)for(const child of r.addedNodes)paint(child)}).observe(root,{childList:true,subtree:true})
+ }
+ watch(document.body)
+}
+async function info42(){
+ const data=await packet42('info')
+ select42.querySelector('[value=pack]')?.remove()
+ if(data.size)select42.add(new Option((data.code==='fr'?'Français':data.code.toUpperCase())+' · '+data.size+' B','pack'))
+ if(data.active){select42.value='pack';await apply42(data)}
+ $('#remove42').hidden=!data.size||!!data.active
+}
+let synced42=false
+setInterval(()=>{if(key&&!synced42){synced42=true;info42().catch(()=>{synced42=false})}},1000)
+const incoming43=location.hash.match(/^#nk43=([A-Za-z0-9+/=]{70,16384})\.([0-9a-f]{128,160})$/)
+if(incoming43){
+ history.replaceState(null,'',location.pathname)
+ $('#file42').hidden=true
+ $('#install42').textContent='Français · Installation bestätigen / Confirm installation'
+ const wait=setInterval(()=>{if(key&&!$('#controls').hidden){clearInterval(wait);$('#install42').scrollIntoView({block:'center'})}},800)
+}
+$('#install42').onclick=async function(){
+ const file=incoming43?new Blob([Uint8Array.from(atob(incoming43[1]),c=>c.charCodeAt(0))]):$('#file42').files[0]
+ if(!file||file.size>12288||file.size<50){msg42.textContent=' .nklang · max 12 KiB';return}
+ if(select42.querySelector('[value=pack]')&&!confirm('Paket ersetzen? / Replace pack?'))return
+ this.disabled=select42.disabled=true
+ try{
+  const bytes=new Uint8Array(await file.arrayBuffer())
+  await packet42('begin')
+  for(let i=0;i<bytes.length;i+=64){
+   await packet42('add'+i.toString(16).padStart(4,'0')+':'+Array.from(bytes.slice(i,i+64),b=>b.toString(16).padStart(2,'0')).join(''))
+   msg42.textContent=Math.floor(100*i/bytes.length)+'%'
+  }
+  await packet42(incoming43?'signed:'+incoming43[2]:'save')
+  await send('voice=pack')
+  if(!(await packet42('info')).active)throw Error('Activation failed')
+  location.reload()
+ }catch(e){await packet42('abort').catch(()=>{});msg42.textContent=e.message}
+ finally{this.disabled=select42.disabled=false}
+}
+$('#remove42').onclick=async()=>{try{await packet42('remove');await info42();msg42.textContent='OK'}catch(e){msg42.textContent=e.message}}
+$('#voiceLang').onchange=async function(){
+ this.disabled=true
+ try{await send('voice='+this.value)}
+ finally{this.disabled=false;await send('state');location.reload()}
+}
+// endvoice12
+function send(c){count++;pending=pending.then(()=>request(c)).finally(()=>count--);return pending}
+$('form').onsubmit=async e=>{e.preventDefault();if(!count)await send('pair='+$('#pin').value)};
+modes.forEach(b=>b.onclick=()=>send(b.dataset.c));
+for(let el of document.querySelectorAll('#light,#volume')){
+ el.oninput=()=>{editing=true;slider(el)};
+ el.onchange=()=>{editing=false;send(el.id+'='+el.value)};
+ el.onpointercancel=el.onblur=()=>editing=false
+}
+;['Freundlich','Fröhlich','Zwinkern','Neugierig','Überrascht','Konzentriert','Traurig','Müde','Schlafend'].forEach((t,i)=>$('#pose').add(new Option(t,i)));
+$('#pose').onchange=e=>send(e.target.value==='-1'?'face':'pose='+e.target.value);
+$('#apply13').onclick=()=>{
+ const code=$('#learnCode').value.trim();
+ if(!/^N13-([0-9]{5}-){3}[1-4]$/.test(code)){alert('Profilcode prüfen.');return}
+ if(confirm('Die Lernwerte auf diesem Mini ersetzen?')){send('behavior='+code);$('#learnCode').value=''}
+}
+$('#clear13').onclick=()=>{if(confirm('Persönlichkeit vom Mini löschen?'))send('behavior=')}
+$('#arrive13').onclick=()=>send('arrive')
+$('#away13').onclick=()=>send('away')
+$('#say').onclick=()=>send(state.talk?'stop':'hello');
+$('#forget').onclick=()=>{if(!count)pairing()};
+{
+ const field=$('#askMini input'),log=$('#dialogLog'),hint=$('#talkHint'),mic=$('#listen18')
+ let follow=0,busy=false,recognition=null,revision=0
+ const topics=[
+ [5,/not happy/],[6,/nicht traurig|nicht schlecht|gut drauf|freue mich|happy|great|mir geht es gut|mir gehts gut/],
+ [5,/traurig|schlecht|einsam|nicht gut|sad|lonely|not happy|not good/],
+ [11,/wie spaet|uhr|uhrzeit|time/],[3,/mein name|wie heisse ich|wer bin ich|my name|who am i/],
+ [4,/hobby|hobbys|hobbies/],[2,/wie geht|wie geht s|wie fuehlst|wie gehts|how are you|how do you feel/],
+ [7,/idee|spielen|vorschlag|idea|play|bored|langweilig/],[10,/tschuess|gute nacht|bis bald|bye|good night/],
+ [12,/danke|thanks|thank you/],[13,/hilfe|help|was kannst du|what can you do/],
+ [1,/hallo|hi|hey|guten morgen|hello|good morning/],[9,/nein|no|lieber nicht|not now/],[8,/ja|gerne|gern|klar|yes|sure|okay|ok/]]
+
+ function bubble(text,mine){
+  const row=document.createElement('p');row.textContent=text
+  if(mine)row.className='mine'
+  log.append(row);while(log.children.length>24)log.firstElementChild.remove()
+  log.scrollTop=log.scrollHeight
+ }
+ function wipe(){
+  revision++;follow=0;log.replaceChildren();field.value='';hint.textContent=''
+  if(recognition)recognition.abort()
+ }
+ $('#clear18').onclick=wipe
+ $('#stop18').onclick=()=>{window.speechSynthesis?.cancel();send('stop')}
+ $('#forget').addEventListener('click',()=>{wipe();$('#owner18').value=$('#hobby18').value=''})
+ async function ask(input){
+  input=input.trim()
+  if(!input||busy||recognition)return
+  const norm=input.toLowerCase().replaceAll('ß','ss').replaceAll('ü','ue').replaceAll('ä','ae').replace(/[^a-z0-9]+/g,' ').trim()
+  const intent=topics.find(([,re])=>new RegExp('(?:^| )(?:'+re.source+')(?: |$)').test(norm))?.[0]||0
+  const detail=[1,3].includes(intent)?$('#owner18').value:[4,7].includes(intent)||intent===8&&follow===1?$('#hobby18').value:''
+  const bytes=new TextEncoder().encode(detail.trim().replace(/["\\]/g,''))
+  if(bytes.length>64){hint.textContent='Bitte kürze Name oder Hobby.';return}
+  const hex=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')
+  const audio=$('#read18').checked,rev=revision
+  busy=true;hint.textContent='Nookik überlegt …'
+  try{
+   const r=await send('talk:'+String(intent).padStart(2,'0')+follow+Number(audio)+hex)
+   if(rev!==revision)return
+   if(!r?.answer){hint.textContent='Bitte warte, bis Nookik fertig ist, und schließe das Displaymenü. Dann erneut senden.';return}
+   follow=r.next;bubble(input,true);bubble(r.answer,false)
+   if(field.value.trim()===input)field.value=''
+   if(audio&&!r.spoken&&document.documentElement.lang!=='de'&&window.speechSynthesis){
+    const u=new SpeechSynthesisUtterance(r.answer);u.lang=document.documentElement.lang;speechSynthesis.cancel();speechSynthesis.speak(u);hint.textContent=''
+   }else hint.textContent=audio&&!r.spoken?'Ton nicht verfügbar. Prüfe die Lautstärke.':''
+  }finally{busy=false}
+ }
+ $('#askMini').onsubmit=e=>{e.preventDefault();ask(field.value)}
+ document.querySelectorAll('#dialogLog + .quick button').forEach(b=>b.onclick=()=>ask(b.textContent))
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition
+ mic.hidden=!R
+ mic.onclick=()=>{
+  if(recognition){recognition.stop();return}
+  const r=new R(),rev=revision;r.lang='de-DE'
+  r.onresult=e=>{if(rev===revision){field.value=e.results[0][0].transcript.slice(0,240);hint.textContent='Text prüfen und senden.'}}
+  r.onerror=()=>{if(rev===revision)hint.textContent='Diktieren nicht verfügbar. Bitte tippen.'}
+  r.onend=()=>{recognition=null;mic.textContent='Sprechen'}
+  try{r.start();recognition=r;mic.textContent='Aufnahme beenden'}catch{hint.textContent='Bitte tippen.'}
+ }
+}
+if(key)send('state');else pairing();
+setInterval(()=>{if(key&&!document.hidden&&!count&&!editing)send('state')},2000)
+/*QUIZ-BEGIN*/
+;;(()=>{
+const bank=[["Erdkunde", "Welche Hauptstadt liegt an\nder Donau?", ["Warschau", "Prag", "Wien"], 2], ["Biologie", "Welches Organ bildet\nInsulin?", ["Leber", "Bauchspeicheldrüse", "Milz"], 1], ["Geschichte", "Wann fiel die Berliner\nMauer?", ["1989", "1991", "1985"], 0], ["Technik", "Was misst man in Hertz?", ["Leistung", "Spannung", "Frequenz"], 2], ["Politik", "Wer wählt den\nBundeskanzler?", ["Bundesrat", "Bundestag", "Bundesversammlung"], 1], ["Natur", "Welches Gas nehmen\nPflanzen bei der\nFotosynthese auf?", ["Kohlendioxid", "Helium", "Wasserstoff"], 0], ["Kultur", "Wer schrieb den Roman\nTschick?", ["Erich Kästner", "Wolfgang Herrndorf", "Cornelia Funke"], 1], ["Sport", "Wie viele Spieler stehen\nbeim Volleyball pro Team\nauf dem Feld?", ["Sieben", "Sechs", "Fünf"], 1], ["Weltraum", "Welcher Planet hat den\nkürzesten Umlauf um die\nSonne?", ["Venus", "Merkur", "Mars"], 1], ["Alltag", "Was bedeutet Inflation?", ["Steigende Zinsen", "Sinkende Preise", "Allgemeiner Preisanstieg"], 2], ["Erdkunde", "Welches Land grenzt an\nPortugal?", ["Spanien", "Frankreich", "Italien"], 0], ["Biologie", "Wo findet der Gasaustausch\nin der Lunge statt?", ["Kehlkopf", "Luftröhre", "Lungenbläschen"], 2], ["Geschichte", "In welchem Land begann die\nindustrielle Revolution?", ["Deutschland", "Frankreich", "Großbritannien"], 2], ["Technik", "Was speichert ein QR-Code\ndirekt?", ["Elektrische Ladung", "Digitale Daten", "Funkwellen"], 1], ["Politik", "Wie heißt die deutsche\nVerfassung?", ["Staatsvertrag", "Bundesordnung", "Grundgesetz"], 2], ["Natur", "Was zeigt die Stärke eines\nErdbebens an?", ["Luftdruck", "Magnitude", "Breitengrad"], 1], ["Kultur", "Wer malte die Mona Lisa?", ["Pablo Picasso", "Claude Monet", "Leonardo da Vinci"], 2], ["Sport", "Wie lang ist ein Marathon\nungefähr?", ["52 Kilometer", "32 Kilometer", "42 Kilometer"], 2], ["Weltraum", "Welche Kraft hält den Mond\nauf seiner Bahn um die\nErde?", ["Gravitation", "Reibung", "Magnetismus"], 0], ["Alltag", "Welche Angabe zeigt den\nStromverbrauch auf der\nRechnung?", ["Volt", "Kilowattstunden", "Ampere"], 1], ["Erdkunde", "In welches Meer mündet der\nNil?", ["Mittelmeer", "Rotes Meer", "Schwarzes Meer"], 0], ["Biologie", "Was transportiert\nSauerstoff im Blut?", ["Adrenalin", "Insulin", "Hämoglobin"], 2], ["Geschichte", "Wann begann der Erste\nWeltkrieg?", ["1914", "1918", "1939"], 0], ["Technik", "Welche Einheit misst\nelektrische Spannung?", ["Volt", "Watt", "Ohm"], 0], ["Politik", "Welche Gewalt üben\nGerichte aus?", ["Legislative", "Exekutive", "Judikative"], 2], ["Natur", "Wie nennt man den Übergang\nvon Wasserdampf zu Wasser?", ["Verdunstung", "Kondensation", "Sublimation"], 1], ["Kultur", "Wer schrieb Romeo und\nJulia?", ["Schiller", "Shakespeare", "Goethe"], 1], ["Sport", "Bei welcher Sportart gibt\nes einen Slam Dunk?", ["Volleyball", "Handball", "Basketball"], 2], ["Weltraum", "Wie lange braucht\nSonnenlicht etwa bis zur\nErde?", ["8 Minuten", "8 Sekunden", "8 Stunden"], 0], ["Alltag", "Was bedeutet netto beim\nGehalt?", ["Vor Abzügen", "Nach Abzügen", "Nur Zuschläge"], 1], ["Erdkunde", "Welche Stadt liegt auf\nzwei Kontinenten?", ["Rom", "Athen", "Istanbul"], 2], ["Biologie", "Was enthält die\nErbinformation einer\nZelle?", ["Stärke", "DNA", "Fett"], 1], ["Geschichte", "Wann wurde das Euro-\nBargeld in Deutschland\neingeführt?", ["2002", "1999", "2005"], 0], ["Technik", "Was ist ein\nBetriebssystem?", ["Linux", "Firefox", "Bluetooth"], 0], ["Politik", "Wo sitzt der\nInternationale\nGerichtshof?", ["Den Haag", "Genf", "Brüssel"], 0], ["Natur", "Was ist der\nHauptbestandteil der Luft?", ["Sauerstoff", "Stickstoff", "Kohlendioxid"], 1], ["Kultur", "Welches Instrument hat\nmeist 88 Tasten?", ["Klavier", "Akkordeon", "Cembalo"], 0], ["Sport", "Wie viele Ringe hat das\nolympische Symbol?", ["Fünf", "Sechs", "Sieben"], 0], ["Weltraum", "Was verursacht vor allem\ndie Jahreszeiten?", ["Abstand zur Sonne", "Neigung der Erdachse", "Phasen des Mondes"], 1], ["Alltag", "Was ist bei einem Kredit\nder Zins?", ["Kosten fürs Leihen", "Tilgung", "Kontostand"], 0]]
+globalThis.nookikQuestion36=()=>bank[Math.floor(Math.random()*bank.length)]
+const style=`
+:host{display:block;margin:14px 0;color:#f6fafc;font:500 16px/1.35 system-ui,sans-serif;letter-spacing:normal;text-align:left}
+*{box-sizing:border-box}
+article{border:1px solid #335478;border-radius:26px;padding:18px;background:radial-gradient(ellipse at 99% 0,#174d63 0,transparent 58%),linear-gradient(135deg,#102441,#11182f);box-shadow:0 10px 24px #020e2214}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+small{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#90f4df;text-transform:uppercase}
+h2{font-size:24px;letter-spacing:-.9px;line-height:1.16;margin:5px 0}
+h3{font-size:20px;letter-spacing:-.4px;margin:17px 0}
+p{font-size:14px;color:#c1d5e7;margin:8px 0 14px}
+svg{width:63px;height:53px;flex-shrink:0}
+button{border:none;cursor:pointer;min-height:48px;color:inherit;background:#243957;border-radius:16px;padding:11px 14px;font:inherit;font-weight:680;touch-action:manipulation}
+button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #ffca64}
+.primary{background:linear-gradient(110deg,#83f7d1,#5cd9fc);color:#082137}
+.line button{flex:1;white-space:nowrap;font-size:15px}
+.answer{display:flex;width:100%;margin:8px 0;align-items:center;gap:12px;text-align:left;border:1px solid #385379;overflow-wrap:anywhere}
+b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#10233f;color:#90f4df;flex-shrink:0}
+.ok{background:#125549;border-color:#76ebc3}.miss{background:#633646;border-color:#f8a6ac}
+footer{margin-top:13px;font-size:14px}
+footer button{padding:9px 10px;min-height:44px}
+.progress{display:flex;gap:5px;margin:14px 0}.progress i{height:5px;flex:1;border-radius:8px;background:#3a5270}.progress .done{background:#79edcb}
+strong{color:#ffdc91}output{color:#ffdc91;font-size:14px;display:block}
+`
+const mascot=happy=>`<svg viewBox="0 0 76 60" aria-hidden="true"><path fill="#96f4dc" d="M66 0l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><g fill="#4adefa"><ellipse cx="19" cy="27" rx="15" ry="19"/><ellipse cx="51" cy="27" rx="15" ry="19"/></g><g fill="#091e39"><ellipse cx="21" cy="27" rx="10" ry="14"/><ellipse cx="49" cy="27" rx="10" ry="14"/></g><g fill="white"><circle cx="24" cy="20" r="4"/><circle cx="52" cy="20" r="4"/></g><path fill="none" stroke="#88efdb" stroke-width="4" stroke-linecap="round" d="${happy?'M25 49q10 14 20 0':'M30 52q5 3 10 0'}"/></svg>`
+const day=()=>{
+ const parts=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
+ return Math.floor(Date.parse(parts+'T00:00:00Z')/86400000)%bank.length
+}
+function localRound(size){
+ const seed=size===1?day():Math.floor(Math.random()*bank.length)
+ return [0,seed,0,size,-1,0,0,0]
+}
+const btn=(i,t,cl='')=>`<button type="button" class="${cl}" data-id="${i}">${t}</button>`
+class QuizElement extends HTMLElement{
+ connectedCallback(){
+  if(this.shadowRoot)return
+  const root=this.attachShadow({mode:'open'})
+  root.innerHTML='<style>'+style+'</style><article><div></div><output aria-live="polite"></output></article>'
+  const el=root.querySelector('div'),note=root.querySelector('output')
+  const phone=this.hasAttribute('remote')
+  let state=[0,0,0,0,-1,0,0,0],busy=false,old='',read=false
+  const speak=t=>{
+   if(!window.speechSynthesis)return
+   speechSynthesis.cancel()
+   if(!read)return
+   const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';speechSynthesis.speak(u)
+  }
+  const emotion=(kind,ok,end)=>this.dispatchEvent(new CustomEvent('quizreaction',{detail:{kind,ok,end}}))
+  const render=()=>{
+   const [version,id,pos,total,choice,score,reading,auto]=state
+   const [cat,q,answers,key]=bank[id]
+   const answered=choice>=0,right=choice===key
+   const head=`<header><div><small>Nookik · Quiz 1.1</small><h2>${total?cat:'Lust auf ein Quiz?'}</h2></div>${mascot(!total||right)}</header>`
+   if(auto&&total){
+    el.innerHTML='<button data-id="47" style="width:100%;font-size:25px">❔<br>'+q+'</button>'
+   }else if(!total){
+    el.innerHTML=head+'<p>40 Fragen · 10 Kategorien</p><div class="line">'+btn(40,'Tagesfrage','primary')+btn(41,'5 Fragen')+'</div>'
+   }else{
+    const progress=Array.from({length:total},(_,i)=>'<i class="'+(i<=pos?'done':'')+'"></i>').join('')
+    el.innerHTML=head+`<div class="progress">${progress}</div><header><small>${auto?'Spontanfrage':total===1?'Tagesfrage':'Frage '+(pos+1)+' / 5'}</small><strong>★ ${score}</strong></header><h3>${q.replaceAll('\n',' ')}</h3>`+
+     answers.map((a,i)=>`<button type="button" data-id="${42+i}" class="answer ${answered?i===key?'ok':i===choice?'miss':'':''}" ${answered?'disabled':''}><b>${answered&&i===key?'✓':'ABC'[i]}</b>${a}</button>`).join('')+
+     (answered?`<p role="status">${right?'Richtig!':'Die Lösung ist '+answers[key]+'.'} ${pos+1===total?score+' von '+total+' richtig.':''}</p>`:'')+
+     '<footer>'+btn(1,'Beenden')+(answered?btn(46,pos+1===total?'Fertig':'Weiter','primary'):phone?btn(45,reading?'Stopp':'Hören'):'')+'</footer>'
+   }
+   if(total&&!answered&&!phone&&window.speechSynthesis)el.insertAdjacentHTML('beforeend','<footer>'+btn(45,'Vorlesen')+'</footer>')
+  }
+  const remote=async id=>{
+   if(busy)return
+   busy=true
+   try{
+    const data=await send('quiz:'+(id===0?'state':state[0]+'/'+id))
+    if(!data?.quiz){if(id)note.textContent='Bitte schließe andere Menüs und prüfe die Uhrzeit am Mini.';return}
+    const next=JSON.stringify(data.quiz)
+    if(next!==old){state=data.quiz;old=next;render();note.textContent=''}
+   }finally{busy=false}
+  }
+  el.onclick=e=>{
+   const b=e.target.closest('button');if(!b||b.disabled)return
+   const n=Number(b.dataset.id)
+   if(phone){remote(n);return}
+   if(n===45){const [,q,a]=bank[state[1]];read=true;speak(q+' '+a.join('. '));return}
+   if(read){speechSynthesis.cancel();read=false}
+   else if(n===40||n===41){state=localRound(n===40?1:5);emotion('start')}
+   else if(n===1||n===46&&state[2]+1===state[3]){state=localRound(0);if(read)speechSynthesis.cancel()}
+   else if(n===46){
+    state[2]++;state[4]=-1
+    state[1]=Math.floor(state[1]/10)*10+(state[1]+1)%10
+   }else if(n>=42&&n<=44&&state[4]<0){
+    state[4]=n-42;const ok=state[4]===bank[state[1]][3]
+    if(ok)state[5]++
+    emotion('answer',ok,state[3]===5&&state[2]===4)
+   }
+   render()
+  }
+  render()
+  if(phone){
+   this.timer=setInterval(()=>{if(!document.hidden&&key&&!count&&!editing&&!$('#controls').hidden)remote(0)},1250)
+  }
+ }
+ disconnectedCallback(){clearInterval(this.timer)}
+}
+customElements.define('nookik-quiz',QuizElement)
+})()
+;(()=>{
+const b=$('#save37'),status=$('#status37'),rotation=$('#rotate37')
+const inputs=['Aktuell','Politik','Wirtschaft','Wissen','Kultur','Sport'].map(name=>{
+ const label=document.createElement('label'),input=document.createElement('input')
+ input.type='checkbox';label.style.display='block';label.append(input,' '+name);$('#choices37').append(label);return input
+})
+async function update(save){
+ const topics=inputs.reduce((v,e,i)=>v|(Number(e.checked)<<i),0)
+ if(save&&!topics){status.textContent='Bitte mindestens ein Thema wählen.';return}
+ b.disabled=true;status.textContent='Verbinde …'
+ const data=await send(save?'news:'+topics+'/'+Number(rotation.checked):'news:state')
+ if(!data){status.textContent='Mini prüfen und erneut öffnen.';return}
+ inputs.forEach((e,i)=>e.checked=!!(data.topics&(1<<i)))
+ rotation.checked=!!data.rotation
+ status.textContent=(save?'Gespeichert. ':'')+(data.active?'Random ist aktiv.':'Random ist ausgeschaltet.')
+ b.disabled=false
+}
+$('#news37').ontoggle=()=>{if($('#news37').open){$('#rotation38').open=false;update(false)}}
+b.onclick=()=>update(true)
+})()
+;(()=>{
+ const panel=$('#rotation38'),fields=$('#fields38'),info=$('#status38'),active=$('#active38'),slider=$('#seconds38'),reload=$('#refresh38')
+ let rev='',busy=false,extras=[]
+ const choice=(parent,name,bit)=>{
+  const label=document.createElement('label'),input=document.createElement('input')
+  input.type='checkbox';input.value=String(bit);label.append(input,' '+name);parent.append(label);return input
+ }
+ const base=['Uhr','Quiz','Wetter','Gefühle','News'].map((name,i)=>choice($('#base38'),name,2<<i))
+ base[2].parentElement.hidden=true;base[4].parentElement.hidden=true;
+ const bits=list=>list.reduce((v,e)=>e.checked?v|Number(e.value):v,0)
+ slider.oninput=()=>{
+  $('#duration38').textContent=slider.value+' Sekunden'
+  slider.style.setProperty('--fill',100*(slider.value-5)/115+'%')
+ }
+ async function update(save){
+  if(busy)return
+  busy=true;fields.disabled=reload.disabled=true
+  info.textContent=save?'Speichere …':'Lade Einstellungen …'
+  try{
+   const cmd=save?[bits(base)|1,bits(extras),slider.value,Number(active.checked),rev].join('/'):'state'
+   const s=await send('rotation:'+cmd)
+   if(!s){info.textContent='Mini prüfen, offene Menüs schließen und neu laden.';return}
+   rev=s.rev;active.checked=!!s.enabled;slider.value=s.seconds;slider.oninput()
+   base.forEach(e=>e.checked=!!(s.mask&e.value))
+   const host=$('#extra38');host.replaceChildren();extras=[]
+   const names=['Pomodoro','Würfel','Social Quiz',s.timer||'Timer','Magic Ball','Münzwurf','Memory','Reaktion','Glücksrad']
+   names.forEach((name,i)=>{
+    const bit=1<<i
+    if(s.installed&bit){const e=choice(host,name,bit);e.checked=!!(s.extra&bit);extras.push(e)}
+   })
+   if(!extras.length)host.textContent='Noch keine Social-Skills installiert.'
+   fields.disabled=false
+   info.textContent=(save?'Gespeichert. ':'')+(s.mask===1&&!s.extra?'Nur das Gesicht ist ausgewählt.':s.enabled?'Random ist aktiv.':'Random ist ausgeschaltet.')
+   if(save){$('#news37').open=false;send('state')}
+  }finally{busy=false;reload.disabled=false}
+ }
+ panel.ontoggle=()=>{if(panel.open){$('#news37').open=false;update(false)}}
+ reload.onclick=()=>update(false)
+ $('#save38').onclick=()=>update(true)
+})()
+
+/*QUIZ-END*/</script></body></html>

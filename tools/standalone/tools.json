@@ -1,0 +1,7 @@
+{
+  "esptool-v5.3.1-linux-aarch64.tar.gz": "dd2613cdc8e73d1200a3daff2025ff51daa5bbdb3a352fe35d6b7377891aecc8",
+  "esptool-v5.3.1-macos-arm64.tar.gz": "f63f7203d88cfe4c17aea34d6cf82769458ce204e49a05816c6384c2d299e6ca",
+  "esptool-v5.3.1-windows-amd64.zip": "2b4a73c45db27426685896f64ce3e557f63a64f43cc100cb65c0cc3486af96d3",
+  "esptool-v5.3.1-macos-amd64.tar.gz": "f8ec4fcaf7d79845a0e8ad60b24be9f584d8fe03f341b5ad4ec0df0ec855e670",
+  "esptool-v5.3.1-linux-amd64.tar.gz": "e9cc641f8e4a0b644b52836d7a6b59f3c6d3261213c5ccc41f8f3c3035d06aa4"
+}
