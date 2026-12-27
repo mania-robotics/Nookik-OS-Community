@@ -32,3 +32,8 @@ esptool._main()
 # The serial helper has no Berkeley DB dependency.
 if key.startswith('linux-'):
  for ext in (dest/'python/lib/python3.12/lib-dynload').glob('_dbm.*.so'): ext.unlink()
+
+# Resolve MSVC through the installed system runtime, never the redistributable DLLs.
+if key == "windows-amd64":
+    for name in ("vcruntime140.dll", "vcruntime140_1.dll"):
+        (dest / "python" / name).unlink()

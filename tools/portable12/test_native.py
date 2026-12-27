@@ -58,12 +58,21 @@ with tempfile.TemporaryDirectory() as work:
     run("go", "test", "-count=1", "-v", ".", cwd=wd)
     usb = wd / "usb"
     run(sys.executable, src / "runtime.py", os.getenv("NOOKIK_CACHE", str(wd/"cache")), usb, target)
+    # Installer 1.2.1 distribution policy, before executing the shared helper.
+    for path in usb.rglob("*"):
+        name = path.name.lower()
+        if name.startswith(("vcruntime", "msvcp140")) and name.endswith(".dll"):
+            raise RuntimeError("Microsoft runtime must be installed separately")
+        if target.startswith("linux") and name.startswith("_dbm.") and name.endswith(".so"):
+            raise RuntimeError("Unexpected database extension")
+    if not (usb / "packages" / "esptool" / "__init__.py").is_file():
+        raise RuntimeError("Missing esptool source")
     expected = digest(usb)
     print("Runtime SHA256", expected, flush=True)
     reference = {
         "linux-amd64": "25f83092f6d00bc17043e9f9e731191227f60c24f791d819d51b163b7a1e6877",
         "linux-arm64": "38fd3a2eb2a64e2317279a08ae729ea3a9e8f5fab361b883c537413d508ff396",
-        "windows-amd64": "c99339007386b75ac477999191c5f1571c1d6219c3de6645ec0dcc20dfb3466f"
+        "windows-amd64": "3e0801f5a112fc4db5ae66173843753f2163d0a109d7619f4fe9caa450b9b1df"
     }
     if expected != reference[target]:
         raise RuntimeError("Runtime differs from packaged USB helper")
