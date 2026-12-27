@@ -970,7 +970,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "fcbd5292196f17e33f6e0619708b46f0b8e9383c33b6d5e3e04c1d39c7e8e046"
+          "content": "4d0c3d85cad50c65658be37bb6942153efcc6ca5083f5071519594fa361fd4e9"
         }
       ],
       "licenses": [
@@ -1495,7 +1495,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "dcb254bf92c645fcf0ccc14a3c5bf16115d1ec621f582573aca8b27259641168"
+          "content": "18c30a1e9b9407aada18b6056f54d41b8222e6be67430f1433513fa82ab5df05"
         }
       ],
       "licenses": [

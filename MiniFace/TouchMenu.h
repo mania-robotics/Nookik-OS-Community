@@ -606,6 +606,9 @@ void menuLoop(uint32_t now){
   static uint32_t weatherFrame=0;
   if(page==17 && now-weatherFrame>=2000){weatherFrame=now;repaint=true;}
   if(page==16 && now-weatherFrame>=100){weatherFrame=now;repaint=true;}
+  bool previewQuiz=(page==18&&Play::automatic)||
+                   (page==23&&MiniSkills::passive&&MiniSkills::selected==2);
+  if(Bulletin36::animateBox(previewQuiz,now))repaint=true;
   if(repaint && page)paintMenu();
 }
 
