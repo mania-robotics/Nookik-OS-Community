@@ -28,7 +28,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent/'packages'))
 import esptool
 esptool._main()
-""")
+""", newline="\n")
 # The serial helper has no Berkeley DB dependency.
 if key.startswith('linux-'):
  for ext in (dest/'python/lib/python3.12/lib-dynload').glob('_dbm.*.so'): ext.unlink()
