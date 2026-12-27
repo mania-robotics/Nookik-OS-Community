@@ -1,4 +1,4 @@
-# Nookik OS 4.4.3 · Herkunft und Lizenzen / Provenance and licensing
+# Nookik OS 4.4.4 · Herkunft und Lizenzen / Provenance and licensing
 
 **DE** · Dies ist eine Quellcode-Vorschau. Die [MPL 2.0](../LICENSE) gilt für den entsprechend gekennzeichneten Projektcode. Abweichende Hinweise bleiben erhalten. Die [Lizenzübersicht](../THIRD_PARTY_NOTICES.md) und die [Komponentenliste](DEPENDENCIES.md) unterscheiden mitgelieferte Dateien und externe Build-Eingaben. Nookik Social und die privaten Stimmen gehören nicht zu diesem Paket.
 

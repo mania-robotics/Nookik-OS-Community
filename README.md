@@ -1,4 +1,4 @@
-# Nookik OS 4.4.3
+# Nookik OS 4.4.4
 
 A companion for the ESP32-S3 Mini M02. Try stroking and tickling the face in the desktop renderer.
 

@@ -32,7 +32,7 @@ function render(s){
  previous=k;
  const [n,title,hint]=labels[k];
  const busy=["encrypt","prewrite","password","scan","probe","compile","backup","write","verify","canceling"].includes(k);
- el("edition").textContent=s.edition+"  /  4.4.0";
+ el("edition").textContent=s.edition+"  /  4.4.4";
  el("count").textContent="SCHRITT 0"+n+" / 03";
  document.querySelectorAll("li").forEach((li,i)=>li.classList.toggle("active",i===n-1));
  el("title").textContent=title;

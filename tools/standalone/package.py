@@ -43,13 +43,15 @@ for file, expected in json.loads(Path("tools.json").read_text()).items():
     target = {"macos": "darwin"}.get(system, system)
     arch = {"aarch64": "arm64"}.get(arch, arch)
     suffix = ".exe" if system == "windows" else ""
-    name = "Nookik-" + edition + "-1.1.4-" + platform
+    name = "Nookik-" + edition + "-4.4.4-Installer-1.1.4-" + platform
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp) / name
         base.mkdir()
         if edition == "OS":
             source = cache / "Nookik-OS-source.zip"
             with zipfile.ZipFile(source) as src:
+                if src.read("VERSION").strip() != b"4.4.4":
+                    raise ValueError("Unexpected OS source version")
                 for local in Path(".").iterdir():
                     if local.is_file() and local.suffix in {".go", ".mod", ".sum", ".html", ".js", ".css", ".py", ".json", ".txt"}:
                         if local.read_bytes() != src.read("tools/standalone/" + local.name):
@@ -116,7 +118,7 @@ for file, expected in json.loads(Path("tools.json").read_text()).items():
             if arch == "arm64" and os.uname().machine == "arm64":
                 run(exe, "--check")
         (base / "START.txt").write_text(
-            "Nookik " + edition + " · Installer 1.1.4 · Mini M02 · Firmware 4.4.0\n" + Path("START.txt").read_text()
+            "Nookik " + edition + " · Installer 1.1.4 · Mini M02 · Firmware 4.4.4\n" + Path("START.txt").read_text()
         )
         if edition == "OS":
             with (base / "START.txt").open("a", encoding="utf-8") as notice:

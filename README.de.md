@@ -1,4 +1,4 @@
-# Nookik OS 4.4.3
+# Nookik OS 4.4.4
 
 Ein Begleiter für den ESP32-S3 Mini M02. Probiere Streicheln und Kitzeln im Desktop-Simulator aus.
 

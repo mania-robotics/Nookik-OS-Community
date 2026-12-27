@@ -1,6 +1,6 @@
 # Nookik Installer 1.1.4 · Mini M02
 
-Die internen Testpakete enthalten den Assistenten, das USB-Werkzeug und eine Firmwarevorlage für 4.4.0. Das GitHub-Quellarchiv enthält keine ausführbaren Programme, Schlüssel oder Firmwareabbilder. Python, Go, Arduino IDE und Arduino CLI sind auf dem Zielrechner nicht erforderlich. Benötigt werden ein aktueller Desktopbrowser und Zugriff auf den seriellen USB-Anschluss.
+Die internen Testpakete enthalten den Assistenten, das USB-Werkzeug und eine Firmwarevorlage für 4.4.4. Das GitHub-Quellarchiv enthält keine ausführbaren Programme, Schlüssel oder Firmwareabbilder. Python, Go, Arduino IDE und Arduino CLI sind auf dem Zielrechner nicht erforderlich. Benötigt werden ein aktueller Desktopbrowser und Zugriff auf den seriellen USB-Anschluss.
 
 | Ziel | Paketkennung | Start nach dem Entpacken |
 | --- | --- | --- |

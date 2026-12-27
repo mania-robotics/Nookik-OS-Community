@@ -6,7 +6,7 @@
     "component": {
       "type": "firmware",
       "name": "Nookik OS",
-      "version": "4.4.3",
+      "version": "4.4.4",
       "bom-ref": "nookik-os"
     }
   },
@@ -795,7 +795,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "190bfd3872aadf8751c8ef07358e711076e870ba91becafdb37993252c5707aa"
+          "content": "0c715afd9c62f82d7fdd174eaa9be95c557a937906e11337f36c8949d903c31d"
         }
       ]
     },
@@ -1640,7 +1640,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b0448a348222cdfc629197907fe0cc12e9238cd517a3efb30ecc37cb598def3f"
+          "content": "69306b6abc33232cf73ffc2cd0d4f429d60449b3e16dfee5b8cb7d4310046390"
         }
       ]
     },
@@ -1652,7 +1652,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "12ef1cf8c19bc035e62cb56e3fa887bce448bf8094efa24d019151ca4e416905"
+          "content": "6bab8fdbad12af885c8ec113c5d32ec6e399cd2b3acbe69e909610bc62d72a92"
         }
       ]
     },
@@ -1700,7 +1700,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2c3e997bdb234d5b36999858897763b30d13b32e7ee5747e05d4bfe2ab6cc2b5"
+          "content": "c4f2e4aff75ea84c64d9f455c4499f47ab56ff8389daea6a1017ea4424d808e9"
         }
       ]
     },
@@ -2059,7 +2059,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f85671f711110bbc3ebd012bae5f9c99bf1037e5050b59f161bee1dd11d179c2"
+          "content": "e890052c2b236c90d54c0adf68c43f4f2342bfdd14e99b52ecbaef74726282a8"
         }
       ]
     },
@@ -2083,7 +2083,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a7b23242306b74e6d9acb20f6fabc94d5d517a6dab91d3aeb6dba43d4048f587"
+          "content": "45c4b06b7d6e3fbabd74cb210f4cbf05baffa0f19cd55c662ca8689de96e1eb7"
         }
       ]
     },
@@ -2143,7 +2143,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "6c64a2d03fdedeff26a31e91ea899e316350476f7814b4545b24d3a554071a04"
+          "content": "f5c44906c77ac1335c5793bc36d6f922c2aff0e8f89089ba56745034f0423874"
         }
       ]
     },
@@ -2179,7 +2179,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a7ee18d9e5b1622ab86a498ece07d9865e2edf357845e75e1672141b307079b5"
+          "content": "3fd5ed220186af851bd973619afef2ec4c11c26d8afa4ac70dd7c502754f72b6"
         }
       ]
     },
@@ -2610,7 +2610,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d9daca2a5e028b8c8cf6c790c08c967d9bff3fb4fd370a98d84572df5dbd2766"
+          "content": "7c92ebdf2f76006b6da2f3915592a2aec80dc3c2379d22244babb927d4b6f20e"
         }
       ]
     },
@@ -2622,7 +2622,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "815da9a21a69dfb023d7db15d2456798af1f41072852ef68317ff7a96a95abe6"
+          "content": "21738fc7901a453a9c7024003cd7e020c70d13da6e0e8635711b5270fb5cd650"
         }
       ]
     },
@@ -2710,7 +2710,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e412e72b4033671b27492fd2785068d9e8d496c3959d2fe2297f3cd8e252983c"
+          "content": "e32fa357136bf1d2a3f1ef5988af933972b36b826c0c04b27efa2fe83b91e256"
         }
       ],
       "licenses": [
@@ -2960,7 +2960,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ab1f34357c58e4f72dfeaf50c614801738fc31f20e29904d32bfe0846bc4713f"
+          "content": "e87ae3a94b70cf508afb239924c6548ea55e80ce6fd7ac3a498f983b06538ea2"
         }
       ]
     },
@@ -2972,7 +2972,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "15676ff45eb22f8b44948c5b62923a7c577ed0500f023727aa21485592763312"
+          "content": "38526b7a08cc784b41b52752d37e88efc7c62cea6cf12f0cea9d52c9b743c383"
         }
       ]
     },
@@ -3022,7 +3022,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3d4f1b155731b22fa61913699132dec7e863d1313280b05b845b0917e67d258b"
+          "content": "0279839a5983b1dfc0505e53646830a382b64b50b7149b45bbb43a43f0b7c494"
         }
       ],
       "licenses": [

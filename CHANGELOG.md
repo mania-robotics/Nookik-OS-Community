@@ -1,3 +1,9 @@
+# v4.4.4 · Binary release candidate · 2026-12-27
+
+- Align desktop labels and archive names with the firmware release. Verify VERSION in the bundled OS source archive.
+- Include the centered random quiz with animated mystery box.
+- Review builds only. Never share a raw device image or a personalized backup.
+
 # v4.4.3 · Security & License Hardening · 2026-12-27
 
 Public source preview. Provision Go from verified archives, select OpenSSL 3 on Windows, update pinned actions and package OS sources with standalone installers. The German Mac guide uses Bitstream Vera. The device runtime remains 4.4.0 and installer runtime 1.1.4. See [distribution checks](docs/DISTRIBUTION.md).

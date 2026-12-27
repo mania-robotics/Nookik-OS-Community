@@ -1,6 +1,6 @@
-# Mania Robotics · Nookik OS 4.4.3
+# Mania Robotics · Nookik OS 4.4.4
 
-**Öffentliche Quellcode-Vorschau vom 27.12.2026 · Mini M02.** Rechteinhaber ist Heiko Mania. Diese Version dokumentiert den Quellstand. Die Laufzeit entspricht 4.4.0, der Installer bleibt bei 1.1.4.
+**Öffentliche Quellcode-Vorschau vom 27.12.2026 · Mini M02.** Rechteinhaber ist Heiko Mania. Diese Version dokumentiert den Quellstand. Die Random-Quizansicht zeigt die animierte Fragezeichenbox. Der Installer bleibt bei 1.1.4.
 
 ## Vom ersten Bild zum eigenen Quiz
 

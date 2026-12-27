@@ -1,4 +1,4 @@
-# Weitergabe von Nookik OS 4.4.3
+# Weitergabe von Nookik OS 4.4.4
 
 Diese Version stellt den Quellcode bereit. Beachte beim Bau eigener Pakete die Bedingungen der eingebundenen Komponenten. Geräteabbilder und Schlüssel gehören nicht in öffentliche Downloads.
 

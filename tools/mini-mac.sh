@@ -7,7 +7,7 @@ fail(){ echo "$1" >&2; exit 1; }
 cli="/Applications/Arduino IDE.app/Contents/Resources/app/lib/backend/resources/arduino-cli"
 tool="$HOME/Library/Arduino15/packages/esp32/tools/esptool_py/5.3.1/esptool"
 lib="$HOME/Documents/Arduino/libraries/GFX_Library_for_Arduino"
-echo "Nookik OS 4.4.0  |  Mini M02"
+echo "Nookik OS 4.4.4  |  Mini M02"
 [[ -x "$cli" ]] || fail "Arduino IDE 2 in Programme installieren."
 if [[ ${1:-} == setup ]]; then
  "$cli" core update-index
