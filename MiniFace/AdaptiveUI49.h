@@ -74,7 +74,8 @@ void draw(){
  if(pick>=0)button(2,String(tr("Jetzt: ","Now: "))+name(pick),233,191,295,54,true);
  else label(tr("Zeit für Ruhe","Time to rest"),233,191,28);
  if(i>=0)button(3,data.paused(c.h,c.day)?tr("Pause aufheben","Resume"):tr("Jetzt Ruhe","Quiet now"),233,252,268,46);
- button(8,tr("Anpassen","Personalise"),233,312,236,46);
+ button(8,tr("Anpassen","Options"),151,312,146,46);
+ button(10,tr("Wir zwei","Our bond"),314,312,152,46,true);
  back(382);
 }
 }

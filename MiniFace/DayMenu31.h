@@ -18,6 +18,7 @@ void voice31(int e){
  stopVoice=false;audioError=false;speech=0;clip31=e;xTaskNotifyGive(speaker);
 }
 void react31(int e){
+ if(e==9||e==10||e==15)Bond52::mark(e==9?3:e==10?4:5);
  int v[6];LocalBehavior::readFeelings(v);int before=wellness();
  LocalBehavior::affect(e);
  if(e==15||!LocalBehavior::present)return;
@@ -29,7 +30,35 @@ void bubble31(uint32_t now){
  panel.fillCircle(x-14,y-20,4,white);
  label((points31>0?String("+"):String(""))+String(points31),x,y+2,28,white,60);
 }
+Night52::Schedule night52,draft52;
+bool editing52=false,nightError52=false;
+bool nightNow52(){
+ uint32_t day=0;
+ return night52.asleep(time31(time(nullptr),day));
+}
+bool storeNight52(const Night52::Schedule &s){
+ if(!s.valid()||!storageOK||prefs.putUInt("night52",s.encode())!=4)return false;
+ night52=s;return true;
+}
 void dayDraw31(){
+ if(page!=31)editing52=false;
+ if(editing52){
+  title(englishVoice?"Night hours":"Nachtzeiten");
+  for(int i=0;i<2;i++){
+   int y=136+i*68;
+   label(englishVoice?(i?"Wake":"Sleep"):(i?"Aufstehen":"Schlafen"),233,y-24,20,mint);
+   button(20+i*4,"-1h",96,y+10,64,42);
+   button(21+i*4,"-5",163,y+10,58,42);
+   label(hm31(i?draft52.to:draft52.from),233,y+10,20);
+   button(22+i*4,"+5",303,y+10,58,42);
+   button(23+i*4,"+1h",370,y+10,64,42);
+  }
+  button(28,draft52.enabled?(englishVoice?"Night on":"Nacht an"):(englishVoice?"Night off":"Nacht aus"),233,275,250,42);
+  if(!draft52.valid()||nightError52)label(nightError52?"Speicherfehler":englishVoice?"Times must differ":"Zeiten müssen abweichen",233,320,20);
+  button(1,englishVoice?"Back":"Zurück",160,368,120,46);
+  button(29,englishVoice?"Save":"Speichern",304,368,150,46,true);
+  return;
+ }
  uint32_t date=0;time_t now=time(nullptr);int m=time31(now,date);
  auto &s=plan31.slots[selected31];int font=LocalBehavior::care.large?28:20;
  if(page==27){
@@ -62,7 +91,9 @@ void dayDraw31(){
   button(2,"Jetzt gemacht",233,137,284,46);
   button(3,plan31.mute?"Stimme aus":"Stimme an",233,194,284,46);
   button(4,lastClip31?"Wiederholen":"Noch kein Satz",233,251,284,46);
-  button(5,plan31.contrast?"Kontrast hoch":"Kontrast normal",233,308,276,46);back(378);
+  button(5,plan31.contrast?"Kontrast hoch":"Kontrast normal",233,304,276,44);
+  button(1,"Zurück",160,369,116,46);
+  button(9,englishVoice?"Night hours":"Nachtzeiten",304,369,158,46,true);
   if(page==32){nk=0;panel.fillScreen(bg);title("Jetzt gemacht");
     for(int i=0;i<5;i++)button(i+2,tasks31[i],233,137+i*47,256,43);
     back(380);
@@ -70,6 +101,18 @@ void dayDraw31(){
  }
 }
 void dayAct31(int id){
+ if(page==31&&editing52){
+  if(id==1){editing52=false;return;}
+  if(id>=20&&id<=27){
+   const int delta[]={-60,-5,5,60};
+   int &m=id<24?draft52.from:draft52.to;
+   m=(m+1440+delta[id%4])%1440;
+  }
+  if(id==28)draft52.enabled=!draft52.enabled;
+  if(id==29&&draft52.valid()){nightError52=!storeNight52(draft52);editing52=nightError52;}
+  return;
+ }
+ if(page==31&&id==9){editing52=true;draft52=night52;nightError52=false;return;}
  if(id==1){page=page==27?24:27;return;}
  if(page==27){
   if(id==8){page=31;return;}
@@ -107,6 +150,7 @@ void dayTick31(){
  static bool loaded=false;
  if(!loaded){
   loaded=true;
+  if(storageOK&&prefs.isKey("night52"))night52.decode(prefs.getUInt("night52",night52.encode()));
   if(storageOK&&prefs.getBytesLength("day31")==sizeof(plan31))prefs.getBytes("day31",&plan31,sizeof(plan31));
  }
  static uint32_t prev=0;if(millis()-prev<1000)return;prev=millis();

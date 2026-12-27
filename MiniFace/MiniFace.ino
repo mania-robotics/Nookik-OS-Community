@@ -286,16 +286,29 @@ void loop() {
      now-UI::activity>=900000u&&now-lastNeed>=900000u){
     lastNeed=now;
     time_t ts=time(nullptr);tm local{};
-    if(ts>1704067200&&localtime_r(&ts,&local)&&UI::RhythmUI::allow()&&(UI::RhythmUI::data.frequency!=1||care30.day!=uint32_t(local.tm_year*400+local.tm_yday)||!care30.count)&&care30.allow(ts,local.tm_year*400+local.tm_yday,local.tm_hour)){
+    if(ts>1704067200&&localtime_r(&ts,&local)&&!UI::nightNow52()&&UI::RhythmUI::allow()&&(UI::RhythmUI::data.frequency!=1||care30.day!=uint32_t(local.tm_year*400+local.tm_yday)||!care30.count)&&care30.allow(ts,local.tm_year*400+local.tm_yday,local.tm_hour)){
       LocalBehavior::saveCare();LocalBehavior::affect(14);
     }
   }
   static bool showingClock=false,showingPanel=false,wasMood=false;
   static uint32_t lastDraw=0;
+  static uint32_t checked51=0;
+  static bool scheduled52=false;
+  static bool prompts51=false;
+  if(!checked51||now-checked51>=1000){
+    checked51=now;
+    UI::RhythmUI::load();
+    auto cal=UI::RhythmUI::calendar();
+    scheduled52=UI::nightNow52();
+    prompts51=!scheduled52&&UI::RhythmUI::data.allow(cal.h,cal.day);
+  }
+  const auto &em51=LocalBehavior::emotion;
   if(page)face.mind.demo=false;
   bool demo51=face.mind.previewing(now);
-  if(demo51){displayCycle.running=false;displayCycle.phase=0;displayCycle.clockPhase=false;}
-  bool clockNow=!demo51&&displayCycle.showClock(now,(!page||(page==34&&UI::News35::passive)||(page==18&&UI::Play::automatic)||(page==23&&MiniSkills::passive)) && speech.load()<0 && !greetingPending,ClockFace::enabled);
+  bool sleep52=displayCycle.enabled&&(scheduled52||Living51::sleeping(now-UI::activity,12,life51,LocalBehavior::present,em51.energy));
+  if(sleep52&&page==18&&UI::Play::automatic)UI::Play::close(false);
+  if(demo51||sleep52){displayCycle.running=false;displayCycle.phase=0;displayCycle.clockPhase=false;}
+  bool clockNow=!demo51&&!sleep52&&displayCycle.showClock(now,(!page||(page==34&&UI::News35::passive)||(page==18&&UI::Play::automatic)||(page==23&&MiniSkills::passive)) && speech.load()<0 && !greetingPending,ClockFace::enabled);
   if(page==23&&MiniSkills::passive&&(!displayCycle.running||displayCycle.phase<5)){
     page=0;MiniSkills::passive=false;screen.fillScreen(0);
   }
@@ -350,25 +363,14 @@ void loop() {
   if(showingClock || showingPanel)screen.fillScreen(0);
   int level = speech.load();
   const int currentPose=dialogPose>=0?dialogPose:LocalBehavior::emotion.expression(LocalBehavior::present);
-  static uint32_t checked51=0;
-  static int hour51=-1;
-  static bool prompts51=false;
-  if(!checked51||now-checked51>=1000){
-    checked51=now;
-    UI::RhythmUI::load();
-    auto cal=UI::RhythmUI::calendar();
-    hour51=cal.h;
-    prompts51=UI::RhythmUI::data.allow(cal.h,cal.day);
-  }
-  const auto &em51=LocalBehavior::emotion;
   bool busy51=dialogPose>=0||moment||mood||level>=0||greetingPending||
       Net::ota||NoticeVoice::active.load()||Family33::playing.load();
   #ifdef NOOKIK_LIVING_GAZE
   busy51=busy51||tracking45;
   #endif
-  face.mind.step(now,now-UI::activity,hour51,life51,busy51,
+  face.mind.step(now,now-UI::activity,12,life51,busy51,
       LocalBehavior::care.quiet||!prompts51,LocalBehavior::present,
-      em51.energy,em51.bond,em51.curiosity,UI::Duo::history47.favourite());
+      em51.energy,em51.bond,em51.curiosity,UI::Duo::history47.favourite(),scheduled52);
 #ifdef COMMUNITY_VOICE_11
   static ReactionGate reactions;
   if(dialogPose<0&&!moment&&!mood){

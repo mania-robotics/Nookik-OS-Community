@@ -28,7 +28,7 @@
   pages.push(groups[i].map(x=>$(x)).filter(Boolean))
  }
  host.insertBefore($('#lifePanel'),$('#learn13'))
- $('#caption').textContent='Living Companion · 5.1.2'
+ $('#caption').textContent='Living Companion · 5.2'
  const play=el('button',$('#lifePanel'),t('Mimik ansehen · 14 s','Preview motion · 14 s'),'cta')
  const hint=el('p',$('#lifePanel'))
  hint.setAttribute('role','status')
@@ -54,8 +54,56 @@
   const line=el('div',parent,'','line52');el('span',line,label);return line
  }
  const care=card(1,t('Verhalten','Behaviour'))
+ const bond=card(1,t('Wir zwei','Our bond'),t('Jede gemeinsame Aktivität zählt einmal am Tag. Pausen kosten nichts.','Each activity counts once a day. Breaks never cost progress.'))
+ const summary=el('p',bond),next=el('small',bond),actions=row(bond,'')
+ const saveBond=el('button',actions,t('Speichern','Save')),eraseBond=el('button',actions,t('Vergessen','Forget'),'erase52')
+ const refreshBond=el('button',actions,t('Aktualisieren','Refresh'))
+ let readingBond=false
+ async function readBond(action=''){
+  if(readingBond||!key)return
+  readingBond=true;actions.inert=true
+  try{
+   const result=await send('rotation:bond'+action)
+   if(!result?.bond)throw Error()
+   const [level,days,count,goal,total,keep,ritual,error]=result.bond
+   const stage=t(['Neu','Vertraut','Freund','Enger Freund','Weggefährte'],['New','Familiar','Friend','Close friend','Companion'])[level]
+   summary.textContent=stage+' · '+days+(days===1?t(' Tag · ',' day · '):t(' Tage · ',' days · '))+count+(count===1?t(' Moment',' moment'):t(' Momente',' moments'))
+   next.textContent=(goal?t('Nächstes Ziel · ','Next goal · ')+goal+t(' Tage / ',' days / ')+total+t(' Momente',' moments'):t('Schön, dass es uns gibt!','Glad we’re a team!'))+
+    (ritual>=0?t(' · Heute: ',' · Today: ')+t(['Dein Zug','Teamquiz','Grußkarte'],['Your turn','Team quiz','Shared card'])[ritual]:'')+
+    (error?t(' · Speicherfehler',' · Storage error'):keep?t(' · Lokal gespeichert',' · Saved locally'):t(' · Bis zum Neustart',' · Until restart'))
+   saveBond.hidden=!!keep
+  }catch{summary.textContent=t('Bitte am Mini das Menü schließen und aktualisieren.','Close the menu on Mini and refresh.');next.textContent=''}
+  finally{actions.inert=false;readingBond=false}
+ }
+ saveBond.onclick=()=>readBond('-save')
+ eraseBond.onclick=()=>{if(confirm(t('Nur unsere Beziehung löschen?','Clear our bond only?')))readBond('-clear')}
+ refreshBond.onclick=()=>readBond()
  const rhythm=card(1,t('Tagesrhythmus','Daily rhythm'))
  const memory=card(1,t('Lokales Gedächtnis','Local memory'),t('Ohne Speichern nur bis zum Neustart.','Unsaved learning lasts until restart.'))
+ const night=card(2,t('Nachtzeiten','Night hours'),t('Berliner Zeit · Im Schlaf pausiert Random.','Berlin time · Random pauses during sleep.'))
+ const nightInputs=t(['Schlafen ab','Aufstehen um','Aktiv'],['Bedtime','Wake time','Enabled']).map((name,i)=>{
+  const e=el('input',row(night,name));e.type=i===2?'checkbox':'time';e.ariaLabel=name;return e
+ })
+ const saveNight=el('button',night,t('Nachtzeiten speichern','Save night hours'),'cta')
+ const nightStatus=el('small',night)
+ nightStatus.setAttribute('role','status')
+ async function nightSync(write){
+  if(night.inert)return
+  const [a,b,on]=nightInputs
+  const start=a.valueAsNumber/60000,end=b.valueAsNumber/60000
+  if(write&&(!Number.isInteger(start)||!Number.isInteger(end)||start===end)){
+   nightStatus.textContent=t('Bitte zwei verschiedene Zeiten wählen.','Choose two different times.');return
+  }
+  night.inert=true
+  try{
+   const data=await send('rotation:night'+(write?[start,end,+on.checked].join('/'):''))
+   if(!data?.night)throw Error()
+   a.valueAsNumber=60000*data.night[0];b.valueAsNumber=60000*data.night[1];on.checked=!!data.night[2]
+   nightStatus.textContent=write?t('Gespeichert','Saved'):''
+  }catch{nightStatus.textContent=t('Bitte Menü schließen und erneut versuchen.','Close the menu and retry.')}
+  finally{night.inert=false}
+ }
+ saveNight.onclick=()=>nightSync(true)
  const day=card(2,t('Erinnerungen','Reminders'),t('Berliner Zeit · Änderungen werden direkt am Mini gespeichert.','Berlin time · Changes are saved directly on your Mini.'))
  const options=card(2,t('Ausgabe','Feedback'))
  const device=card(4,t('Am Mini öffnen','Open on Mini'),t('Den letzten Schritt bestätigst du auf dem Display.','Confirm the last step on the display.'))
@@ -120,7 +168,7 @@
   pending52=true
   if(id===7)value+=values[8]*2
   status.textContent=t('Abgleich mit Mini …','Syncing with Mini …')
-  for(const n of host.querySelectorAll('.card52'))n.inert=true
+  for(const n of host.querySelectorAll('.card52'))if(n!==night)n.inert=true
   try{
    const result=await send('rotation:cfg'+(id===undefined?'':id+'/'+value))
    if(!Array.isArray(result?.cfg)||result.cfg.length!==18)throw Error()
@@ -131,7 +179,7 @@
    status.textContent=t('Bitte Menü am Mini schließen und erneut laden.','Close the menu on your Mini and retry.')
   }finally{
    pending52=false
-   for(const n of host.querySelectorAll('.card52'))n.inert=!values
+   for(const n of host.querySelectorAll('.card52'))if(n!==night)n.inert=!values
   }
  }
  function show(i,read){
@@ -140,7 +188,7 @@
    nodes.forEach(x=>x.classList.toggle('off52',n!==i))
    tabs[n].setAttribute('aria-current',n===i?'page':'false')
   })
-  if(read){window.scrollTo(0,0);if(i===1||i===2)sync()}
+  if(read){window.scrollTo(0,0);if(i===2)nightSync(false);if(i===1||i===2)sync();if(i===1)readBond()}
  }
  let seen43=false
  const watch=new MutationObserver(()=>{

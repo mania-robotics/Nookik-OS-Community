@@ -3,6 +3,9 @@
 #include <stdint.h>
 namespace Living51 {
 enum Mode {Normal, Rest, Sleep, Wake, Follow, Peek, Sway};
+inline bool sleeping(uint32_t idle,int hour,int level,bool here,int energy){
+ return !here||energy<=8||(level>0&&hour>=0&&(hour<6||hour>=22)&&idle>=90000);
+}
 struct Mind {
  Mode mode=Normal;
  uint32_t started=0,wait=0,seed=7219;
@@ -19,7 +22,7 @@ struct Mind {
  }
  bool previewing(uint32_t now)const{return demo&&now-demoStart<14250u;}
  Mode step(uint32_t now,uint32_t idle,int hour,int level,bool busy,bool quiet,
-           bool here,int energy,int bond,int curiosity,int favourite){
+           bool here,int energy,int bond,int curiosity,int favourite,bool scheduled=false){
   if(demo){
    if(!busy&&here&&energy>8&&previewing(now)){
     uint32_t elapsed=now-demoStart;
@@ -31,8 +34,9 @@ struct Mind {
    demo=false;wait=0;set(Normal,now);
   }
   const bool night=hour>=0&&(hour<6||hour>=22);
+  if(!busy&&scheduled){wait=0;return set(Sleep,now);}
   if(!level||busy){wait=0;return set(Normal,now);}
-  if(!here||energy<=8||(night&&idle>=90000)){
+  if(sleeping(idle,hour,level,here,energy)){
    wait=0;return set(Sleep,now);
   }
   if(mode==Sleep)return set(Wake,now);

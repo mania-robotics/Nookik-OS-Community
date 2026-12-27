@@ -4,6 +4,35 @@
 // Called after the paired-device check, on the display thread.
 int randomSettings38(const char* args,char* out){
  if(!storageOK)return 409;
+ if(!strncmp(args,"night",5)){
+   const char *p=args+5;
+   if(*p){
+     unsigned from,to,on;
+     if(!SkillPack::number(p,from,4,'/')||!SkillPack::number(p,to,4,'/')||
+        !SkillPack::number(p,on,1,0)||on>1)return 400;
+     Night52::Schedule n;n.from=from;n.to=to;n.enabled=on;
+     if(!n.valid())return 400;
+     if(Net::ota||page==31||!UI::storeNight52(n))return 409;
+   }
+   auto &n=UI::night52;
+   snprintf(out,400,"{\"night\":[%d,%d,%d]}",n.from,n.to,int(n.enabled));
+   return 200;
+ }
+ if(!strncmp(args,"bond",4)){
+   namespace B=UI::Bond52;
+   if(Net::ota)return 409;
+   B::load();
+   if(args[4]){
+     if(page)return 409;
+     if(!strcmp(args,"bond-save")){if(!B::save())return 409;}
+     else if(!strcmp(args,"bond-clear")){if(!B::forget())return 409;}
+     else return 400;
+   }
+   auto &s=B::story;int n=s.level();
+   snprintf(out,400,"{\"bond\":[%d,%d,%d,%d,%d,%d,%d,%d]}",n,int(s.days),int(s.moments),
+     s.goalDays(n),s.goalMoments(n),int(B::saved),B::ritual(),int(B::error));
+   return 200;
+ }
  if(!strcmp(args,"demo")){
    if(page||Net::ota||speech.load()>=0||greetingPending||!LocalBehavior::present||
       LocalBehavior::emotion.energy<=8||Family33::playing.load()||NoticeVoice::active.load()||

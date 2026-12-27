@@ -38,7 +38,7 @@ void save47(){
  issue47=!storageOK||prefs.putBytes("traits47",&history47,sizeof history47)!=sizeof history47;
 }
 void finish47(int id){
- RhythmUI::learn(id);
+ Bond52::mark(id);RhythmUI::learn(id);
  star47=history47.finish(id);
  if(keep47)save47();
 }
@@ -102,7 +102,7 @@ void draw(){
   button(19,tr("Weiter","Continue"),233,343,210,48,true);return;
  }
  if(s.stage==Home){
-  title(hello47(f));
+  title(Bond52::welcome(hello47(f)));
   button(2,tr("Dein Zug","Your turn"),233,133,270,42,f<=0);
   button(3,tr("Zu zweit raten","Team quiz"),233,181,300,42,f==1);
   button(4,tr("Gruß zu zweit","Shared card"),233,229,300,42,f==2);
@@ -193,7 +193,7 @@ void tick(uint32_t now,bool occupied,bool talking){
  }
  if(page!=47&&(Pals::state!=Pals::Off||detail47||star47||s.stage!=Home||offer47>=0))home47();
  if(pending){
-  if(page||!RhythmUI::allow()||LocalBehavior::care.quiet||!LocalBehavior::present||LocalBehavior::emotion.energy<=22||now-queued>9000||!invitations)pending=false;
+  if(page||nightNow52()||!RhythmUI::allow()||LocalBehavior::care.quiet||!LocalBehavior::present||LocalBehavior::emotion.energy<=22||now-queued>9000||!invitations)pending=false;
   else if(!occupied&&!talking&&now-queued>=2100){
    pending=false;page=47;activity=now;home47();int f=history47.favourite();
    if(f>0){offer47=f;s.invited=true;s.since=now;}else s.start(now,true);repaint=true;

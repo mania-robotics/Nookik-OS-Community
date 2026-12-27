@@ -6,7 +6,7 @@
     "component": {
       "type": "firmware",
       "name": "Nookik OS",
-      "version": "5.1.2-dev",
+      "version": "5.2.0-dev",
       "bom-ref": "nookik-os"
     }
   },
@@ -951,7 +951,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8ad43fdc0cb77b1d7e8b5ad4d3b949d1bd7cf8b9947b745605e41e196a12a691"
+          "content": "27db8c562a819b7b089a5abe0d55cb38be1855a5f01e9ded4b3740ce82da25f4"
         }
       ],
       "licenses": [
@@ -1065,7 +1065,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c97efd4cca2fad6bd49e69e64ff1279d0ad6bdd8a3b71d085d0a66f64bcb8ac0"
+          "content": "dbd3c62fe88bd12e87daa909f044ff29f2bb7413cc880158af6200caf0f18147"
         }
       ],
       "licenses": [
@@ -1248,7 +1248,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "fcb393f5b12ac0147e33d506c0e6af116088885a371dd544d22cbb68a0e5a272"
+          "content": "e7cdd4311180a40ba5c88826a63f06cae69ab1f9da1d5253bb7dc9e429adcb4e"
         }
       ],
       "licenses": [
@@ -1438,7 +1438,26 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e0c57058821f241516c76464f379c3fc2c7b52508a24d87f0fdbb7bd7e4fadd7"
+          "content": "1824ce30686be1abb20352a50d3f8226852f4a8d43630c5447668d0999b5a8b0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/RelationshipUI52.h",
+      "name": "MiniFace/RelationshipUI52.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "34532678d2eacf4b96a13ac6830841e42915eeb6397aa8181f6de181eaacd1a5"
         }
       ],
       "licenses": [
@@ -1571,7 +1590,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1c2950f0c5f3ab19848fc246e45ed27f278342c8d35faa7527d5097e6398abab"
+          "content": "b37a815f8df70a53b9e28dc1bc54963932ea8c32b56436f08764386036390235"
         }
       ],
       "licenses": [
@@ -1590,7 +1609,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c20d6a0db929fba669963cc389963332dda5831a90565d69a3f7f114af96ff68"
+          "content": "1856a86861f64acf219984dd2d150a7dd06328027fab617e0283c5e1d82e8340"
         }
       ],
       "licenses": [
@@ -1795,7 +1814,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "98d08201c7259522d13b6d51f71624b2626ed7c5c57682aa2d9d40e56240e2ed"
+          "content": "54aa2b6b3eaf16b0a885fbd6ec2bb89211bbfd670f5a0568147e7a32b00a684d"
         }
       ]
     },
@@ -1940,7 +1959,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a32fcd34dfaa78f9351235b847baebe1ea46d1fe628d5b9fc0a3795857cabfad"
+          "content": "b77f35c682b8dfb5fe92bd12153a16cf62aae656e592cf57d4a258a69c6b2324"
         }
       ],
       "licenses": [
@@ -2016,7 +2035,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8ee7e5b8e90f9e30672ee7ec607f64ed8e3205c132143ddc037c02c51d53ca0d"
+          "content": "a0116e87a15888bdb8fadf5c0cc6667dc04a5964d1d078437bba05f0ba118d6f"
         }
       ],
       "licenses": [
@@ -2055,6 +2074,25 @@
         {
           "alg": "SHA-256",
           "content": "d8cdd2d9afbca675c7a13d92fa87a198a114de3c15da52597c61987fc4f0d3fb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Night52.h",
+      "name": "core/Night52.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f668d0f2d4cdbafea405c8d23c8b73131a9cff8da762a93f84f0decacdc4d312"
         }
       ],
       "licenses": [
@@ -2131,6 +2169,25 @@
         {
           "alg": "SHA-256",
           "content": "ee492ffea902b979706bca9ca8f027aa6126e137d2adfa34848f85f59f63df51"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Relationship52.h",
+      "name": "core/Relationship52.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b61a83e28b9620e3f65f852cb2b71169149f6694abee85023644f97e00aae755"
         }
       ],
       "licenses": [
@@ -2615,6 +2672,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tests/relationship52.cpp",
+      "name": "tests/relationship52.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d0b88fdc337236bf9a7222230caa01730f03c632b23cd1d669550f22c44d1503"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tests/rotation.cpp",
       "name": "tests/rotation.cpp",
       "description": "Repository file",
@@ -2821,7 +2897,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9d7a5aa3c64c03d96cb656c0502c5fed9a93a32a796a3f18de271f6328739f21"
+          "content": "6d965a35139e1564cdcdd4441ab74cb40919d7053ae508242a304b5b1c838506"
         }
       ],
       "licenses": [

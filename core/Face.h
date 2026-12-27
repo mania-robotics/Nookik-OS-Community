@@ -108,6 +108,25 @@ struct Face {
       }
     }
   }
+  // Three drifting Zs, drawn into the same rotated RGB565 buffer as the face.
+  void dreams(uint32_t elapsed){
+    for(int i=0;i<3;i++){
+      float t=((elapsed%4800u+1600u*i)%4800u)/4800.f;
+      float alpha=ease(t*6)*ease((1-t)*5)*ease(elapsed/780.f);
+      int size=12+int(t*12);
+      int cx=188+int(48*t+8*sinf(8*t+i*2.0944f)),cy=97-int(85*t);
+      float tilt=.19f*sinf(t*6+i*2.0944f);
+      uint16_t color=(int(13*alpha)<<11)|(int(53*alpha)<<5)|int(31*alpha);
+      if(!color)continue;
+      int h=size/2;
+      for(int y=-h;y<=h;y++)for(int x=-h;x<=h;x++){
+        if(y>-h+2&&y<h-2&&absZ(x+y)>2)continue;
+        int col=cx+x-int(y*tilt),row=cy+y+int(x*tilt);
+        if(unsigned(col)<W&&unsigned(row)<H)buf[pixelIndex(col,row)]=color;
+      }
+    }
+  }
+  static int absZ(int x){return x<0?-x:x;}
   void frame(uint32_t now, float speech = -1, int fixedPose = -1) {
     float dt = now - last;
     last = now;
@@ -235,6 +254,8 @@ struct Face {
     mouth += (target - mouth) * (1 - expf(-dt / 38));
     draw(4, 248, 326 + nod - 5*lift - breath + 5 * fmaxf(0, speech),
          p[5] * (1 - .25f * fmaxf(0, speech)), mouth);
+    if(speech<0&&(mind.mode==Living51::Sleep||index==8))
+      dreams(now-(mind.mode==Living51::Sleep?mind.started:start));
   }
   static float level(const int16_t *pcm, unsigned n) {
     float power = 0;

@@ -5,6 +5,8 @@
 #include "Personality47.h"
 #include "Friends48.h"
 #include "Adaptive49.h"
+#include "Relationship52.h"
+#include "Night52.h"
 
 #include "DisplayCycle.h"
 #include "MenuTimeout.h"
@@ -196,9 +198,11 @@ namespace Bulletin36 { void question(String); }
 #include "QuizPanel.h"
 #include "News35.h"
 #include "Bulletin36.h"
+namespace Bond52 { void mark(int); const char* welcome(const char*); }
 #include "SkillMenu.h"
 #include "AdaptiveUI49.h"
 #include "TogetherUI46.h"
+#include "RelationshipUI52.h"
 
 #include "MiniSkillUI.h"
 void feelingsView(){
@@ -231,7 +235,7 @@ void paint(){
   }
   panel.fillScreen(bg);
   for(int y=0;y<180;y++) panel.drawFastHLine(0,y,466,mix(bg,0x124b,(180-y)/12));
-  if(page==49)RhythmUI::draw();else if(page==47)Duo::draw();else if(page==35)Bulletin36::draw();else if(page==34)News35::draw();else if(page==33)familyDraw33();
+  if(page==49){if(Bond52::opened)Bond52::draw();else RhythmUI::draw();}else if(page==47)Duo::draw();else if(page==35)Bulletin36::draw();else if(page==34)News35::draw();else if(page==33)familyDraw33();
   else if(page>=27&&page<=32){if(plan31.contrast)panel.fillScreen(0);dayDraw31();}
   else if(page==22||page==23)Store20::draw();
   else if((page>=24&&page<=26)||page==1||page==19||page==20||page==21)skillScreen();
@@ -355,8 +359,10 @@ void setCycle(bool enabled){
     Serial.println("Random konnte nicht gespeichert werden");
 }
 void action(int id){
-  if(page==24&&id==188){RhythmUI::settings=RhythmUI::confirm=false;page=49;return;}
+  if(page==24&&id==188){Bond52::opened=Bond52::confirm=false;RhythmUI::settings=RhythmUI::confirm=false;page=49;return;}
   if(page==49){
+   if(Bond52::opened){Bond52::act(id);return;}
+   if(id==10){Bond52::opened=true;Bond52::load();return;}
    using namespace RhythmUI;
    auto c=calendar();
    if(id==1){if(confirm)confirm=false;else if(settings)settings=false;else page=24;return;}
