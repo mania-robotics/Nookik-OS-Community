@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """Run the standalone Go tests with inert fixture data and no USB access."""
 
+import sys
 import shutil
 import subprocess
 import tempfile
@@ -26,3 +27,9 @@ with tempfile.TemporaryDirectory() as work:
         (bundle / name).write_bytes(b"fixture")
     for args in (["mod", "download"], ["mod", "verify"], ["test", "-count=1", "-v", "."]):
         subprocess.run(["go", *args], cwd=dest, check=True)
+
+# The existing standalone workflow also checks the portable successor on its native OS.
+if sys.platform in ("win32", "linux"):
+    script = Path(__file__).resolve().parents[1] / "portable12" / "test_native.py"
+    if script.is_file():
+        subprocess.run([sys.executable, script], check=True)

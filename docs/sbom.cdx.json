@@ -771,7 +771,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "693a6810dca7df7f017465fe3d796caea96f918bcf4d0700ea987469e7ff74f1"
+          "content": "aebe6ef00a429e42dcb54411ee6a9245bad95e8f4b1c47f86efa592899f89602"
         }
       ]
     },
@@ -2761,6 +2761,154 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tools/portable12/linux-amd64.lock.json",
+      "name": "tools/portable12/linux-amd64.lock.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5f9d145684a49e50ec700909d79be91f5e77d603a878531dcc8ff59c56d674b3"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/portable12/linux-amd64.runtime.json",
+      "name": "tools/portable12/linux-amd64.runtime.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e91e157f5afea5c7d3b4d2ab49edd95aa1c9b9272f428d3a591c1c9727e59eb6"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/portable12/linux-arm64.lock.json",
+      "name": "tools/portable12/linux-arm64.lock.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "89a0733f22164ba62482c8c4dfcc2f21a94036c33def31a556d6b9510de0d394"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/portable12/linux-arm64.runtime.json",
+      "name": "tools/portable12/linux-arm64.runtime.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d535f52441c4aa23617d4bc6ca7f87f7f96a2b515b79fcdd5eb32e05ccfa3434"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/portable12/main.go",
+      "name": "tools/portable12/main.go",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a26e3c31babfe8dc67733b804d7c4fd1d4c2b64f15577be57466280ef888c3c0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/portable12/runtime.py",
+      "name": "tools/portable12/runtime.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1ffde6dd0051a751c3972932db3cd5d0c5d18a1414ccaee61bc4eec5e0fc4dd8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/portable12/test_native.py",
+      "name": "tools/portable12/test_native.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0a99d36c23801c6646bcc003d0ceb1c4b6d5d33fe34226dfc46d5d0a9db33b56"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/portable12/tree_test.go",
+      "name": "tools/portable12/tree_test.go",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "36e97230a7839e21c36265bc9861d2a2526c9933eceabfa488fcf46f4c2a20d0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/portable12/windows-amd64.lock.json",
+      "name": "tools/portable12/windows-amd64.lock.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "90a352be5e1097370ebbeb1d89bac63fe104a0f7b272475bb18cd0044adac76a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/portable12/windows-amd64.runtime.json",
+      "name": "tools/portable12/windows-amd64.runtime.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "89d590355dea2c0a5a8c82a174df1520daac2f0285d2ab4f5aae4614d51b2f06"
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tools/prepare.py",
       "name": "tools/prepare.py",
       "description": "Repository file",
@@ -3060,7 +3208,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5d186d0404f7e6b4c71c8c0980cdc56ef2f43e64377b620cab592704e47b9fe5"
+          "content": "0c34a1b45c79329a2bd7056aaa72cbc4537f0d4645821a775d531511912dc392"
         }
       ],
       "licenses": [
