@@ -13,14 +13,24 @@ struct SkillPack {
   if(!n||*p!=end)return false;
   p++;return true;
  }
- static bool field(const char*&p,char*out,unsigned max){
+ bool utf=false;
+ bool field(const char*&p,char*out,unsigned max){
   unsigned n=0;
-  while(*p!='|'){if(*p<32||*p>126||n>=max)return false;out[n++]=*p++;}
+  while(*p!='|'){
+   unsigned char c=*p++;
+   if(n>=max||c<32||c==127)return false;
+   if(c>=128){
+    unsigned char b=*p;
+    if(!utf||n+2>max||(c!=195&&c!=194)||b<128||b>191||
+       (c==194&&(b<161||b==173)))return false;
+    out[n++]=c;out[n++]=*p++;
+   }else out[n++]=c;
+  }
   p++;out[n]=0;return n>0;
  }
  bool parse(const char*p){
-  if(!p||strlen(p)>720||(strncmp(p,"S2:",3)&&strncmp(p,"S3:",3)))return false;
-  bool extended=p[1]=='3';
+  if(!p||strlen(p)>720||(strncmp(p,"S2:",3)&&strncmp(p,"S3:",3)&&strncmp(p,"S4:",3)))return false;
+  utf=p[1]=='4';bool extended=utf||p[1]=='3';
   p+=3;count=1;
   if(!number(p,rev,9,':')||!rev||!number(p,mask,3,':')||mask>(extended?511u:15u)||
     !number(p,minutes,3,':')||minutes>120||!number(p,correct,1,':')||correct>3||

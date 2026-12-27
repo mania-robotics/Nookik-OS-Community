@@ -35,7 +35,8 @@ void skillScreen(){
   button(4,c.quiet?"Ruhe":"Impulse",144,219,160,46,false,font);button(9,"Familie",322,219,160,46,true,font);
   button(5,"Pflege",144,276,160,50,false,font);button(6,"Album",322,276,160,50,false,font);
   button(7,c.large?"Normal":"Groß",155,332,132,46);button(8,"Mein Tag",311,332,156,46,true);
-  back(388);return;
+  button(1,englishVoice?"Back":"Zurück",165,387,118,44);
+  button(188,englishVoice?"Rhythm":"Rhythmus",301,387,144,44,true);return;
  }
  if(page==25||page==26){
   title(page==25?"Pflege":"Album");
@@ -58,8 +59,9 @@ void skillScreen(){
   button(63,"Schließen",233,390,164,46);
  }else if(page==19){
   title("Skills");
-  for(int i=0;i<5;i++)if(i!=3)button(70+i,skills19[i],233,130+59*(i>3?i-1:i),266,48);
-  
+  button(187,englishVoice?"Together":"Miteinander",233,140,278,47,true);
+  button(70,skills19[0],153,198,150,46);button(71,skills19[1],313,198,150,46);
+  button(72,skills19[2],153,252,150,46);button(74,skills19[4],313,252,150,46);
   back(395);
  }else if(page==20){
   label("Random",233,51,28);

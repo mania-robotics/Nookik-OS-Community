@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import subprocess
+subprocess.run(["python3","tools/import_gate.py"],check=True)
 import sys
 from pathlib import Path
 

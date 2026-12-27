@@ -4,8 +4,11 @@ set -eu
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+cp tools/face-data.h "$tmp/assets.h"
+python3 tools/import_gate.py
+python3 tests/gate45.py
 for test in tests/*.cpp; do
-  "${CXX:-c++}" -std=c++17 -iquote . "$test" -o "$tmp/test"
+  "${CXX:-c++}" -std=c++17 -iquote . -iquote "$tmp" "$test" -o "$tmp/test"
   "$tmp/test"
   echo "$test OK"
 done

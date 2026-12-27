@@ -286,7 +286,7 @@ void loop() {
      now-UI::activity>=900000u&&now-lastNeed>=900000u){
     lastNeed=now;
     time_t ts=time(nullptr);tm local{};
-    if(ts>1704067200&&localtime_r(&ts,&local)&&care30.allow(ts,local.tm_year*400+local.tm_yday,local.tm_hour)){
+    if(ts>1704067200&&localtime_r(&ts,&local)&&UI::RhythmUI::allow()&&(UI::RhythmUI::data.frequency!=1||care30.day!=uint32_t(local.tm_year*400+local.tm_yday)||!care30.count)&&care30.allow(ts,local.tm_year*400+local.tm_yday,local.tm_hour)){
       LocalBehavior::saveCare();LocalBehavior::affect(14);
     }
   }
@@ -362,7 +362,12 @@ void loop() {
   }
 #endif
   static uint32_t glance30=0;
-  if(now-glance30>=4600&&!page&&!mood&&!moment&&dialogPose<0){
+  #ifdef NOOKIK_LIVING_GAZE
+  face.livingGaze=true;
+  face.engaged=mood||moment||dialogPose>=0;
+  if(!page&&tracking45&&currentPose!=8)face.gaze((gx45-233)/22.f,(gy45-233)/34.f,now);
+  #endif
+  if(!face.livingGaze&&now-glance30>=4600&&!page&&!mood&&!moment&&dialogPose<0){
     glance30=now;
     if(currentPose!=8)face.gaze(((now/4600)%2?1:-1)*(currentPose==3?11:5),currentPose==6||currentPose==7?5:-2,now);
   }

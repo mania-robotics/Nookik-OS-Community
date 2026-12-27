@@ -4,6 +4,7 @@
 #include "Games22.h"
 #include <math.h>
 #include "SkillRuntime.h"
+#include "SkillStore.h"
 namespace MiniSkills {
 SkillPack pack;
 Games22 game;
@@ -20,20 +21,36 @@ void clear(){
   section22=announce=rotate=synced=0;
   if(storageOK&&prefs.isKey("rotation22"))prefs.remove("rotation22");pack=SkillPack{};reset();due=0;failed=false;
   if(storageOK&&prefs.isKey("skillRot"))prefs.remove("skillRot");
-  if(storageOK&&prefs.isKey("mini20"))prefs.remove("mini20");
+  if(storageOK){
+    for(auto k:{"mini20","skillA45","skillB45"})if(prefs.isKey(k)&&!prefs.remove(k))failed=true;
+  }
 }
 void restore(){
   SkillPack next;
-  if(storageOK&&next.parse(prefs.getString("mini20","").c_str()))pack=next;
+  if(!storageOK)return;
+  SkillStore::Record r{};
+  if(SkillStore::latest(prefs,r)>=0){if(next.parse(r.data))pack=next;return;}
+  String old=prefs.getString("mini20","");
+  if(next.parse(old.c_str()))pack=next;
 }
 void receive(const String &data){
   SkillPack next;
   if(!next.parse(data.c_str())||data.length()!=strlen(data.c_str())||next.rev<pack.rev){failed=true;return;}
   synced=millis();
-  if(next.rev==pack.rev&&next.mask==pack.mask&&prefs.getString("mini20","")==data){failed=false;return;}
-  if(!storageOK||prefs.putString("mini20",data)!=data.length()||prefs.getString("mini20","")!=data){
-    failed=true;return;
+  if(!storageOK){failed=true;return;}
+  SkillStore::Record r{};
+  int slot=SkillStore::latest(prefs,r);
+  if(next.rev==pack.rev){
+    failed=slot>=0?data!=r.data:prefs.getString("mini20","")!=data;
+    return;
   }
+  if(prefs.isKey("mini20")){
+    String legacy=prefs.getString("mini20","");
+    SkillPack check;
+    if(slot<0&&check.parse(legacy.c_str())&&!SkillStore::save(prefs,legacy.c_str())){failed=true;return;}
+    if(!prefs.remove("mini20")){failed=true;return;}
+  }
+  if(!SkillStore::save(prefs,data.c_str())){failed=true;return;}
   announce=(announce|(next.mask&~pack.mask))&next.mask;
   if((pack.mask&next.mask&8)&&(next.minutes!=pack.minutes||strcmp(pack.text[0],next.text[0])))announce|=8;
   if((pack.mask&next.mask&4)&&(pack.count!=next.count||strcmp(pack.text[1],next.text[1])))announce|=4;

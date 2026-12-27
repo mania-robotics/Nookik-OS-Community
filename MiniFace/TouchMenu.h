@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 #include <Preferences.h>
+#include "Together46.h"
+#include "Personality47.h"
+#include "Friends48.h"
+#include "Adaptive49.h"
 
 #include "DisplayCycle.h"
 #include "MenuTimeout.h"
@@ -190,6 +194,8 @@ namespace Bulletin36 { void question(String); }
 #include "News35.h"
 #include "Bulletin36.h"
 #include "SkillMenu.h"
+#include "AdaptiveUI49.h"
+#include "TogetherUI46.h"
 
 #include "MiniSkillUI.h"
 void feelingsView(){
@@ -222,7 +228,7 @@ void paint(){
   }
   panel.fillScreen(bg);
   for(int y=0;y<180;y++) panel.drawFastHLine(0,y,466,mix(bg,0x124b,(180-y)/12));
-  if(page==35)Bulletin36::draw();else if(page==34)News35::draw();else if(page==33)familyDraw33();
+  if(page==49)RhythmUI::draw();else if(page==47)Duo::draw();else if(page==35)Bulletin36::draw();else if(page==34)News35::draw();else if(page==33)familyDraw33();
   else if(page>=27&&page<=32){if(plan31.contrast)panel.fillScreen(0);dayDraw31();}
   else if(page==22||page==23)Store20::draw();
   else if((page>=24&&page<=26)||page==1||page==19||page==20||page==21)skillScreen();
@@ -346,6 +352,37 @@ void setCycle(bool enabled){
     Serial.println("Random konnte nicht gespeichert werden");
 }
 void action(int id){
+  if(page==24&&id==188){RhythmUI::settings=RhythmUI::confirm=false;page=49;return;}
+  if(page==49){
+   using namespace RhythmUI;
+   auto c=calendar();
+   if(id==1){if(confirm)confirm=false;else if(settings)settings=false;else page=24;return;}
+   if(confirm){
+    if(id==7){
+     error=storageOK&&prefs.isKey("daily49")&&!prefs.remove("daily49");
+     if(!error){RhythmUI::data=Adaptive49::Rhythm{};saved=false;lastSkill=-1;}confirm=false;
+    }
+    return;
+   }
+   if(settings){
+    if(id==4){RhythmUI::data.frequency=(RhythmUI::data.frequency+1)%3;if(saved)save();}
+    if(id==5)save();
+    if(id==6)confirm=true;
+    return;
+   }
+   if(id==8)settings=true;
+   if(id==3&&RhythmUI::data.pause(c.h,c.day)&&saved)save();
+   if(id==2){
+    int k=choice(c);if(k<0)return;
+    if(k<3){Duo::home47();page=47;Duo::act(2+k);}
+    else{page=1;action(k==3?23:38);}
+   }
+   return;
+  }
+  if((page==19&&id==71)||(page==1&&id==23))RhythmUI::learn(3);
+  if((page==19&&id==72)||(page==1&&id==38))RhythmUI::learn(4);
+  if(page==19&&id==187){Duo::home47();page=47;return;}
+  if(page==47){Duo::act(id);return;}
   static uint32_t confirmAfter44=0;
   if(page==7&&id==180&&!Net::ota){page=44;return;}
   if(page==44||page==45||page==46){
@@ -492,7 +529,9 @@ void action(int id){
 }
 }
 void paintMenu(){UI::paint();}
+static bool tracking45=false; static int gx45,gy45;
 void menuLoop(uint32_t now){
+  tracking45=false;
   using namespace UI;
   if(!touchOK)return;
   static bool held=false,drag=false,twice=false,busy=false;
@@ -512,6 +551,7 @@ void menuLoop(uint32_t now){
   bool touching=contact(x,y);
   Bulletin36::tick(now,touching||held||consumed||active||SocialMood::visible);
   Play::tick(now,touching||held);
+  Duo::tick(now,touching||held||consumed||SocialMood::visible||Inbox::icon,active||greetingPending||Family33::playing.load());
   static uint32_t diceFrame=0;
   if(page==23&&(MiniSkills::rolling||(MiniSkills::selected>=4&&MiniSkills::game.phase==1))&&now-diceFrame>=34){diceFrame=now;repaint=true;}
   static uint32_t timerFrame=0;
@@ -534,7 +574,13 @@ void menuLoop(uint32_t now){
     if(!page && !active && (LocalBehavior::memory||!ClockFace::enabled) && !SocialMood::visible && !Inbox::icon)
       LocalBehavior::signalLocal(Behavior::Touch);
   }
+  static int extent45=0;
+  static uint32_t first45=0;
+  static unsigned taps45=0;
+  if(page||active||Inbox::icon||SocialMood::visible||busFaults)taps45=0;
   if(touching){
+    if(!held)extent45=0;
+    else if(abs(x-sx)>37||abs(y-sy)>37){extent45=1;taps45=0;twice=false;}
     last=activity=now;
     if(!held){
       held=true;sx=x;sy=y;start=now;downPage=page;
@@ -547,7 +593,7 @@ void menuLoop(uint32_t now){
       News35::scrollLine=constrain(News35::scrollLine+steps,0,News35::lastLine);
       sy-=steps*25;focus=-1;repaint=true;
     }
-    tx=x;ty=y;
+    tx=x;ty=y;tracking45=true;gx45=x;gy45=y;
     if(drag && downPage==20){
       draftSeconds=5+5*(((constrain(x,95,371)-95)*23+138)/276);
       repaint=true;
@@ -573,16 +619,17 @@ void menuLoop(uint32_t now){
       if(storageOK && savedPct!=volumePct.load() && prefs.putUChar("volume",volumePct.load()))savedPct=volumePct.load();
     } else if(!page&&!downPage&&!active&&!Inbox::icon&&!SocialMood::visible&&last-start>=360&&last-start<=2500&&
               (abs(tx-sx)>=85||abs(ty-sy)>=85)){
-      twice=false;react31(9);
-    } else if(page==downPage && last-start<900 && abs(tx-sx)<38 && abs(ty-sy)<38){
+      twice=false;react31(9);Duo::pending=Duo::invitations&&!LocalBehavior::care.quiet;Duo::queued=now;
+    } else if(!extent45 && page==downPage && last-start<900 && abs(tx-sx)<38 && abs(ty-sy)<38){
       if(!page){
+        if(ty>=120)taps45=0;
         if(Inbox::icon && Inbox::id.length() && abs(tx-233)<=55 && abs(ty-378)<=40){
           page=15;Inbox::note="";twice=false;
         }else if(displayCycle.feelingsPhase()&&!Inbox::icon&&abs(ty-397)<29&&abs(tx-233)<65){twice=false;page=21;}else if(ty<120){
-          static uint32_t first=0;static int count=0;
+          if(active||last-start>300){taps45=0;return;}
           twice=false;
-          if(!count||now-first>1100){first=now;count=0;}
-          if(++count==3){count=0;react31(10);}
+          if(!taps45||now-first45>1100){first45=now;taps45=0;}
+          if(++taps45==3){taps45=0;react31(10);}
         }else if(PanelRules::doubleTap(twice,tap,now)){page=1;twice=false;}
         else{twice=true;tap=now;}
       } else if(focus>=0 && hit(tx,ty)==focus) action(focus);

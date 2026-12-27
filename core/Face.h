@@ -26,6 +26,17 @@ struct Face {
   unsigned index = 0;
   uint32_t start = 0, last = 0, blink = 2000, look = 1200, seed = 7381;
   bool cycle = true;
+  bool livingGaze=false, engaged=false;
+  uint32_t gazeSeed=5731;
+  void idleLook(uint32_t now,bool sleeping,bool speaking){
+    if(sleeping){tx=ty=0;look=now+400;return;}
+    if(int32_t(now-look)<0)return;
+    if(speaking||engaged){tx=ty=0;look=now+300;return;}
+    gazeSeed=gazeSeed*1664525u+1013904223u;
+    tx=int((gazeSeed>>16)%11)-5;
+    ty=int((gazeSeed>>8)%5)-2;
+    look=now+700+(gazeSeed>>20)%1700;
+  }
   uint32_t smileAt = 0, smileSeed = 3127;
   uint32_t gestureAt=0, gestureSeed=4253;
   float side=1;
@@ -170,7 +181,8 @@ struct Face {
         }
       }
     }
-    if (int32_t(now - look) >= 0) {
+    if(livingGaze)idleLook(now,fixedPose==8,speech>=0);
+    else if (int32_t(now - look) >= 0) {
       tx = rnd() % 2 ? int(rnd() % 19) - 9 : 0;
       ty = tx ? int(rnd() % 9) - 4 : 0;
       look = now + 850 + rnd() % 2100;

@@ -2,6 +2,7 @@
 """Check all tracked files, including those ignored by later rules."""
 import re
 import subprocess
+subprocess.run(["python3","tools/import_gate.py"],check=True)
 from pathlib import Path
 
 patterns = [
