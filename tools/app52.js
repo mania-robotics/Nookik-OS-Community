@@ -1,0 +1,137 @@
+// SPDX-License-Identifier: MPL-2.0
+;(()=>{
+ const en=document.documentElement.lang==='en',t=(de,eng)=>en?eng:de
+ const host=$('#controls'),pages=[],tabs=[],cfg=[]
+ function el(tag,parent,text,cls){
+  const node=document.createElement(tag)
+  if(text)node.textContent=text
+  if(cls)node.className=cls
+  if(parent)parent.append(node)
+  return node
+ }
+ const nav=el('nav',host);nav.id='nav52';nav.ariaLabel=t('Bereiche','Sections')
+ const title=el('h1'),status=el('div')
+ status.setAttribute('role','status');status.id='status52'
+ host.prepend(title,status)
+ const names=t(['Start','Begleiter','Mein Tag','Skills','Gerät'],['Home','Companion','My day','Skills','Device'])
+ const heads=t(['Mein Nookik','Mein Begleiter','Mein Tag','Skills & Random','Mein Gerät'],['My Nookik','My companion','My day','Skills & Random','My device'])
+ const icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M12 21C9 18 2 14 2 8A5 5 0 0 1 12 7A5 5 0 0 1 22 8C22 14 15 18 12 21Z','M3 6H21V21H3ZM7 3V8M17 3V8M3 11H21M9 16L11 18L15 14','M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z','M6 2H18V22H6ZM11 18H13']
+ const groups=[['#orbit','#caption','.modes','#poseRow','#feelings16','#say','#talk18'],['#lifePanel','#learn13','#journal14'],[],['#rotation38','#news37','nookik-quiz'],['#settings']]
+ let current=0,pending52=false
+ for(const [i,name] of names.entries()){
+  const b=el('button',nav)
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true')
+  const path=document.createElementNS(svg.namespaceURI,'path')
+  path.setAttribute('d',icons[i]);svg.append(path);b.append(svg,name)
+  b.onclick=()=>show(i,true);tabs.push(b)
+  pages.push(groups[i].map(x=>$(x)).filter(Boolean))
+ }
+ host.insertBefore($('#lifePanel'),$('#learn13'))
+ function card(i,name,desc){
+  const n=el('div',null,'','card52')
+  if(i===1)host.insertBefore(n,$('#learn13'))
+  else host.append(n)
+  pages[i].push(n);el('h2',n,name)
+  if(desc)el('small',n,desc)
+  return n
+ }
+ function row(parent,label){
+  const line=el('div',parent,'','line52');el('span',line,label);return line
+ }
+ const care=card(1,t('Verhalten','Behaviour'))
+ const rhythm=card(1,t('Tagesrhythmus','Daily rhythm'))
+ const memory=card(1,t('Lokales Gedächtnis','Local memory'),t('Ohne Speichern nur bis zum Neustart.','Unsaved learning lasts until restart.'))
+ const day=card(2,t('Erinnerungen','Reminders'),t('Berliner Zeit · Änderungen werden direkt am Mini gespeichert.','Berlin time · Changes are saved directly on your Mini.'))
+ const options=card(2,t('Ausgabe','Feedback'))
+ const device=card(4,t('Am Mini öffnen','Open on Mini'),t('Den letzten Schritt bestätigst du auf dem Display.','Confirm the last step on the display.'))
+ const tools=card(3,t('Auf dem Mini','On your Mini'))
+ const period=el('p',rhythm)
+ function field(parent,id,label,choices){
+  const line=row(parent,label)
+  const input=el(choices?'select':'input',line)
+  if(choices)choices.forEach((s,i)=>input.add(new Option(s,i)))
+  else input.type='checkbox'
+  input.ariaLabel=label
+  input.onchange=()=>sync(id,choices?+input.value:+input.checked)
+  cfg[id]={input,line,draw:v=>{if(choices)input.value=v;else input.checked=!!v}}
+ }
+ field(care,0,t('Profil','Profile'),t(['Spielen','Mein Tag','Kontakt'],['Play','My day','Contact']))
+ field(care,1,t('Ruhemodus','Quiet mode'))
+ field(care,2,t('Große Schrift','Large text'))
+ field(care,5,t('Spieleinladungen','Game invitations'))
+ field(options,3,t('Sprache bei Berührung stumm','Mute touch speech'))
+ field(options,4,t('Hoher Kontrast','High contrast'))
+ field(rhythm,6,t('Impulse','Prompts'),t(['Aus','Selten','Normal'],['Off','Fewer','Normal']))
+ field(rhythm,7,t('Jetzt Ruhe','Quiet now'))
+ const periods=t(['Morgen','Mittag','Nachmittag','Abend'],['Morning','Midday','Afternoon','Evening'])
+ t(['Trinken','Pause','Quiz','Anrufen','Termin'],['Drink','Break','Quiz','Call','Appointment']).forEach((label,i)=>{
+  const line=row(day,label);line.classList.add('time52')
+  const time=el('input',line);time.type='time';time.ariaLabel=label
+  const mode=el('select',line);mode.ariaLabel=label+t(' Häufigkeit',' frequency')
+  t(['Aus','Einmal','Täglich'],['Off','Once','Daily']).forEach((s,n)=>mode.add(new Option(s,n)))
+  const info=el('small',line,t('Am Mini bestätigen','Confirm on Mini'))
+  mode.onchange=time.onchange=()=>{
+   if(!time.value||!time.validity.valid)return sync()
+   const [h,m]=time.value.split(':').map(Number)
+   sync(10+i,1440*Number(mode.value)+h*60+m)
+  }
+  cfg[10+i]={draw:v=>{
+   info.hidden=v>=0;time.hidden=mode.hidden=v<0
+   if(v<0)return
+   mode.value=Math.floor(v/1440)
+   time.value=[Math.floor(v%1440/60),v%60].map(n=>String(n).padStart(2,'0')).join(':')
+  }}
+ })
+ t(['Rhythmus','Spielvorlieben','Lokale Teams'],['Rhythm','Game preferences','Local teams']).forEach((name,i)=>{
+  const line=row(memory,name),save=el('button',line,t('Speichern','Save')),clear=el('button',line,t('Vergessen','Forget'),'erase52')
+  save.onclick=()=>sync(15+i,1)
+  clear.onclick=()=>{if(confirm(name+t(' auf diesem Mini löschen?',' · erase on this Mini?')))sync(15+i,0)}
+  cfg[15+i]={draw:v=>{save.disabled=!!v;save.textContent=v?t('Gespeichert','Saved'):t('Speichern','Save')}}
+ })
+ for(const [id,label] of [[4,t('WLAN','Wi-Fi')],[7,t('Firmwareupdate','Firmware update')],[44,t('Datenschutz & Zurücksetzen','Privacy & reset')],[22,t('Installierte Skills','Installed skills')],[14,'Nookik Social']]){
+  if(id===14&&$('#news37').hidden)continue
+  const b=el('button',row(id===22?tools:device,label),t('Öffnen ›','Open ›'))
+  b.ariaLabel=label;b.onclick=()=>sync(18,id)
+ }
+ let values
+ function draw(a){
+  values=a
+  cfg.forEach((f,i)=>f.draw(a[i]))
+  cfg[7].line.hidden=a[8]<0
+  period.textContent=t('Lieblingszeit · ','Favourite time · ')+(periods[a[9]]||t('noch offen','still learning'))
+ }
+ async function sync(id,value){
+  if(pending52||!key)return
+  pending52=true
+  if(id===7)value+=values[8]*2
+  status.textContent=t('Abgleich mit Mini …','Syncing with Mini …')
+  for(const n of host.querySelectorAll('.card52'))n.inert=true
+  try{
+   const result=await send('rotation:cfg'+(id===undefined?'':id+'/'+value))
+   if(!Array.isArray(result?.cfg)||result.cfg.length!==18)throw Error()
+   draw(result.cfg)
+   status.textContent=id===undefined?'':id===18?t('Weiter auf dem Mini','Continue on Mini'):t('Übernommen ✓','Applied ✓')
+  }catch{
+   if(values)draw(values)
+   status.textContent=t('Bitte Menü am Mini schließen und erneut laden.','Close the menu on your Mini and retry.')
+  }finally{
+   pending52=false
+   for(const n of host.querySelectorAll('.card52'))n.inert=!values
+  }
+ }
+ function show(i,read){
+  current=i;title.textContent=heads[i];status.textContent=''
+  pages.forEach((nodes,n)=>{
+   nodes.forEach(x=>x.classList.toggle('off52',n!==i))
+   tabs[n].setAttribute('aria-current',n===i?'page':'false')
+  })
+  if(read){window.scrollTo(0,0);if(i===1||i===2)sync()}
+ }
+ const watch=new MutationObserver(()=>{
+  if(host.hidden){values=null;show(0,false)}
+  else if(incoming43)show(4,false)
+ })
+ watch.observe(host,{attributes:true,attributeFilter:['hidden']})
+ show(incoming43?4:0,false)
+})()

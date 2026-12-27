@@ -347,13 +347,32 @@ void loop() {
   if(showingClock || showingPanel)screen.fillScreen(0);
   int level = speech.load();
   const int currentPose=dialogPose>=0?dialogPose:LocalBehavior::emotion.expression(LocalBehavior::present);
+  static uint32_t checked51=0;
+  static int hour51=-1;
+  static bool prompts51=false;
+  if(!checked51||now-checked51>=1000){
+    checked51=now;
+    UI::RhythmUI::load();
+    auto cal=UI::RhythmUI::calendar();
+    hour51=cal.h;
+    prompts51=UI::RhythmUI::data.allow(cal.h,cal.day);
+  }
+  const auto &em51=LocalBehavior::emotion;
+  bool busy51=dialogPose>=0||moment||mood||level>=0||greetingPending||
+      Net::ota||NoticeVoice::active.load()||Family33::playing.load();
+  #ifdef NOOKIK_LIVING_GAZE
+  busy51=busy51||tracking45;
+  #endif
+  face.mind.step(now,now-UI::activity,hour51,life51,busy51,
+      LocalBehavior::care.quiet||!prompts51,LocalBehavior::present,
+      em51.energy,em51.bond,em51.curiosity,UI::Duo::history47.favourite());
 #ifdef COMMUNITY_VOICE_11
   static ReactionGate reactions;
   if(dialogPose<0&&!moment&&!mood){
     int fx=reactions.enter(voiceToneIndex(currentPose),now,
         speaker && !UI::plan31.mute && volumePct.load() && level<0 &&
         !greetingPending && !Net::ota && !NoticeVoice::active.load() &&
-        !Family33::playing.load() && now-UI::activity>5000u);
+        !busy51 && prompts51 && !LocalBehavior::care.quiet && LocalBehavior::present && now-UI::activity>5000u);
     if(fx>=0){
       voiceTone=9+fx;
       stopVoice=false; audioError=false; speech=0; clip31=10;

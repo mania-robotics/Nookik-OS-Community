@@ -1,8 +1,20 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
+#include "Settings52.h"
 // Called after the paired-device check, on the display thread.
 int randomSettings38(const char* args,char* out){
  if(!storageOK)return 409;
+ if(!strncmp(args,"cfg",3))return settings52(args+3,out);
+ if(!strncmp(args,"life",4)){
+   if(args[4]){
+     if(args[5]||args[4]<'0'||args[4]>'2')return 400;
+     uint8_t level=args[4]-'0';
+     if(Net::ota||(level!=life51&&!prefs.putUChar("life51",level)))return 409;
+     life51=level;
+   }
+   snprintf(out,400,"{\"life\":%u}",unsigned(life51));
+   return 200;
+ }
  const auto& pack=MiniSkills::pack;
  auto revision=[&](){
    char r[70];

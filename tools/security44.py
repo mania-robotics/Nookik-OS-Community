@@ -6,6 +6,7 @@ import hashlib
 import os
 import re
 import subprocess
+from pathlib import Path
 
 
 def policy(out):
@@ -70,6 +71,11 @@ let key=sessionStorage.getItem('nk44')||localStorage.getItem('nk44')||''""",
     for old, new in edits:
         assert html.count(old) == 1, old
         html = html.replace(old, new)
+    tools = Path(__file__).parent
+    css = (tools / "app52.css").read_text()
+    script = (tools / "app52.js").read_text()
+    html = html.replace("</head>", "<style>" + css + "</style></head>")
+    html = html.replace("</script>", "\n" + script + "\n</script>")
     scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
     assert len(scripts) == 1
     digest = base64.b64encode(

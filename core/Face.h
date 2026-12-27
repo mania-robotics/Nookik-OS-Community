@@ -9,7 +9,9 @@
 #include <string.h>
 #endif
 
+#include "Living51.h"
 struct Face {
+  Living51::Mind mind;
   // Left/right aperture, brow offsets, brow rotation, mouth width and height.
   using Pose = float[7];
   const Pose poses[10] = {{1, 1, 0, 0, 0, 1, 1},
@@ -186,6 +188,30 @@ struct Face {
       tx = rnd() % 2 ? int(rnd() % 19) - 9 : 0;
       ty = tx ? int(rnd() % 9) - 4 : 0;
       look = now + 850 + rnd() % 2100;
+    }
+    // Apply motion after emotion selection, before drawing the original textures.
+    if(mind.mode!=Living51::Normal && speech<0){
+      float t=float(now-mind.started), d=mind.side;
+      float wave=sinf((now%24000)*.001309f);
+      nod+=1.7f*wave;
+      if(mind.mode==Living51::Sleep||mind.mode==Living51::Rest){
+        tx=ty=0;
+        float close=ease(t/950.f)*(mind.mode==Living51::Sleep?1.f:.22f);
+        p[0]*=1-close;p[1]*=1-close;
+      }else if(mind.mode==Living51::Wake){
+        p[0]*=ease(t/680.f);p[1]*=ease((t-360)/870.f);
+        nod-=3*pulse(t,520,120,940);
+      }else{
+        float a=pulse(t,700,2450,1050);
+        if(mind.mode==Living51::Follow){
+          tx=d*a*14*cosf(.0015f*t);ty=-7*a*sinf(.002f*t);
+        }else if(mind.mode==Living51::Peek){
+          tx=d*14*a;ty=-5*a;p[d>0?1:0]+=0.09f*a;
+          p[d>0?3:2]-=5*a;
+        }else{
+          tx=d*5*a;ty=0;nod+=4*a*sinf(.003f*t);
+        }
+      }
     }
     float k = 1 - expf(-dt / 65);
     x += (tx - x) * k;

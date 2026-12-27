@@ -159,6 +159,11 @@ footer button{border:0;background:none;font-size:13px;color:inherit}
 <button type="button" id="install42">Installieren / Install</button>
 <button type="button" id="remove42" hidden>Entfernen / Remove</button>
 <output id="result42" aria-live="polite"></output>
+<details id="lifePanel"><summary>Living Companion · Mimik / Motion</summary>
+<label for="life51">Eigenbewegung / Idle motion</label>
+<select id="life51" disabled style="width:100%;padding:12px;font:inherit">
+<option value="0">Klassisch / Classic</option><option value="1">Sanft / Gentle</option><option value="2">Lebendig / Lively</option></select>
+<output id="lifeStatus" aria-live="polite"></output></details>
 </div><!-- endvoice12 --></section>
 <button class="cta" id="say"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg><span>Begrüßung abspielen</span></button>
 </div>
@@ -347,6 +352,18 @@ $('#voiceLang').onchange=async function(){
  try{await send('voice='+this.value)}
  finally{this.disabled=false;await send('state');location.reload()}
 }
+async function motion51(write){
+ const el=$('#life51'),info=$('#lifeStatus')
+ el.disabled=true
+ try{
+  const result=await send('rotation:life'+(write?el.value:''))
+  if(!result||![0,1,2].includes(result.life))throw Error()
+  el.value=String(result.life);el.disabled=false
+  info.textContent=write?'Gespeichert / Saved':''
+ }catch{info.textContent='Erneut öffnen / Reopen'}
+}
+$('#lifePanel').ontoggle=()=>{if($('#lifePanel').open)motion51(false)}
+$('#life51').onchange=()=>motion51(true)
 // endvoice12
 function send(c){count++;pending=pending.then(()=>request(c)).finally(()=>count--);return pending}
 $('form').onsubmit=async e=>{e.preventDefault();if(!count)await send('pair='+$('#pin').value)};

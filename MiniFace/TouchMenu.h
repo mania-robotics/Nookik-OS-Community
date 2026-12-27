@@ -13,6 +13,7 @@
 #include "PanelRules.h"
 
 Preferences prefs;
+uint8_t life51=2;
 std::atomic<int> volumePct{PanelRules::defaultVolume};
 Arduino_Canvas panel(466,466,&screen,0,0,1);
 bool touchOK=false, storageOK=false;
@@ -36,6 +37,8 @@ void applyBrightness(){
 void beginSettings() {
   storageOK=prefs.begin("nookikos",false);
   if(storageOK) {
+    life51=prefs.getUChar("life51",2);
+    if(life51>2)life51=2;
     displayCycle.enabled=prefs.getBool("random",false);
     displayCycle.configure(prefs.getUChar("skillMask",23)&23,prefs.getUChar("skillSecs",15));
     int stored=prefs.getUChar("brightness",PanelRules::defaultLight);
