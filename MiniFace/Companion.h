@@ -67,7 +67,7 @@ bool start(){
   }
   if(storageOK && prefs.isKey("phone"))prefs.remove("phone");
   if(storageOK && prefs.getBytesLength("phone44")==32)prefs.getBytes("phone44",token,32);
-  if(MDNS.begin("nookik"))MDNS.addService("https","tcp",443);
+
   return true;
 }
 bool number(const char* s,int& v){
@@ -177,12 +177,31 @@ int run(const Request& q,char* out){
     displayCycle.enabled?displayCycle.clockPhase:ClockFace::enabled,Pack42::active?2:int(englishVoice));
   return 200;
 }
+// Do not restart TLS or drop pairing when the station rejoins the LAN.
+void advertiseLocal(){
+  static uint32_t advertised=0,lastTry=0;
+  if(Net::ota)return;
+  uint32_t ip=Net::online&&WiFi.isConnected()?uint32_t(WiFi.localIP()):0;
+  uint32_t now=millis();
+  if(!ip){
+    if(advertised)MDNS.end();
+    advertised=lastTry=0;return;
+  }
+  if(ip==advertised&&!refreshName)return;
+  if(!advertised&&!refreshName&&lastTry&&now-lastTry<15000u)return;
+  refreshName=false;lastTry=now;
+  if(advertised)MDNS.end();
+  advertised=0;
+  if(MDNS.begin("nookik")&&MDNS.addService("https","tcp",443))advertised=ip;
+  else MDNS.end();
+}
 void tick(){
   static uint32_t attempt=0;
   if(!live && Net::online && !Net::ota && (!attempt||millis()-attempt>15000)){
     attempt=millis();live=start();if(page==12)repaint=true;
   }
   if(!live)return;
+  advertiseLocal();
   if(page==12 && (!tries||int32_t(deadline-millis())<=0)){
     pin[0]=0;page=1;repaint=true;
   }

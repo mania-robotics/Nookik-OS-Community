@@ -24,6 +24,7 @@ void endUpdate() {
 void enable() {
   if(enabled) return;
   WiFi.persistent(false);
+  WiFi.setHostname("nookik");
   WiFi.mode(WIFI_STA);
   WiFi.setAutoReconnect(false);
   enabled=true;

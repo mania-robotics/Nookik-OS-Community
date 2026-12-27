@@ -28,6 +28,20 @@
   pages.push(groups[i].map(x=>$(x)).filter(Boolean))
  }
  host.insertBefore($('#lifePanel'),$('#learn13'))
+ $('#caption').textContent='Living Companion · 5.1.2'
+ const play=el('button',$('#lifePanel'),t('Mimik ansehen · 14 s','Preview motion · 14 s'),'cta')
+ const hint=el('p',$('#lifePanel'))
+ hint.setAttribute('role','status')
+ play.onclick=async()=>{
+  play.disabled=true
+  const result=await send('rotation:demo')
+  if(result?.duration!==14250){
+   hint.textContent=t('Warte, bis das Gesicht zu sehen ist und Nookik wach ist.','Wait until Nookik is awake and showing its face.')
+   play.disabled=false;return
+  }
+  hint.textContent=t('Schau auf deinen Mini. Er blickt zur Seite, schläft ein und wacht auf.','Watch your Mini look around, fall asleep and wake up.')
+  setTimeout(()=>{play.disabled=false;hint.textContent=''},result.duration)
+ }
  function card(i,name,desc){
   const n=el('div',null,'','card52')
   if(i===1)host.insertBefore(n,$('#learn13'))
@@ -128,9 +142,10 @@
   })
   if(read){window.scrollTo(0,0);if(i===1||i===2)sync()}
  }
+ let seen43=false
  const watch=new MutationObserver(()=>{
   if(host.hidden){values=null;show(0,false)}
-  else if(incoming43)show(4,false)
+  else if(incoming43&&current===0&&!seen43){seen43=true;show(4,false)}
  })
  watch.observe(host,{attributes:true,attributeFilter:['hidden']})
  show(incoming43?4:0,false)

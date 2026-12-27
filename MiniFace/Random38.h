@@ -4,6 +4,14 @@
 // Called after the paired-device check, on the display thread.
 int randomSettings38(const char* args,char* out){
  if(!storageOK)return 409;
+ if(!strcmp(args,"demo")){
+   if(page||Net::ota||speech.load()>=0||greetingPending||!LocalBehavior::present||
+      LocalBehavior::emotion.energy<=8||Family33::playing.load()||NoticeVoice::active.load()||
+      LocalBehavior::showing(millis())||DeviceTalk::current(millis())>=0)return 409;
+   face.mind.preview(millis());
+   snprintf(out,400,"{\"duration\":14250}");
+   return 200;
+ }
  if(!strncmp(args,"cfg",3))return settings52(args+3,out);
  if(!strncmp(args,"life",4)){
    if(args[4]){

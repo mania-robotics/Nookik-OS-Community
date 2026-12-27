@@ -11,14 +11,31 @@ struct Mind {
   if(mode!=m){mode=m;started=now;}
   return mode;
  }
+ // Explicit, silent demonstration. Only transient motion state is affected.
+ bool demo=false;
+ uint32_t demoStart=0;
+ void preview(uint32_t now){
+  demo=true;demoStart=started=now;wait=0;mode=Follow;
+ }
+ bool previewing(uint32_t now)const{return demo&&now-demoStart<14250u;}
  Mode step(uint32_t now,uint32_t idle,int hour,int level,bool busy,bool quiet,
            bool here,int energy,int bond,int curiosity,int favourite){
+  if(demo){
+   if(!busy&&here&&energy>8&&previewing(now)){
+    uint32_t elapsed=now-demoStart;
+    unsigned scene=elapsed/4200u;
+    mode=scene==0?Follow:scene==1?Peek:scene==2?Sleep:Wake;
+    started=demoStart+4200u*scene;
+    return mode;
+   }
+   demo=false;wait=0;set(Normal,now);
+  }
   const bool night=hour>=0&&(hour<6||hour>=22);
   if(!level||busy){wait=0;return set(Normal,now);}
   if(!here||energy<=8||(night&&idle>=90000)){
    wait=0;return set(Sleep,now);
   }
-  if(mode==Sleep&&idle<3000)return set(Wake,now);
+  if(mode==Sleep)return set(Wake,now);
   if(mode==Wake&&now-started<1650)return Wake;
   if(quiet||night||energy<=22){wait=0;return set(Rest,now);}
   if(idle<15000){wait=0;return set(Normal,now);}

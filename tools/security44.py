@@ -71,6 +71,11 @@ let key=sessionStorage.getItem('nk44')||localStorage.getItem('nk44')||''""",
     for old, new in edits:
         assert html.count(old) == 1, old
         html = html.replace(old, new)
+    # Allow a slow first TLS connection on the S3. Never replay a write.
+    html = html.replace("setTimeout(()=>ac.abort(),7000)", "setTimeout(()=>ac.abort(),20000)")
+    html = html.replace("if(!document.hidden&&key&&!count&&!editing&&!$('#controls').hidden)remote(0)",
+                        "if(!document.hidden&&key&&!count&&!editing&&!$('#controls').hidden"
+                        "&&!document.querySelector('nookik-quiz').classList.contains('off52'))remote(0)")
     tools = Path(__file__).parent
     css = (tools / "app52.css").read_text()
     script = (tools / "app52.js").read_text()

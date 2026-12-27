@@ -3,11 +3,12 @@
 #include "ScanCodes.h"
 #include "WebUI.h"
 namespace Companion {
-bool live=false;
+bool live=false,refreshName=false;
 char pin[7]={}, token[33]={};
 uint32_t deadline=0;
 int tries=0;
 void open(){
+  refreshName=true;
   snprintf(pin,sizeof(pin),"%06lu",(unsigned long)(esp_random()%1000000));
   deadline=millis()+120000; tries=5;
 }

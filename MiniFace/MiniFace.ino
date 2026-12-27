@@ -292,7 +292,10 @@ void loop() {
   }
   static bool showingClock=false,showingPanel=false,wasMood=false;
   static uint32_t lastDraw=0;
-  bool clockNow=displayCycle.showClock(now,(!page||(page==34&&UI::News35::passive)||(page==18&&UI::Play::automatic)||(page==23&&MiniSkills::passive)) && speech.load()<0 && !greetingPending,ClockFace::enabled);
+  if(page)face.mind.demo=false;
+  bool demo51=face.mind.previewing(now);
+  if(demo51){displayCycle.running=false;displayCycle.phase=0;displayCycle.clockPhase=false;}
+  bool clockNow=!demo51&&displayCycle.showClock(now,(!page||(page==34&&UI::News35::passive)||(page==18&&UI::Play::automatic)||(page==23&&MiniSkills::passive)) && speech.load()<0 && !greetingPending,ClockFace::enabled);
   if(page==23&&MiniSkills::passive&&(!displayCycle.running||displayCycle.phase<5)){
     page=0;MiniSkills::passive=false;screen.fillScreen(0);
   }
@@ -372,7 +375,7 @@ void loop() {
     int fx=reactions.enter(voiceToneIndex(currentPose),now,
         speaker && !UI::plan31.mute && volumePct.load() && level<0 &&
         !greetingPending && !Net::ota && !NoticeVoice::active.load() &&
-        !busy51 && prompts51 && !LocalBehavior::care.quiet && LocalBehavior::present && now-UI::activity>5000u);
+        !demo51 && !busy51 && prompts51 && !LocalBehavior::care.quiet && LocalBehavior::present && now-UI::activity>5000u);
     if(fx>=0){
       voiceTone=9+fx;
       stopVoice=false; audioError=false; speech=0; clip31=10;
