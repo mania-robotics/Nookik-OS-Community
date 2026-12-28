@@ -96,7 +96,7 @@ let key=sessionStorage.getItem('nk44')||localStorage.getItem('nk44')||''""",
     html = html.replace('id="read18" type="checkbox" checked', 'id="read18" type="checkbox"')
     html = html.replace('id="askMini"><input ', 'id="askMini"><input autocomplete="off" ')
     css = (tools / "app52.css").read_text()
-    script = (tools / "body59.js").read_text() + "\n" + (tools / "autonomy58.js").read_text() + "\n" + (tools / "environment56.js").read_text() + "\n" + (tools / "conversation55.js").read_text() + "\n" + (tools / "initiative54.js").read_text() + "\n" + (tools / "diary53.js").read_text() + "\n" + (tools / "app52.js").read_text()
+    script = (tools / "ncp62.js").read_text() + "\n" + (tools / "profiles61.js").read_text() + "\n" + (tools / "body59.js").read_text() + "\n" + (tools / "autonomy58.js").read_text() + "\n" + (tools / "environment56.js").read_text() + "\n" + (tools / "conversation55.js").read_text() + "\n" + (tools / "initiative54.js").read_text() + "\n" + (tools / "diary53.js").read_text() + "\n" + (tools / "app52.js").read_text()
     html = html.replace("</head>", "<style>" + css + "</style></head>")
     html = html.replace("</script>", "\n" + script + "\n</script>")
     scripts = re.findall(r"<script>(.*?)</script>", html, re.S)

@@ -28,7 +28,7 @@
   pages.push(groups[i].map(x=>$(x)).filter(Boolean))
  }
  host.insertBefore($('#lifePanel'),$('#learn13'))
- $('#caption').textContent='Living Companion · 6.0.1'
+ $('#caption').textContent='Living Companion · 6.2'
  const play=el('button',$('#lifePanel'),t('Mimik ansehen · 14 s','Preview motion · 14 s'),'cta')
  const hint=el('p',$('#lifePanel'))
  hint.setAttribute('role','status')
@@ -53,6 +53,53 @@
  function row(parent,label){
   const line=el('div',parent,'','line52');el('span',line,label);return line
  }
+ const quick61=el('section')
+ status.after(quick61);quick61.hidden=true;pages[0].push(quick61)
+ async function launch61(k){
+  if(k===2){show(2,true);return}
+  if(k===4){show(1,true);diaryPanel61.scrollIntoView({block:'center'});return}
+  const response=await send('rotation:launch61'+k)
+  status.textContent=response?.opened?t('Weiter auf dem Mini','Continue on Mini'):t('Bitte Menü schließen und Schlafzeit prüfen.','Close the menu and check night hours.')
+ }
+ const panel61=card(4,t('Nutzerprofil','User profile'))
+ const reload61=profiles61(panel61,t,async data=>{
+  const result=await send('rotation:profile61'+(data?data.join('/'):''))
+  if(result?.profile61)shortcuts61(quick61,t,result.profile61[0],launch61)
+  if(data&&result?.profile61){await sync();await motion51(false)}
+  return result?.profile61
+ })
+ const ncpPanel=el('div',null,'','card52')
+ host.insertBefore(ncpPanel,panel61);pages[4].push(ncpPanel)
+ const cfg62={touch:3,invites:5,drink:10,break:11,quiz:12,call:13,appointment:14}
+ const path62={profile:'profile61',night:'night',activities:'hobby'}
+ async function exchange62(c){
+  if(!key)throw Error('pair')
+  const response=await fetch('/v1',{method:'POST',headers:{'X-Nookik':c,'X-Device-Key':key},signal:AbortSignal.timeout(15000)})
+  if(!response.ok)throw Error('device')
+  return response.json()
+ }
+ NCP62.receiver(ncpPanel,t,{
+  async read(keys){
+   const data={},s=await exchange62('state')
+   if(s.busy||s.talk)throw Error('busy')
+   const cfg=keys.some(k=>k in cfg62)?(await exchange62('rotation:cfg')).cfg:[]
+   for(const k of keys){
+    if(k in cfg62)data[k]=cfg[cfg62[k]]
+    else if(k in path62){
+     const x=await exchange62('rotation:'+path62[k])
+     data[k]=k==='activities'?x.life58.slice(0,2):k==='profile'?x.profile61:x.night
+    }else data[k]=k==='volume'?s.volume:s.voiceEN
+   }
+   return data
+  },
+  async put(k,v){
+   if(k in cfg62)await exchange62('rotation:cfg'+cfg62[k]+'/'+v)
+   else if(k in path62)await exchange62('rotation:'+path62[k]+v.join('/'))
+   else if(k==='volume')await exchange62('volume='+v)
+   else if(k==='language')await exchange62('voice='+(v?'en':'de'))
+  },
+  finish(){reload61();send('state')}
+ },()=>show(4,false))
  const care=card(1,t('Verhalten','Behaviour'))
  const bond=card(1,t('Wir zwei','Our bond'),t('Jede gemeinsame Aktivität zählt einmal am Tag. Pausen kosten nichts.','Each activity counts once a day. Breaks never cost progress.'))
  const summary=el('p',bond),next=el('small',bond),actions=row(bond,'')
@@ -200,19 +247,21 @@
  const hobbies=controls58(card(1,t('Eigenleben','Autonomous life')),t,async arg=>(await send('rotation:hobby'+arg))?.life58)
  const environment=environment56(card(1,t('Umgebung','Surroundings')),t,send)
  const initiative=controls54(t,card(1,t('Eigeninitiative','Initiative')),async data=>(await send('rotation:init54'+(data?data.join('/'):'')))?.init54)
- const diary=diary53(t,card(1,t('Erinnerungen','Memories')),async cmd=>(await send('rotation:diary'+cmd))?.diary)
+ const diaryPanel61=card(1,t('Erinnerungen','Memories'))
+ const diary=diary53(t,diaryPanel61,async cmd=>(await send('rotation:diary'+cmd))?.diary)
  function show(i,read){
   current=i;title.textContent=heads[i];status.textContent=''
   pages.forEach((nodes,n)=>{
    nodes.forEach(x=>x.classList.toggle('off52',n!==i))
    tabs[n].setAttribute('aria-current',n===i?'page':'false')
   })
-  if(read){window.scrollTo(0,0);if(i===2)nightSync(false);if(i===1||i===2)sync();if(i===1){readBond();diary();initiative();environment();hobbies()}}
+  if(read){if(i===4)reload61();window.scrollTo(0,0);if(i===2)nightSync(false);if(i===1||i===2)sync();if(i===1){readBond();diary();initiative();environment();hobbies()}}
  }
  let seen43=false
  const watch=new MutationObserver(()=>{
-  if(host.hidden){values=null;show(0,false)}
-  else if(incoming43&&current===0&&!seen43){seen43=true;show(4,false)}
+  if(host.hidden){values=null;quick61.hidden=true;delete quick61.dataset.loaded;show(0,false)}
+  else if(!quick61.dataset.loaded&&key){quick61.dataset.loaded='1';reload61();if(location.hash==='#ncp62')show(4,false)}
+  if(!host.hidden&&incoming43&&current===0&&!seen43){seen43=true;show(4,false)}
  })
  watch.observe(host,{attributes:true,attributeFilter:['hidden']})
  show(incoming43?4:0,false)

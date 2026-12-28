@@ -37,10 +37,12 @@ std::atomic<bool> englishVoice{false};
 #include "Language.h"
 #include "LanguageSync.h"
 #include "Privacy44.h"
+#include "Profiles61.h"
 #include "TouchMenu.h"
 #include "FeelingTiles39.h"
 #include "EnvironmentM02.h"
 #include "AutonomyUI58.h"
+#include "Profiles61UI.h"
 #include "Companion.h"
 #include "ExtensionConfig.h"
 
@@ -263,10 +265,13 @@ void loop() {
   ClockFace::syncTime();
   if(!Net::ota)LocalBehavior::tickFeelings(millis());
   UI::dayTick31();
+  static bool init61=false;
+  if(!init61){Profiles61::boot();init61=true;}
   menuLoop(millis());
   Companion::tick();
-  if(os4.extension)os4.extension->service();
-  if(!Net::ota&&!page&&os4.extension&&os4.poll(LocalBehavior::present,LocalBehavior::profile.trait())){
+  Profiles61::capture();
+  if(!Profiles61::current.paused()&&os4.extension)os4.extension->service();
+  if(!Profiles61::current.paused()&&!Net::ota&&!page&&os4.extension&&os4.poll(LocalBehavior::present,LocalBehavior::profile.trait())){
     LocalBehavior::care.mark(Behavior::Social);LocalBehavior::saveCare();
     LocalBehavior::play(1,1800);
   }

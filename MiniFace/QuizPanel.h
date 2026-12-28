@@ -40,6 +40,10 @@ void open(int total,bool passive=false){
  if((total==5||passive)&&seed==lastSeed)seed=(seed+17)%40;
  lastSeed=seed;
  page=18;repaint=true;automatic=passive;shown=millis();g.start(total,seed);
+ if(Profiles61::current.v[5]){
+  for(int i=0;i<5;i++)g.order[i]=Profiles61::question(Profiles61::current.v[5],seed,i);
+  g.id=g.order[0];
+ }
  if(total&&!passive)affect(0,0,5,0);
 
 }

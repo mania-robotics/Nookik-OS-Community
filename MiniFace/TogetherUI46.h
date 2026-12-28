@@ -27,6 +27,8 @@ const char* nature47(int id){
  }
 }
 const char* hello47(int id){
+ if(Profiles61::current.id==1)return tr("Spielst du mit?","Want to play?");
+ if(Profiles61::current.id==3)return tr("Zeit zu zweit","Time together");
  switch(id){
  case 0:return tr("Unser Takt?","Our rhythm?");
  case 1:return tr("Wieder rätseln?","Another quiz?");

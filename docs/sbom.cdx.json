@@ -6,7 +6,7 @@
     "component": {
       "type": "firmware",
       "name": "Nookik OS",
-      "version": "6.0.1-dev",
+      "version": "6.2.0-dev",
       "bom-ref": "nookik-os"
     }
   },
@@ -1343,7 +1343,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2eb0c17b84f93eea4f84f757b6153ada29af9b62d19a3b2be810480fe45616d1"
+          "content": "59b17fd2a39c9c8906cb16ecfeabb196735f9fa978084bc2326b8379b89db8d1"
         }
       ],
       "licenses": [
@@ -1508,13 +1508,32 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:MiniFace/Profiles61UI.h",
+      "name": "MiniFace/Profiles61UI.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c2812140c9202ea111c8af2de81a47a84aa1132958dc017e0cd1c1296daa97ed"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:MiniFace/QuizPanel.h",
       "name": "MiniFace/QuizPanel.h",
       "description": "Repository file",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c2a8b3fc691dc805628184c94d05dd1cfc511749b204da4d794c2114cd0a316f"
+          "content": "ab26d25b139056249e842ebda472059b53ead3c1f11407ff66d21e80a63f936b"
         }
       ],
       "licenses": [
@@ -1533,7 +1552,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f681110fb192c1d1c4c60413b21a2b6601ef67177246198656e522dc02e23167"
+          "content": "34e728fdbe0ae168cbbc574746aa576fd657f45a631fb6f79d0cdbcd2e1caf92"
         }
       ],
       "licenses": [
@@ -1685,7 +1704,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b37a815f8df70a53b9e28dc1bc54963932ea8c32b56436f08764386036390235"
+          "content": "d01348ed6e7ceadfcc03ff45edab3b293be14bd83ef9dd03db6363c27cef028d"
         }
       ],
       "licenses": [
@@ -1909,7 +1928,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4b722e609530bb459bef9edb7648df04d0da07650523dba37c3560e71919d662"
+          "content": "5a6bfe5795010ea4af21496ef1f603948754160223641129f99dbeea65062885"
         }
       ]
     },
@@ -2397,6 +2416,25 @@
         {
           "alg": "SHA-256",
           "content": "fb34d95e79fbe39c48ee25263a739723c1952dd5445e9f91ae4a5b50dc6bd55c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Profiles61.h",
+      "name": "core/Profiles61.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e13c32b035e997a52b3bfe9a6e8e309c66c22c8890cab7c7213b6d8221b72f7e"
         }
       ],
       "licenses": [
@@ -3090,6 +3128,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tests/profiles61.cpp",
+      "name": "tests/profiles61.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "18e9b585362026038b5c1fab2a36f92877f4a3e8bd46d483f4f1a038dea699af"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tests/quiz_example.cpp",
       "name": "tests/quiz_example.cpp",
       "description": "Repository file",
@@ -3353,7 +3410,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1ef41b7bd9dfdbcf4d57c515c6dc5080e281dace6837fbb512de49ef7dae5618"
+          "content": "13959a2c0feab0318520e7fccc7534155af319c4d3cf6377d663f1beb395ae0f"
         }
       ],
       "licenses": [
@@ -3811,6 +3868,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tools/ncp62.js",
+      "name": "tools/ncp62.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9fd0f4ddb15c06c2247fd4bfd784bb76e14ef8a1c25b20995f8febabb1bdf3fa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tools/pack.py",
       "name": "tools/pack.py",
       "description": "Repository file",
@@ -3997,6 +4073,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tools/profiles61.js",
+      "name": "tools/profiles61.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "33bf87c78da1cc7adf50305c645a1ba5ac727abf8a5b59e57b31fa038dfdad57"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tools/quiz.en.json",
       "name": "tools/quiz.en.json",
       "description": "Repository file",
@@ -4034,7 +4129,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2895bf38bff81e05e6fda84997b7f83f4eb5ce3d0a8c2c8d80a53185d9387079"
+          "content": "67aa14c2957e799b5eedc8879aa81baf1a336bfb8726899b4f9504ef4c4cdfca"
         }
       ],
       "licenses": [

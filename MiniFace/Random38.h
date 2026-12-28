@@ -4,6 +4,16 @@
 // Called after the paired-device check, on the display thread.
 int randomSettings38(const char* args,char* out){
  if(!storageOK)return 409;
+ if(!strncmp(args,"launch61",8)){
+   if((args[8]!='0'&&args[8]!='1'&&args[8]!='3')||args[9])return 400;
+   if(!Profiles61::current.id||page||Net::ota||speech.load()>=0||UI::nightNow52()||
+      !LocalBehavior::present||LocalBehavior::emotion.energy<=8||SocialMood::visible||
+      Family33::playing.load()||NoticeVoice::active.load())return 409;
+   UI::activity=millis();page=19;repaint=true;
+   UI::action(args[8]=='0'?72:args[8]=='1'?187:74);
+   snprintf(out,400,"{\"opened\":true}");return 200;
+ }
+ if(!strncmp(args,"profile61",9))return Profiles61::api(args+9,out);
  if(!strncmp(args,"hobby",5)){
   if(Net::ota)return 409;
   return Life58::api(args+5,out);
