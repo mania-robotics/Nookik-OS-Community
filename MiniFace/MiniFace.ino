@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "Face.h"
+#include "ArmPort59.h"
+Arm59::Simulation simulatedArms59;
 #include "es8311.h"
 #include "pin_config.h"
 #include <Arduino.h>
@@ -25,6 +27,7 @@ std::atomic<bool> stopVoice{false}, audioError{false};
 std::atomic<unsigned> audioRuns{0};
 #include "Day31.h"
 #include "Clips31.h"
+std::atomic<int> initiativeGain54{100};
 std::atomic<int> clip31{0};
 #ifdef COMMUNITY_VOICE_11
 #include "VoiceTone.h"
@@ -36,6 +39,8 @@ std::atomic<bool> englishVoice{false};
 #include "Privacy44.h"
 #include "TouchMenu.h"
 #include "FeelingTiles39.h"
+#include "EnvironmentM02.h"
+#include "AutonomyUI58.h"
 #include "Companion.h"
 #include "ExtensionConfig.h"
 
@@ -53,6 +58,7 @@ void play(void *) {
     int16_t mono[frames];
     bool family=Family33::playing.load();
     int clip=clip31.exchange(0);
+    int gain54=initiativeGain54.exchange(100);
     const int16_t *samples=clip==9?stroke31:tickle31;
     size_t total=family?(Family33::bytes-8)/2:clip?(clip==9?sizeof(stroke31):sizeof(tickle31))/2:notice?NoticeVoice::length:sizeof(hello)/2;
 #ifdef COMMUNITY_VOICE_11
@@ -68,7 +74,7 @@ void play(void *) {
 #endif
     for (size_t offset = 0; offset < total; offset += frames) {
       size_t n = min(frames, total - offset);
-      int v = volumePct.load();
+      int v = volumePct.load()*gain54/100;
       int target = v * v * 3 / 4;
       if (stopVoice.load()) {target=0; stopped=true;}
       for (size_t i = 0; i < n; i++) {
@@ -264,6 +270,7 @@ void loop() {
     LocalBehavior::care.mark(Behavior::Social);LocalBehavior::saveCare();
     LocalBehavior::play(1,1800);
   }
+  if(!Net::ota)Env56::tick(millis());
   UI::Store20::tick();
   static bool restoredSkills=false;
   if(!restoredSkills&&storageOK){MiniSkills::rotate=prefs.getUShort("rotation22",prefs.getUChar("skillRot",0))&MiniSkills::pack.mask;restoredSkills=true;}
@@ -283,7 +290,7 @@ void loop() {
     }
   }
   if(!page&&!Net::ota&&LocalBehavior::present&&LocalBehavior::emotion.energy>22&&
-     now-UI::activity>=900000u&&now-lastNeed>=900000u){
+     !UI::InitiativeUI54::enabled()&&now-UI::activity>=900000u&&now-lastNeed>=900000u){
     lastNeed=now;
     time_t ts=time(nullptr);tm local{};
     if(ts>1704067200&&localtime_r(&ts,&local)&&!UI::nightNow52()&&UI::RhythmUI::allow()&&(UI::RhythmUI::data.frequency!=1||care30.day!=uint32_t(local.tm_year*400+local.tm_yday)||!care30.count)&&care30.allow(ts,local.tm_year*400+local.tm_yday,local.tm_hour)){
@@ -304,10 +311,17 @@ void loop() {
   }
   const auto &em51=LocalBehavior::emotion;
   if(page)face.mind.demo=false;
-  bool demo51=face.mind.previewing(now);
+  if(page||scheduled52||Net::ota||!life51||LocalBehavior::care.quiet||!LocalBehavior::present||
+     em51.energy<=8||Family33::playing.load()||SocialMood::visible){
+    face.body.clear();simulatedArms59.stop();
+  }
+  bool demo51=face.mind.previewing(now)||face.body.showing(now);
   bool sleep52=displayCycle.enabled&&(scheduled52||Living51::sleeping(now-UI::activity,12,life51,LocalBehavior::present,em51.energy));
   if(sleep52&&page==18&&UI::Play::automatic)UI::Play::close(false);
   if(demo51||sleep52){displayCycle.running=false;displayCycle.phase=0;displayCycle.clockPhase=false;}
+  if(page||sleep52||demo51||scheduled52)UI::InitiativeUI54::kind=0;
+  if(page||sleep52||demo51||scheduled52||speech.load()>=0||greetingPending||Net::ota||now-UI::activity<90000u)Life58::cancel();
+  if(UI::InitiativeUI54::kind||Life58::active>=0)displayCycle.started=now;
   bool clockNow=!demo51&&!sleep52&&displayCycle.showClock(now,(!page||(page==34&&UI::News35::passive)||(page==18&&UI::Play::automatic)||(page==23&&MiniSkills::passive)) && speech.load()<0 && !greetingPending,ClockFace::enabled);
   if(page==23&&MiniSkills::passive&&(!displayCycle.running||displayCycle.phase<5)){
     page=0;MiniSkills::passive=false;screen.fillScreen(0);
@@ -341,6 +355,7 @@ void loop() {
   if(mood||moment)clockNow=false;
   bool weatherNow=!page&&touchOK && !mood && !moment && displayCycle.weatherPhase();
   bool feelingsNow=!page&&touchOK && !mood && !moment && displayCycle.feelingsPhase();
+  if(clockNow||weatherNow||feelingsNow||page){simulatedArms59.stop();face.body.clear();}
   if(weatherNow||feelingsNow){
     if(!showingPanel || now-lastDraw>=100){
       panel.setRotation(face.turns);
@@ -368,6 +383,28 @@ void loop() {
   #ifdef NOOKIK_LIVING_GAZE
   busy51=busy51||tracking45;
   #endif
+  namespace I54=UI::InitiativeUI54;
+  bool moving56=Env56::status()==Environment56::Moving;
+  I54::tick(now,!moving56&&touchOK&&prompts51&&!demo51&&!sleep52&&!Inbox::icon&&!mood&&!moment&&
+      !greetingPending&&!Net::ota&&!NoticeVoice::active.load()&&!Family33::playing.load()&&
+      (level<0||I54::kind==1)&&!SocialMood::pending.length());
+  Life58::tick(now,touchOK&&prompts51&&!busy51&&!moving56&&!demo51&&!sleep52&&!I54::kind&&
+      !Inbox::icon&&!SocialMood::pending.length()&&!LocalBehavior::care.quiet&&
+      LocalBehavior::present&&currentPose!=8);
+  if(Life58::active>=0){
+    busy51=true;
+    face.gaze((Life58::triangle((now-Life58::start)/20)-50)/6,6,now);
+  }
+  if(I54::kind){
+    busy51=true;
+    face.gaze(I54::kind==2?-6:5,I54::kind==2?-5:2,now);
+  }
+  if(!busy51&&!sleep52&&!scheduled52&&!demo51&&!LocalBehavior::care.quiet&&
+     LocalBehavior::present&&currentPose!=8&&Env56::status()>=Environment56::Moving){
+    int x=Env56::sense.x,y=Env56::sense.y;
+    for(int i=0;i<int(face.turns)%4;i++){int v=x;x=-y;y=v;}
+    face.gaze(x,y,now);
+  }
   face.mind.step(now,now-UI::activity,12,life51,busy51,
       LocalBehavior::care.quiet||!prompts51,LocalBehavior::present,
       em51.energy,em51.bond,em51.curiosity,UI::Duo::history47.favourite(),scheduled52);
@@ -385,6 +422,19 @@ void loop() {
     }
   }
 #endif
+  static uint32_t lastTouch59=0;
+  static bool talking59=false,hello59=false;
+  int cue59=0;
+  if(bubble&&UI::rise31!=lastTouch59){
+    lastTouch59=UI::rise31;
+    cue59=UI::lastClip31==9?Body59::Lean:UI::lastClip31==10?Body59::Laugh:0;
+  }else if(dialogPose>=0&&!talking59)cue59=dialogPose==6?Body59::Listen:Body59::Nod;
+  else if(I54::kind==1&&!hello59)cue59=Body59::Wave;
+  talking59=dialogPose>=0;hello59=I54::kind==1;
+  face.body.step(now,life51,currentPose,int(face.mind.mode),cue59,
+     !mood&&!sleep52&&!scheduled52&&!Net::ota&&!LocalBehavior::care.quiet&&
+     LocalBehavior::present&&em51.energy>8&&!Family33::playing.load()&&Life58::active<0&&!face.mind.previewing(now));
+  Arm59::route(simulatedArms59,face.body,now,!page&&!Net::ota&&!scheduled52&&!sleep52);
   static uint32_t glance30=0;
   #ifdef NOOKIK_LIVING_GAZE
   face.livingGaze=true;
@@ -408,7 +458,7 @@ void loop() {
     }else UI::label("erhalten",233,401,20,UI::white);
     UI::label(SocialMood::family32?"Sonst: OK":"Antippen",233,429,20,UI::mint,175);
     panel.flush();
-  }else if(Inbox::icon||bubble){
+  }else if(Inbox::icon||bubble||I54::kind||Life58::active>=0){
     unsigned turns=face.turns;
     face.turns=0;
     face.frame(now,level<0?-1:level*.001f,currentPose);
@@ -418,6 +468,8 @@ void loop() {
     panel.draw16bitRGBBitmap(33,50,face.buf,400,300);
     if(Inbox::icon)Inbox::envelope();
     if(bubble)UI::bubble31(now);
+    if(I54::kind)I54::draw(now);
+    if(Life58::active>=0)Life58::draw(now);
     panel.flush();
   }else{
   os4.render(face,level<0?-1:level*.001f,currentPose);

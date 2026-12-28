@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 #include <stdint.h>
+#include "Diary53.h"
+#include "Initiative54.h"
 namespace Relation52 {
 // 0..2 finished shared activities, 3..5 stroke, tickle, feed.
 struct Story {

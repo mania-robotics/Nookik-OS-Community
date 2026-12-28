@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 #include <stdint.h>
+#include "Friendship57.h"
 namespace Friends48 {
 struct Bond {
  uint32_t day=0;

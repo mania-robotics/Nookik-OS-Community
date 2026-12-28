@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+#include "DiaryUI53.h"
 namespace Bond52 {
 Relation52::Story story;
 bool loaded=false,saved=false,error=false,opened=false,confirm=false;
@@ -34,7 +35,9 @@ const char* welcome(const char* fallback){
 }
 void mark(int k){
  if(!LocalBehavior::present)return;
- load();if(story.add(RhythmUI::calendar().day,k)&&saved)save();
+ load();auto date=RhythmUI::calendar().day;int before=story.level();
+ if(story.add(date,k)&&saved)save();
+ DiaryUI53::mark(date,k,story.level()>before?story.level():0);
 }
 const char* name(){
  switch(story.level()){
@@ -47,6 +50,7 @@ const char* name(){
 }
 int ritual(){return story.ritual(RhythmUI::calendar().day,Duo::history47.favourite());}
 void draw(){
+ if(DiaryUI53::opened){DiaryUI53::draw();return;}
  load();
  if(confirm){
   title(tr("Vergessen?","Forget?"));
@@ -64,9 +68,11 @@ void draw(){
  label(error?tr("Speicherfehler","Storage error"):saved?tr("Lokal gespeichert","Saved locally"):tr("Bis zum Neustart","Until restart"),233,251,20,mint);
  if(!saved)button(11,tr("Speichern","Save"),155,301,145,44,true);
  button(12,tr("Vergessen","Forget"),saved?233:311,301,150,44);
- back(372);
+ button(1,tr("Zurück","Back"),158,368,122,44);button(15,tr("Tagebuch","Diary"),303,368,149,44,true);
 }
 void act(int id){
+ if(DiaryUI53::opened){DiaryUI53::act(id);return;}
+ if(id==15&&!confirm){DiaryUI53::opened=true;DiaryUI53::pos=DiaryUI53::ask=0;return;}
  if(id==1){if(confirm)confirm=false;else opened=false;return;}
  if(confirm){if(id==13){forget();confirm=false;}return;}
  if(id==11)save();

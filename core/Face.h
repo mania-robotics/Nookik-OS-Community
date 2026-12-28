@@ -10,8 +10,10 @@
 #endif
 
 #include "Living51.h"
+#include "Body59.h"
 struct Face {
   Living51::Mind mind;
+  Body59::Player body;
   // Left/right aperture, brow offsets, brow rotation, mouth width and height.
   using Pose = float[7];
   const Pose poses[10] = {{1, 1, 0, 0, 0, 1, 1},
@@ -88,6 +90,11 @@ struct Face {
     int w = widths[id], h = heights[id];
     if (fabsf(sy) < .025f)
       return;
+    const auto &m=body.motion;
+    if(m.tilt||m.dx||m.dy){
+      float r=m.tilt*.001f,u=cx-233,v=cy-233;
+      cx+=m.dx-v*r;cy+=m.dy+u*r;angle+=r;
+    }
     cx -= 32;
     cy -= 82;
     float a = cosf(angle), b = sinf(angle);

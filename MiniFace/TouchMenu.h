@@ -203,6 +203,7 @@ namespace Bond52 { void mark(int); const char* welcome(const char*); }
 #include "AdaptiveUI49.h"
 #include "TogetherUI46.h"
 #include "RelationshipUI52.h"
+#include "InitiativeUI54.h"
 
 #include "MiniSkillUI.h"
 void feelingsView(){
@@ -573,6 +574,9 @@ void menuLoop(uint32_t now){
     else if(now-last>100)consumed=false;
     return;
   }
+  if(touching&&!held&&InitiativeUI54::tap54(x,y,now)){
+    last=activity=now;consumed=true;twice=false;focus=-1;return;
+  }
   if(touching && !held && SocialMood::acknowledge(y>=362&&y<=422&&abs(x-233)<=107)){
     SocialLink::tapped();
     last=activity=now;consumed=true;twice=false;focus=-1;
@@ -628,7 +632,7 @@ void menuLoop(uint32_t now){
       if(storageOK && savedPct!=volumePct.load() && prefs.putUChar("volume",volumePct.load()))savedPct=volumePct.load();
     } else if(!page&&!downPage&&!active&&!Inbox::icon&&!SocialMood::visible&&last-start>=360&&last-start<=2500&&
               (abs(tx-sx)>=85||abs(ty-sy)>=85)){
-      twice=false;react31(9);Duo::pending=Duo::invitations&&!LocalBehavior::care.quiet;Duo::queued=now;
+      twice=false;react31(9);Duo::pending=!InitiativeUI54::enabled()&&Duo::invitations&&!LocalBehavior::care.quiet;Duo::queued=now;
     } else if(!extent45 && page==downPage && last-start<900 && abs(tx-sx)<38 && abs(ty-sy)<38){
       if(!page){
         if(ty>=120)taps45=0;

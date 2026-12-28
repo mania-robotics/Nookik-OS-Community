@@ -4,6 +4,58 @@
 // Called after the paired-device check, on the display thread.
 int randomSettings38(const char* args,char* out){
  if(!storageOK)return 409;
+ if(!strncmp(args,"hobby",5)){
+  if(Net::ota)return 409;
+  return Life58::api(args+5,out);
+ }
+ if(!strncmp(args,"env56",5)){
+  if(Net::ota)return 409;
+  return Env56::api(args+5,out);
+ }
+ if(!strncmp(args,"init54",6)){
+   namespace I=UI::InitiativeUI54;
+   if(Net::ota||!I::load())return 409;
+   auto s=I::state;
+   const char *p=args+6;
+   if(*p){
+    if(page)return 409;
+    unsigned a,b,c,d,e,f;
+    if(!SkillPack::number(p,a,2,'/')||!SkillPack::number(p,b,1,'/')||
+       !SkillPack::number(p,c,1,'/')||!SkillPack::number(p,d,3,'/')||
+       !SkillPack::number(p,e,4,'/')||!SkillPack::number(p,f,4,0)||d>100)return 400;
+    s.flags=a;s.pace=b;s.limit=c;s.volume=d;s.from=e;s.to=f;
+    if(!s.valid())return 400;
+    if(!I::save(s))return 409;
+    if(I::kind){I::kind=0;screen.fillScreen(0);}
+    UI::Duo::pending=false;
+   }
+   snprintf(out,400,"{\"init54\":[%d,%d,%d,%d,%d,%d]}",s.flags,s.pace,s.limit,s.volume,s.from,s.to);
+   return 200;
+ }
+ if(!strncmp(args,"diary",5)){
+   namespace D=UI::DiaryUI53;
+   if(Net::ota)return 409;
+   D::load();
+   const char *p=args+5;
+   if(!*p)return 400;
+   char op=*p++;unsigned i=0,date=0;
+   auto &b=D::book;
+   if(op=='m'&&!*p)i=D::recall();
+   else if(op=='r'){
+    if(!SkillPack::number(p,i,2,0)||i>=60)return 400;
+   }else{
+    if(page)return 409;
+    if(op=='s'||op=='d'){
+     if(strlen(p)!=8||!SkillPack::number(p,date,8,0))return 400;
+     while(i<b.count&&b.days[i].date!=date)i++;
+    }else if(*p||(op!='a'&&op!='x'))return 400;
+    if(!D::change(op,date))return 409;
+   }
+   if(i>=b.count)i=b.count?b.count-1:0;
+   auto d=b.days[i];
+   snprintf(out,400,"{\"diary\":[%d,%d,%u,%d,%u,%d,%d,%d]}",D::error?2:int(D::on),b.count,i,b.stars(),unsigned(d.date),d.mask,d.level,d.star);
+   return 200;
+ }
  if(!strncmp(args,"night",5)){
    const char *p=args+5;
    if(*p){
@@ -32,6 +84,17 @@ int randomSettings38(const char* args,char* out){
    snprintf(out,400,"{\"bond\":[%d,%d,%d,%d,%d,%d,%d,%d]}",n,int(s.days),int(s.moments),
      s.goalDays(n),s.goalMoments(n),int(B::saved),B::ritual(),int(B::error));
    return 200;
+ }
+ if(!strncmp(args,"body",4)){
+   if(args[4]<'1'||args[4]>'9'||args[5])return 400;
+   uint32_t now=millis();
+   if(page||!life51||Net::ota||speech.load()>=0||greetingPending||!LocalBehavior::present||
+      LocalBehavior::care.quiet||LocalBehavior::emotion.energy<=8||UI::nightNow52()||
+      UI::InitiativeUI54::kind||Life58::active>=0||face.mind.previewing(now)||face.body.showing(now)||
+      SocialMood::visible||NoticeVoice::active.load()||Family33::playing.load()||
+      LocalBehavior::showing(now)||DeviceTalk::current(now)>=0)return 409;
+   face.body.play(args[4]-'0',now,true);
+   snprintf(out,400,"{\"duration\":%u}",unsigned(Body59::duration(face.body.kind)));return 200;
  }
  if(!strcmp(args,"demo")){
    if(page||Net::ota||speech.load()>=0||greetingPending||!LocalBehavior::present||

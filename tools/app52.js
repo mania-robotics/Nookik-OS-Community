@@ -28,7 +28,7 @@
   pages.push(groups[i].map(x=>$(x)).filter(Boolean))
  }
  host.insertBefore($('#lifePanel'),$('#learn13'))
- $('#caption').textContent='Living Companion · 5.2'
+ $('#caption').textContent='Living Companion · 5.9'
  const play=el('button',$('#lifePanel'),t('Mimik ansehen · 14 s','Preview motion · 14 s'),'cta')
  const hint=el('p',$('#lifePanel'))
  hint.setAttribute('role','status')
@@ -182,13 +182,18 @@
    for(const n of host.querySelectorAll('.card52'))if(n!==night)n.inert=!values
   }
  }
+ gestures59(card(1,t('Körpersprache','Body language'),t('Stille Vorschau auf dem Display · Gesten und Szenen','Silent display preview · gestures and scenes')),t,async k=>(await send('rotation:body'+k))?.duration===(k>=7?7200:2400))
+ const hobbies=controls58(card(1,t('Eigenleben','Autonomous life')),t,async arg=>(await send('rotation:hobby'+arg))?.life58)
+ const environment=environment56(card(1,t('Umgebung','Surroundings')),t,send)
+ const initiative=controls54(t,card(1,t('Eigeninitiative','Initiative')),async data=>(await send('rotation:init54'+(data?data.join('/'):'')))?.init54)
+ const diary=diary53(t,card(1,t('Erinnerungen','Memories')),async cmd=>(await send('rotation:diary'+cmd))?.diary)
  function show(i,read){
   current=i;title.textContent=heads[i];status.textContent=''
   pages.forEach((nodes,n)=>{
    nodes.forEach(x=>x.classList.toggle('off52',n!==i))
    tabs[n].setAttribute('aria-current',n===i?'page':'false')
   })
-  if(read){window.scrollTo(0,0);if(i===2)nightSync(false);if(i===1||i===2)sync();if(i===1)readBond()}
+  if(read){window.scrollTo(0,0);if(i===2)nightSync(false);if(i===1||i===2)sync();if(i===1){readBond();diary();initiative();environment();hobbies()}}
  }
  let seen43=false
  const watch=new MutationObserver(()=>{

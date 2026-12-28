@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
+#include "Conversation55.h"
 // Local dialog policy. Low byte = response, next = expression, third = pending question.
 namespace Dialog17 {
 enum Intent { Unknown, Hello, Feeling, Name, Hobby, Sad, Happy, Idea, Yes, No, Bye, Time, Thanks, Help };
 inline int decide(int intent,int pending,int energy,int joy,int trait){
+ int answer=Conversation55::step(intent,pending,energy,joy,trait);
+ if(answer>=0)return answer;
  int reply=intent,pose=3,next=0;
  switch(intent){
  case Hello:pose=1;next=1;break;

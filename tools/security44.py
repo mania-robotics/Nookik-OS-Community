@@ -77,8 +77,26 @@ let key=sessionStorage.getItem('nk44')||localStorage.getItem('nk44')||''""",
                         "if(!document.hidden&&key&&!count&&!editing&&!$('#controls').hidden"
                         "&&!document.querySelector('nookik-quiz').classList.contains('off52'))remote(0)")
     tools = Path(__file__).parent
+    start = html.index(" const topics=[", html.index("let follow=0,busy=false"))
+    end = html.index(" function bubble(text,mine)", start)
+    html = html[:start] + """ const understand55=conversation55()
+ let last55=0
+ function prompts55(){
+  choices55(document.querySelector('#dialogLog + .quick'),follow,document.documentElement.lang==='en',ask)
+ }
+""" + html[end:]
+    start = html.index("  const norm=", html.index("async function ask(input)"))
+    end = html.index("  const detail=", start)
+    html = html[:start] + """  if(Date.now()-last55>300000){follow=0;understand55.clear()}
+  const intent=understand55(input,follow)
+""" + html[end:]
+    html = html.replace("follow=r.next;bubble", "last55=Date.now();follow=r.next;understand55.commit(intent,follow);prompts55();bubble")
+    html = html.replace("revision++;follow=0;log", "revision++;follow=0;last55=0;understand55.clear();prompts55();log")
+    html = html.replace("document.querySelectorAll('#dialogLog + .quick button').forEach(b=>b.onclick=()=>ask(b.textContent))", "prompts55()")
+    html = html.replace('id="read18" type="checkbox" checked', 'id="read18" type="checkbox"')
+    html = html.replace('id="askMini"><input ', 'id="askMini"><input autocomplete="off" ')
     css = (tools / "app52.css").read_text()
-    script = (tools / "app52.js").read_text()
+    script = (tools / "body59.js").read_text() + "\n" + (tools / "autonomy58.js").read_text() + "\n" + (tools / "environment56.js").read_text() + "\n" + (tools / "conversation55.js").read_text() + "\n" + (tools / "initiative54.js").read_text() + "\n" + (tools / "diary53.js").read_text() + "\n" + (tools / "app52.js").read_text()
     html = html.replace("</head>", "<style>" + css + "</style></head>")
     html = html.replace("</script>", "\n" + script + "\n</script>")
     scripts = re.findall(r"<script>(.*?)</script>", html, re.S)

@@ -6,7 +6,7 @@
     "component": {
       "type": "firmware",
       "name": "Nookik OS",
-      "version": "5.2.0-dev",
+      "version": "6.0.0-dev",
       "bom-ref": "nookik-os"
     }
   },
@@ -964,6 +964,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:MiniFace/AutonomyUI58.h",
+      "name": "MiniFace/AutonomyUI58.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8a94113efe4999f7a94e700b0a1ad923a4e1a4340cd0943acf554abd78d4fabd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:MiniFace/BoardM02.h",
       "name": "MiniFace/BoardM02.h",
       "description": "Repository file",
@@ -1084,7 +1103,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "300cf211a550cc7564591a7a043e33f3d8fd9e6f068b16644b2440d760f33665"
+          "content": "e340a4eda4afba61c5dbe77bf3b46e0b6cda9c5c33595c05e00632b1869d6d5d"
         }
       ],
       "licenses": [
@@ -1103,7 +1122,45 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "57b079bf7193e94fe0093bfb68755f225801044501c42dfb533939f37f2a67a3"
+          "content": "45a8f691806d56ed3b14e514295ad6264f80454dce8269da2cb93c6131e0da14"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/DiaryUI53.h",
+      "name": "MiniFace/DiaryUI53.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "07ff1048117d18dc8cb0cc93ebe2d38eef8db8fb0d826596cdfad7da53db99c1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/EnvironmentM02.h",
+      "name": "MiniFace/EnvironmentM02.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "439678672ecf4d305258fe1afbb0d86bc780ed33431af474374962ffb4544318"
         }
       ],
       "licenses": [
@@ -1141,7 +1198,26 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "168bec75afdb3a2a353e084eec14cc76261d1c6655cfac4ae86ac2dd1df11ac3"
+          "content": "cd51417c9c2804270f00dd97fbb02d0f3569f4c63dcff5d55aa8b55f470c0655"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/FriendshipUI57.h",
+      "name": "MiniFace/FriendshipUI57.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "62826e4ef36afcd53e0998eb8a81b3526255729869ffbfbf0274c5fe0a33e5e4"
         }
       ],
       "licenses": [
@@ -1161,6 +1237,25 @@
         {
           "alg": "SHA-256",
           "content": "08b3d0666d6d5dd83ac404f17e4b3de54644d33d0c5e5e25d4eb0796f605b7cd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/InitiativeUI54.h",
+      "name": "MiniFace/InitiativeUI54.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6a3672bb74959b23cef41d2b192c492fcf11bf0c5050eccaa8207446da23b4e4"
         }
       ],
       "licenses": [
@@ -1248,7 +1343,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e7cdd4311180a40ba5c88826a63f06cae69ab1f9da1d5253bb7dc9e429adcb4e"
+          "content": "961aee1ebd346d49a614c6deeb73d8f2bc7618383949e30fb244b5855d16ca69"
         }
       ],
       "licenses": [
@@ -1438,7 +1533,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1824ce30686be1abb20352a50d3f8226852f4a8d43630c5447668d0999b5a8b0"
+          "content": "4939e347013af7867265e57d1f2b43547a3ac7ecab79233c641ea2f480b2576f"
         }
       ],
       "licenses": [
@@ -1457,7 +1552,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "34532678d2eacf4b96a13ac6830841e42915eeb6397aa8181f6de181eaacd1a5"
+          "content": "1387bb822d5c706bb1e0432b61e92a57137f3425ad5a946da84bba3f12027417"
         }
       ],
       "licenses": [
@@ -1609,7 +1704,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1856a86861f64acf219984dd2d150a7dd06328027fab617e0283c5e1d82e8340"
+          "content": "153cada00472f228caecfacc20a0d9b00693ca1270a2581a3126cfe1d820b445"
         }
       ],
       "licenses": [
@@ -1814,7 +1909,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "54aa2b6b3eaf16b0a885fbd6ec2bb89211bbfd670f5a0568147e7a32b00a684d"
+          "content": "5705af0c0bfe4da3f08854982a114297626568dae22d9a11659738af93614714"
         }
       ]
     },
@@ -1827,6 +1922,63 @@
         {
           "alg": "SHA-256",
           "content": "e0b6388d201059605e7ba42e723a904fb27a6736c79a6606678095719fa1a359"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/ArmCalibration59.h",
+      "name": "core/ArmCalibration59.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "debbc49970ee63837b834178360a50cda0018f11f3f15126e8a8534c1fb7b1e6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/ArmPort59.h",
+      "name": "core/ArmPort59.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ec2ec22305190e7edafbd6c799e0f9fd31582ad62be9f9ade5e8eebe623f8cb6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Autonomy58.h",
+      "name": "core/Autonomy58.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "51d35b5aed0ea0557564a149b3ee41b8a7472843bd91bfba797c1fefbae58bc3"
         }
       ],
       "licenses": [
@@ -1858,6 +2010,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Body59.h",
+      "name": "core/Body59.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bf957c0aa882bc95f2a28d8b8789cbb9be5a39716670b935721e0b21d1c58519"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/Companion30.h",
       "name": "core/Companion30.h",
       "description": "Repository file",
@@ -1877,6 +2048,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Conversation55.h",
+      "name": "core/Conversation55.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f52b57436209123f120c20f933edd2e3d5ffcb5b481c3549c62072d78e936714"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/Day31.h",
       "name": "core/Day31.h",
       "description": "Repository file",
@@ -1884,6 +2074,25 @@
         {
           "alg": "SHA-256",
           "content": "8cdf2134fb94e46af4b52340f452f8f44e9b6dca8839d72ca245664b68e0c726"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Diary53.h",
+      "name": "core/Diary53.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "883f0f8a22a55028ca7695272390cca03c6087c218e0476d7a7795e1955105db"
         }
       ],
       "licenses": [
@@ -1953,13 +2162,32 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Environment56.h",
+      "name": "core/Environment56.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d36ed62126063679074f4f77a1b9409a6f7b1843ac1a9fe84745264406cc0e11"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/Face.h",
       "name": "core/Face.h",
       "description": "Repository file",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b77f35c682b8dfb5fe92bd12153a16cf62aae656e592cf57d4a258a69c6b2324"
+          "content": "ceb9938ba9a48b5c5fa756b622c0dc7095591e0aeb97c5e995f69a05f7006879"
         }
       ],
       "licenses": [
@@ -1997,7 +2225,26 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c11ef1aa7b84d37d53174e1e772cf6b80ff48b59e1c46a44a92461ca7f2cdd09"
+          "content": "7985493692a4e856fa22b6894b44f0232b05cd489803df24da8c020958b15850"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Friendship57.h",
+      "name": "core/Friendship57.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e1b55664741b22c7f8786cd3014f5380732a0b1fb14376313ea94169b89b9c13"
         }
       ],
       "licenses": [
@@ -2017,6 +2264,25 @@
         {
           "alg": "SHA-256",
           "content": "bb77722645aa9e3b34e8207b0b76fba9c267d755188744c8f5792817c23c6676"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Initiative54.h",
+      "name": "core/Initiative54.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "918fd42c3ea01f0b7b76dc22a5108125251ca53d86f76a7a4a37f4d19510aaa2"
         }
       ],
       "licenses": [
@@ -2187,7 +2453,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b61a83e28b9620e3f65f852cb2b71169149f6694abee85023644f97e00aae755"
+          "content": "de1741dd347d76b0195f7545e7b922fc3cc7f5896d8f52283f8c51d7e2b3ada8"
         }
       ],
       "licenses": [
@@ -2482,6 +2748,63 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tests/arm_geometry59.cpp",
+      "name": "tests/arm_geometry59.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "34a02c7ea8af33ff48b0f858938c20c8b392876418feea47cc21841e0864b79b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/autonomy58.cpp",
+      "name": "tests/autonomy58.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a50e6888b794b7abe72ef5dfab86e13245f15ed3d1606aa9b2181b4843a88e2b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/body59.cpp",
+      "name": "tests/body59.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c32a2f8a73351c5eaed2cd2eadf3c2b24a15f0c9642f38e742d5d2e927a3f81"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tests/companion51.cpp",
       "name": "tests/companion51.cpp",
       "description": "Repository file",
@@ -2489,6 +2812,44 @@
         {
           "alg": "SHA-256",
           "content": "2b89a533881f99eb5a5bbc127b16e5dd5256ae044b9a6541f271042b0608df14"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/conversation55.cpp",
+      "name": "tests/conversation55.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bfa77e67f66acce899a44be51cdf81c8ce80799625461d4c501ec42f60c2d004"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/diary53.cpp",
+      "name": "tests/diary53.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e9f69a5892b42b355f0a1bc211b280c98383a23944cc27a2cece461a47104c30"
         }
       ],
       "licenses": [
@@ -2520,6 +2881,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tests/environment56.cpp",
+      "name": "tests/environment56.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "926b130a3d5535da55e88300a29f8cdb1646684e2a71d41adb377294fb047c6b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tests/friends48.cpp",
       "name": "tests/friends48.cpp",
       "description": "Repository file",
@@ -2527,6 +2907,25 @@
         {
           "alg": "SHA-256",
           "content": "b7ec0231afb1512370190e338b6033a9b119702ca4bc5e59a82e8916610473bb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/friendship57.cpp",
+      "name": "tests/friendship57.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9a24ac38aabd7349ba04b998d941a7c148f7c21f2ad2b01feef5403db7e7a7e5"
         }
       ],
       "licenses": [
@@ -2565,6 +2964,25 @@
         {
           "alg": "SHA-256",
           "content": "aacc68bbf39b998d2cd053d08db05dc206c6c81a14990b3e8f438fecc4e87c5b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tests/initiative54.cpp",
+      "name": "tests/initiative54.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "070f18ed5baabcb26a7e588bdee59f87b23e49b320e3f5a8e5126ec39599d8e1"
         }
       ],
       "licenses": [
@@ -2748,6 +3166,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tests/sensor56.cpp",
+      "name": "tests/sensor56.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e1f936d2617f983a63dfaa7cb0961161a9938f427517adefd1f823d2a32f7f86"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tests/settings52.cpp",
       "name": "tests/settings52.cpp",
       "description": "Repository file",
@@ -2897,7 +3334,45 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "6d965a35139e1564cdcdd4441ab74cb40919d7053ae508242a304b5b1c838506"
+          "content": "5649a219d8d8fbce15c8195b3920d150bb4d11d55fe49bdbb846532ac6712470"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/autonomy58.js",
+      "name": "tools/autonomy58.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cd2ff245e64b84359b07405e9d85a3f98d42071c0ee8c05033e744a046add124"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/body59.js",
+      "name": "tools/body59.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4c2b9fd87912592897af8cf8bd17e2cc1a5533e4a62b4679b524a5b8a7299a4a"
         }
       ],
       "licenses": [
@@ -2935,7 +3410,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5e18b99292373899095a8382e03a9edd4d1bb0e141a5d2d6a73f6832e8fd6174"
+          "content": "f488e0d76b6426489a7bd9ea0f7dc0b30f3212a1647ce7e8878f4b60bddc863f"
         }
       ],
       "licenses": [
@@ -2986,6 +3461,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tools/conversation55.js",
+      "name": "tools/conversation55.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "02027b745841a3376cbcdc2a5db4dd44d88fbe79c19108f4ffd54c00c8fe6463"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tools/desktop.sh",
       "name": "tools/desktop.sh",
       "description": "Repository file",
@@ -3005,6 +3499,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tools/diary53.js",
+      "name": "tools/diary53.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "541548a28bbe72a59e85b5b46f619147336bcc7a385853538d4905af87836322"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tools/english.json",
       "name": "tools/english.json",
       "description": "Repository file",
@@ -3012,6 +3525,25 @@
         {
           "alg": "SHA-256",
           "content": "37ba3b5307edef95a0db3b41b7e146a0cb1ac1e022b7785b93af7eb4daf6c20d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/environment56.js",
+      "name": "tools/environment56.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "59489a1b272099ef74b8b425705c696fb3a3dcc2b919a3b8ef69716a4788023f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
         }
       ]
     },
@@ -3074,6 +3606,25 @@
         {
           "alg": "SHA-256",
           "content": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/initiative54.js",
+      "name": "tools/initiative54.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9635ec4a5699270f5561ca68142717c1dcfcab290ea1569d3fda8f9681c46aa4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
         }
       ]
     },
@@ -3464,7 +4015,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2b4d43408f01db2b100da952a3a1340234c74a9c6b7a2e600b75112a67af583a"
+          "content": "2895bf38bff81e05e6fda84997b7f83f4eb5ce3d0a8c2c8d80a53185d9387079"
         }
       ],
       "licenses": [
