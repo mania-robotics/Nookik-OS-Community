@@ -88,11 +88,27 @@ int randomSettings38(const char* args,char* out){
  if(!strncmp(args,"body",4)){
    if(args[4]<'1'||args[4]>'9'||args[5])return 400;
    uint32_t now=millis();
-   if(page||!life51||Net::ota||speech.load()>=0||greetingPending||!LocalBehavior::present||
-      LocalBehavior::care.quiet||LocalBehavior::emotion.energy<=8||UI::nightNow52()||
-      UI::InitiativeUI54::kind||Life58::active>=0||face.mind.previewing(now)||face.body.showing(now)||
+   // Only dismiss passive displays. Never discard work or interrupt a call.
+   bool quiz=page==18&&UI::Play::automatic;
+   bool news=page==34&&UI::News35::passive;
+   bool extra=page==23&&MiniSkills::passive;
+   const char* reason=nullptr;
+   if(UI::nightNow52())reason="night";
+   else if(!LocalBehavior::present)reason="away";
+   else if(LocalBehavior::care.quiet)reason="quiet";
+   else if(!life51)reason="motion";
+   else if(LocalBehavior::emotion.energy<=8)reason="energy";
+   else if(page&&page!=12&&page!=13&&!quiz&&!news&&!extra)reason="menu";
+   else if(Net::ota||speech.load()>=0||greetingPending||UI::InitiativeUI54::kind||
+      Life58::active>=0||face.mind.previewing(now)||face.body.showing(now)||
       SocialMood::visible||NoticeVoice::active.load()||Family33::playing.load()||
-      LocalBehavior::showing(now)||DeviceTalk::current(now)>=0)return 409;
+      LocalBehavior::showing(now)||DeviceTalk::current(now)>=0)reason="busy";
+   if(reason){snprintf(out,400,"{\"blocked\":\"%s\"}",reason);return 200;}
+   if(quiz)UI::Play::close(false);
+   if(news)UI::News35::passive=false;
+   if(extra)MiniSkills::passive=false;
+   if(page){page=0;screen.fillScreen(0);}
+   UI::activity=now;
    face.body.play(args[4]-'0',now,true);
    snprintf(out,400,"{\"duration\":%u}",unsigned(Body59::duration(face.body.kind)));return 200;
  }

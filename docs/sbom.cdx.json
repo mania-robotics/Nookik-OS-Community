@@ -6,7 +6,7 @@
     "component": {
       "type": "firmware",
       "name": "Nookik OS",
-      "version": "6.0.0-dev",
+      "version": "6.0.1-dev",
       "bom-ref": "nookik-os"
     }
   },
@@ -1343,7 +1343,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "961aee1ebd346d49a614c6deeb73d8f2bc7618383949e30fb244b5855d16ca69"
+          "content": "2eb0c17b84f93eea4f84f757b6153ada29af9b62d19a3b2be810480fe45616d1"
         }
       ],
       "licenses": [
@@ -1533,7 +1533,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4939e347013af7867265e57d1f2b43547a3ac7ecab79233c641ea2f480b2576f"
+          "content": "f681110fb192c1d1c4c60413b21a2b6601ef67177246198656e522dc02e23167"
         }
       ],
       "licenses": [
@@ -1909,7 +1909,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5705af0c0bfe4da3f08854982a114297626568dae22d9a11659738af93614714"
+          "content": "4b722e609530bb459bef9edb7648df04d0da07650523dba37c3560e71919d662"
         }
       ]
     },
@@ -2187,7 +2187,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ceb9938ba9a48b5c5fa756b622c0dc7095591e0aeb97c5e995f69a05f7006879"
+          "content": "aeec6852fe74ab092d422b773f0f985f45a123c07ee2c914646b945852fc058e"
         }
       ],
       "licenses": [
@@ -3071,6 +3071,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tests/preview601.cpp",
+      "name": "tests/preview601.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a84b583b3bc545dcbd4d11207c4e19e75a3797fb12c23e0aa582d0175d0378fe"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tests/quiz_example.cpp",
       "name": "tests/quiz_example.cpp",
       "description": "Repository file",
@@ -3334,7 +3353,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5649a219d8d8fbce15c8195b3920d150bb4d11d55fe49bdbb846532ac6712470"
+          "content": "1ef41b7bd9dfdbcf4d57c515c6dc5080e281dace6837fbb512de49ef7dae5618"
         }
       ],
       "licenses": [
@@ -3372,7 +3391,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4c2b9fd87912592897af8cf8bd17e2cc1a5533e4a62b4679b524a5b8a7299a4a"
+          "content": "3966d8698d8c08733db7def14e1d34dde8618d4e9e7f48d7bcb12de029283bc3"
         }
       ],
       "licenses": [

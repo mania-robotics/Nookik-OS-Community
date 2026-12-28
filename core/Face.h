@@ -239,6 +239,28 @@ struct Face {
         }
       }
     }
+    // Explicit, silent display preview. Leave the emotional state untouched.
+    if(body.showing(now)&&speech<0&&index!=8&&mind.mode!=Living51::Sleep){
+      uint32_t elapsed=now-body.started;
+      int part=Body59::part(body.kind,elapsed);
+      float t=elapsed%2400;
+      float amount=ease(t/320.f)*(1-ease((t-1850)/550.f));
+      if(part==Body59::Laugh){
+        float beat=.5f-.5f*cosf(t*.010472f);
+        float squeeze=amount*(.4f+.6f*beat);
+        p[0]*=1-.98f*squeeze;p[1]*=1-.98f*squeeze;
+        p[5]+=(1.24f-p[5])*amount;
+        p[6]+=(.45f+.83f*beat-p[6])*amount;
+        lift+=squeeze;nod-=9*squeeze;
+      }else if(part==Body59::Wave){
+        p[0]*=1-amount;dx+=12*amount;
+      }else if(part==Body59::Stretch){
+        p[0]*=1-.94f*amount;p[1]*=1-.94f*amount;
+        p[5]+=(.6f-p[5])*amount;p[6]+=(1.18f-p[6])*amount;
+      }else if(part==Body59::Listen){p[2]-=18*amount;dx-=15*amount;}
+      else if(part==Body59::Lean){p[0]*=1-.6f*amount;p[1]*=1-.6f*amount;}
+      else if(part==Body59::Nod)nod+=body.motion.dy*2;
+    }
     float k = 1 - expf(-dt / 65);
     x += (tx - x) * k;
     y += (ty - y) * k;

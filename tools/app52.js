@@ -28,7 +28,7 @@
   pages.push(groups[i].map(x=>$(x)).filter(Boolean))
  }
  host.insertBefore($('#lifePanel'),$('#learn13'))
- $('#caption').textContent='Living Companion · 5.9'
+ $('#caption').textContent='Living Companion · 6.0.1'
  const play=el('button',$('#lifePanel'),t('Mimik ansehen · 14 s','Preview motion · 14 s'),'cta')
  const hint=el('p',$('#lifePanel'))
  hint.setAttribute('role','status')
@@ -182,7 +182,21 @@
    for(const n of host.querySelectorAll('.card52'))if(n!==night)n.inert=!values
   }
  }
- gestures59(card(1,t('Körpersprache','Body language'),t('Stille Vorschau auf dem Display · Gesten und Szenen','Silent display preview · gestures and scenes')),t,async k=>(await send('rotation:body'+k))?.duration===(k>=7?7200:2400))
+ const body=card(1,t('Körpersprache','Body language'),t('Tippe auf eine Geste. Schau auf deinen Mini.','Choose a gesture and watch your Mini.'))
+ const reasons60={
+  night:t('Nachtzeit aktiv. Nach dem Aufwachen erneut versuchen.','Night hours active. Retry after waking.'),
+  away:t('Unter Persönlichkeit „Ich bin da“ wählen.','Choose “I’m here” in Personality.'),
+  quiet:t('Unter Verhalten den Ruhemodus ausschalten.','Turn off quiet mode in Behaviour.'),
+  motion:t('Eigenbewegung auf Sanft oder Lebendig stellen.','Set idle motion to Gentle or Lively.'),
+  energy:t('Zu wenig Energie. Lass Nookik ausruhen.','Low energy. Let Nookik rest.'),
+  menu:t('Schließe das offene Menü oder Spiel am Mini.','Close the menu or game on the Mini.'),
+  busy:t('Nookik ist beschäftigt. Warte kurz und versuche es erneut.','Nookik is busy. Wait and try again.')
+ }
+ gestures59(body,t,async k=>{
+  const result=await send('rotation:body'+k)
+  return result?.duration===(k>=7?7200:2400)?true:
+   reasons60[result?.blocked]||t('Mini und WLAN prüfen. Erneut verbinden.','Check Mini and Wi-Fi. Reconnect.')
+ })
  const hobbies=controls58(card(1,t('Eigenleben','Autonomous life')),t,async arg=>(await send('rotation:hobby'+arg))?.life58)
  const environment=environment56(card(1,t('Umgebung','Surroundings')),t,send)
  const initiative=controls54(t,card(1,t('Eigeninitiative','Initiative')),async data=>(await send('rotation:init54'+(data?data.join('/'):'')))?.init54)

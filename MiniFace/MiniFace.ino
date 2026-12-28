@@ -445,6 +445,10 @@ void loop() {
     glance30=now;
     if(currentPose!=8)face.gaze(((now/4600)%2?1:-1)*(currentPose==3?11:5),currentPose==6||currentPose==7?5:-2,now);
   }
+  static bool wasPreview60=false;
+  bool preview60=face.body.showing(now)&&touchOK;
+  if(wasPreview60&&!preview60)screen.fillScreen(0);
+  wasPreview60=preview60;
   if(mood && touchOK){
     SocialMood::draw(millis());
     panel.setRotation(face.turns);
@@ -458,7 +462,7 @@ void loop() {
     }else UI::label("erhalten",233,401,20,UI::white);
     UI::label(SocialMood::family32?"Sonst: OK":"Antippen",233,429,20,UI::mint,175);
     panel.flush();
-  }else if(Inbox::icon||bubble||I54::kind||Life58::active>=0){
+  }else if(preview60||Inbox::icon||bubble||I54::kind||Life58::active>=0){
     unsigned turns=face.turns;
     face.turns=0;
     face.frame(now,level<0?-1:level*.001f,currentPose);
@@ -467,6 +471,16 @@ void loop() {
     panel.fillScreen(0);
     panel.draw16bitRGBBitmap(33,50,face.buf,400,300);
     if(Inbox::icon)Inbox::envelope();
+    if(preview60){
+      const char* de[]={"","Nicken","Anschmiegen","Lachen","Winken","Zuhören","Strecken"};
+      const char* en[]={"","Nod","Lean in","Laugh","Wave","Listen","Stretch"};
+      unsigned elapsed=now-face.body.started;
+      int part=Body59::part(face.body.kind,elapsed);
+      UI::label(englishVoice?en[part]:de[part],233,Inbox::icon?55:381,20,UI::mint);
+      int y=Inbox::icon?77:405;
+      panel.drawFastHLine(143,y,180,UI::muted);
+      panel.drawFastHLine(143,y,1+179*elapsed/Body59::duration(face.body.kind),UI::mint);
+    }
     if(bubble)UI::bubble31(now);
     if(I54::kind)I54::draw(now);
     if(Life58::active>=0)Life58::draw(now);

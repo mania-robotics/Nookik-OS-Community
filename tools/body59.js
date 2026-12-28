@@ -8,8 +8,12 @@ function gestures59(root,t,play){
   b.type='button';b.textContent=label;buttons.push(b);root.append(b)
   b.onclick=async()=>{
    buttons.forEach(x=>x.disabled=true)
+   b.after(info)
+   info.textContent=t('Wird angefragt …','Requesting …')
    try{
-    if(!await play(i+1))throw Error()
+    const result=await play(i+1)
+    if(typeof result==='string'){info.textContent=result;return}
+    if(!result)throw Error()
     info.textContent=label
     await new Promise(resolve=>setTimeout(resolve,i>=6?7200:2400))
     info.textContent=''
