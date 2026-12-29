@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 #include <stdint.h>
+#include "Personality63.h"
 namespace Living51 {
 enum Mode {Normal, Rest, Sleep, Wake, Follow, Peek, Sway};
 inline bool sleeping(uint32_t idle,int hour,int level,bool here,int energy){
@@ -50,10 +51,14 @@ struct Mind {
    started=now;
    wait=(level==1?46000u:19000u)+(seed>>16)%18000u;
    if(bond>=60)wait-=4000;
+   wait=Personality63::delayMs(wait);
    return Normal;
   }
   if(now-started<wait)return Normal;
   int pick=((seed>>9)%3+(favourite>=0?favourite:curiosity>=70?1:2))%3;
+  int bias=Personality63::delta(Personality63::Curious);
+  if(int(seed%50)<bias)pick=1;
+  if(int(seed%50)<-bias&&pick==1)pick=2;
   if(pick==previous)pick=(pick+1+(seed&1))%3;
   previous=pick;side=seed&2?1:-1;wait=0;
   return set(Mode(Follow+pick),now);

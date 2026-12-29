@@ -1,9 +1,61 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 #include "Settings52.h"
+#include "Persona74.h"
 // Called after the paired-device check, on the display thread.
 int randomSettings38(const char* args,char* out){
  if(!storageOK)return 409;
+ if(!strncmp(args,"evo75",5)){
+   if(* (args+5)&&Net::ota)return 409;
+   return Evo75::command(args+5,out);
+ }
+ if(!strncmp(args,"persona74",9)){
+   auto p=Persona74::current;
+   const char* q=args+9;
+   if(*q){
+     if(page||Net::ota||speech.load()>=0)return 409;
+     size_t n=strlen(q);
+     if(n>112||n%2)return 400;
+     p=Persona74::Pack{};p.length=n/2;
+     for(size_t i=0;i<n;i++){
+       char c=q[i];
+       int x=c>='0'&&c<='9'?c-'0':c>='a'&&c<='f'?c-'a'+10:-1;
+       if(x<0)return 400;
+       p.bytes[i/2]=p.bytes[i/2]*16+x;
+     }
+     if(!p.valid())return 400;
+     if(prefs.putBytes("persona74",&p,sizeof p)!=sizeof p)return 500;
+     Persona74::current=p;Personality63::set(p.bytes);Persona74::cue=-1;Evo75::boot(true);
+   }
+   if(prefs.isKey("persona74")&&(prefs.getBytesLength("persona74")!=sizeof p||
+      prefs.getBytes("persona74",&p,sizeof p)!=sizeof p||!p.valid()))return 500;
+   int pos=snprintf(out,400,"{\"persona74\":[");
+   if(p.valid())for(int i=0;i<p.length;i++)pos+=snprintf(out+pos,400-pos,"%s%u",i?",":"",p.bytes[i]);
+   strcpy(out+pos,"]}");return 200;
+ }
+ if(!strncmp(args,"traits63",8)){
+   const char* q=args+8;
+   uint8_t v[8];
+   if(*q){
+     if(page||Net::ota||speech.load()>=0)return 409;
+     for(int i=0;i<8;i++){
+       unsigned x;
+       if(!SkillPack::number(q,x,3,i==7?0:'/')||x>100)return 400;
+       v[i]=x;
+     }
+     if(prefs.isKey("persona74")){
+       Persona74::Pack plain;plain.length=8;memcpy(plain.bytes,v,8);
+       if(prefs.putBytes("persona74",&plain,sizeof plain)!=sizeof plain)return 500;
+       Persona74::current=plain;Personality63::set(v);
+     }else if(prefs.putBytes("traits63",v,8)!=8)return 500;
+   }
+   if(!prefs.isKey("persona74")&&prefs.isKey("traits63")&&(prefs.getBytesLength("traits63")!=8||
+      prefs.getBytes("traits63",v,8)!=8||!Personality63::set(v)))return 500;
+   if(*q)Evo75::boot(true);else Evo75::apply();
+   const auto a=Evo75::book.base;
+   snprintf(out,400,"{\"traits63\":[%u,%u,%u,%u,%u,%u,%u,%u]}",a[0],a[1],a[2],a[3],a[4],a[5],a[6],a[7]);
+   return 200;
+ }
  if(!strncmp(args,"launch61",8)){
    if((args[8]!='0'&&args[8]!='1'&&args[8]!='3')||args[9])return 400;
    if(!Profiles61::current.id||page||Net::ota||speech.load()>=0||UI::nightNow52()||

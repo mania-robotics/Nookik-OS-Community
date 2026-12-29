@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 #include "EmotionStorage.h"
+#include "Persona74.h"
 #include "DisplayCycle.h"
 namespace nookik {
 struct Board {
@@ -62,7 +63,9 @@ struct Runtime {
   if(signal<1||signal>4)return 0;
   auto before=emotion;
   input(Behavior::Social,true,trait);
+  int cue74=Persona74::current.apply(Behavior::Social,before,emotion);
   if(!checkpoint()){emotion=before;return 0;}
+  Persona74::cue=cue74;
   extension->accepted();return signal;
  }
  template<class Renderer> void render(Renderer& r,float speech,int pose){

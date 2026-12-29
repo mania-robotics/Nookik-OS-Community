@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 #include "Dialog.h"
+#include "Memory76.h"
 // Only called by the authenticated local companion. No raw chat history.
 namespace DeviceTalk {
 int pose=-1;
@@ -107,7 +108,20 @@ int answer(const char* c,char *out){
       if(entry.star)break;
     }
   }
+  static Memory76::Recall recall;
   String text=response(line,detail);
+  if(!Evo75::issue&&(intent==23||intent==19||intent==6||intent==24)){
+    const auto& b=Evo75::book;
+    int i=recall.pick(b,intent==23?23:line,UI::RhythmUI::calendar().day);
+    if(i>=0){
+      const auto& e=b.log[i];
+      char stamp[24];
+      snprintf(stamp,sizeof stamp,"%02u.%02u.%04u · ",unsigned(e.date%100),unsigned(e.date/100%100),unsigned(e.date/10000));
+      String memory=String(stamp)+Memory76::phrase(e.kind,englishVoice);
+      if(intent==23)text=memory;
+      else text=memory+" "+text;
+    }
+  }
   pose=(result>>8)&255;until=millis()+4200;
   UI::activity=millis();
   voicing=!englishVoice&&c[3]=='1'&&speaker&&volumePct.load()&&FeedBank::ready.load()&&NoticeVoice::letterAudio(text);

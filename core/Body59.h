@@ -1,9 +1,21 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 #include <stdint.h>
+#include "Personality63.h"
 namespace Body59 {
 // Visual channels only. Limbs are normalized offsets for the virtual model.
 enum Gesture {Rest,Nod,Lean,Laugh,Wave,Listen,Stretch,Welcome,Playful,Wake};
+inline int reaction(int cue,int level){
+ using namespace Personality63;
+ if(!level)return Rest;
+ if(cue==Wave)return level==2&&delta(Play)>=-20?Welcome:delta(Play)<-20?Nod:Wave;
+ if(cue==Laugh)return delta(Humor)<-20?Nod:level==2||delta(Humor)>20?Playful:Laugh;
+ if(cue==Lean&&delta(Care)>20)return Listen;
+ if(cue==Lean&&delta(Care)<-20)return Nod;
+ if(cue==Nod&&delta(Talk)<-20)return Listen;
+ if(cue==Nod&&delta(Talk)>20)return Wave;
+ return cue;
+}
 inline uint32_t duration(int k){return k>=Welcome&&k<=Wake?7200u:2400u;}
 inline int part(int k,uint32_t elapsed){
  if(elapsed>=duration(k)||k<1||k>Wake)return Rest;
@@ -65,19 +77,24 @@ struct Player {
   if(!safe||!level||pose==8||mode==2){clear();return;}
   if(kind&&now-started>=duration(kind))clear();
   if(cue>0){
-   if(level==2&&cue==Wave)cue=Welcome;
-   else if(level==2&&cue==Laugh)cue=Playful;
-   play(cue,now);
+   play(reaction(cue,level),now);
   }
   else if(!kind){
    if(mode==3&&oldMode==2)play(level==2?Wake:Stretch,now);
    else if(previous>=0&&previous!=pose){
-    if(pose==1)play(Nod,now);
+    if(pose==1)play(reaction(Nod,level),now);
     else if(pose==3)play(Listen,now);
     else if(pose==9)play(Lean,now);
    }
   }
   motion=frame(part(kind,now-started),int((now-started)%2400),level);
+  motion.dx=Personality63::scale(motion.dx);
+  motion.dy=Personality63::scale(motion.dy);
+  motion.tilt=Personality63::scale(motion.tilt);
+  motion.left=Personality63::scale(motion.left);
+  motion.right=Personality63::scale(motion.right);
+  if(motion.left>100)motion.left=100;
+  if(motion.right>100)motion.right=100;
  }
 };
 }

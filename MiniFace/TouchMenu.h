@@ -20,6 +20,7 @@ std::atomic<int> volumePct{PanelRules::defaultVolume};
 Arduino_Canvas panel(466,466,&screen,0,0,1);
 bool touchOK=false, storageOK=false;
 #include "BoardM02.h"
+#include "EvolutionM02.h"
 int page=0, savedPct=PanelRules::defaultVolume;
 bool repaint=false;
 unsigned touchResets=0,busFaults=0;

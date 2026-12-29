@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 #include "Behavior.h"
+#include "Persona74.h"
 #include "EmotionStorage.h"
 #include <time.h>
 #include "Moments.h"
@@ -83,7 +84,9 @@ namespace LocalBehavior {
   void affect(int event){
     int values[6];readFeelings(values);
     if(!present)return;
+    auto before74=emotion;
     os4.input(event,present,profile.trait());
+    Persona74::cue=Persona74::current.apply(event,before74,emotion);
     auto old=care;care.mark(event);
     if(old.album!=care.album||old.cause!=care.cause)saveCare();
     if(event==9||event==10||event==15||event==5)persistFeelings();
@@ -101,7 +104,9 @@ namespace LocalBehavior {
     uint32_t ticks=(millis()-updated)/300000u;
     auto nextState=emotion;
     nextState.evolve(Behavior::Inspect,ticks,hour,present,profile.trait());
+    auto before74=nextState;
     nextState.evolve(event,0,hour,here,profile.trait());
+    int cue74=here?Persona74::current.apply(event,before74,nextState):-1;
     r.pose=nextState.pose(event,r.pose,hour,here);
     int intro=book.reunion(event,epoch,hour);
     if(intro){
@@ -109,7 +114,7 @@ namespace LocalBehavior {
       r.pose=nextState.expression(here);
     }
     if(memory&&(!book.add(event,r.pose,epoch)||!save()))return false;
-    emotion=nextState;updated+=ticks*300000u;persistFeelings();
+    Persona74::cue=cue74;emotion=nextState;updated+=ticks*300000u;persistFeelings();
     present=here;
     if(intro)play(intro,1650,r.pose);else play(r.pose,r.ms);
     return true;

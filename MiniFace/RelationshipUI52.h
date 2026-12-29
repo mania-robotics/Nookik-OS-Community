@@ -36,6 +36,7 @@ const char* welcome(const char* fallback){
 void mark(int k){
  if(!LocalBehavior::present)return;
  load();auto date=RhythmUI::calendar().day;int before=story.level();
+ Evo75::mark(date,k);
  if(story.add(date,k)&&saved)save();
  DiaryUI53::mark(date,k,story.level()>before?story.level():0);
 }

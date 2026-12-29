@@ -266,7 +266,14 @@ void loop() {
   if(!Net::ota)LocalBehavior::tickFeelings(millis());
   UI::dayTick31();
   static bool init61=false;
-  if(!init61){Profiles61::boot();init61=true;}
+  if(!init61){Profiles61::boot();
+   uint8_t traits[8];
+   if(storageOK&&prefs.getBytesLength("persona74")==sizeof(Persona74::Pack)&&
+      prefs.getBytes("persona74",&Persona74::current,sizeof(Persona74::Pack))==sizeof(Persona74::Pack)&&Persona74::current.valid())
+    Personality63::set(Persona74::current.bytes);
+   else if(storageOK&&prefs.getBytesLength("traits63")==8&&prefs.getBytes("traits63",traits,8)==8)
+    Personality63::set(traits);
+   Evo75::boot();init61=true;}
   menuLoop(millis());
   Companion::tick();
   Profiles61::capture();
@@ -436,7 +443,12 @@ void loop() {
   }else if(dialogPose>=0&&!talking59)cue59=dialogPose==6?Body59::Listen:Body59::Nod;
   else if(I54::kind==1&&!hello59)cue59=Body59::Wave;
   talking59=dialogPose>=0;hello59=I54::kind==1;
-  face.body.step(now,life51,currentPose,int(face.mind.mode),cue59,
+  int rule74=Persona74::cue;Persona74::cue=-1;
+  if(rule74>=0){
+    cue59=0;face.body.clear();
+    if(rule74>0&&em51.energy>22)face.body.play(rule74,now,true);
+  }
+  face.body.step(now,rule74==0?0:life51,currentPose,int(face.mind.mode),cue59,
      !mood&&!sleep52&&!scheduled52&&!Net::ota&&!LocalBehavior::care.quiet&&
      LocalBehavior::present&&em51.energy>8&&!Family33::playing.load()&&Life58::active<0&&!face.mind.previewing(now));
   Arm59::route(simulatedArms59,face.body,now,!page&&!Net::ota&&!scheduled52&&!sleep52);

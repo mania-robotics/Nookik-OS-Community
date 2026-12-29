@@ -7,6 +7,7 @@
 
 #include "MomentAPI.h"
 #include "DeviceTalk.h"
+#include "RoboticsM02.h"
 namespace Companion {
 #include "Random38.h"
 httpd_handle_t server=nullptr;
@@ -86,12 +87,14 @@ int run(const Request& q,char* out){
     char fresh[33];
     for(int i=0;i<4;i++)snprintf(fresh+8*i,9,"%08lx",(unsigned long)esp_random());
     if(!storageOK||prefs.putBytes("phone44",fresh,32)!=32)return 409;
-    memcpy(token,fresh,33);pin[0]=0;tries=0;
+    robot64.clear();memcpy(token,fresh,33);pin[0]=0;tries=0;
     page=0;repaint=false;screen.fillScreen(0);
     snprintf(out,320,"{\"key\":\"%s\"}",token);
     return 200;
   }
+  if(!strncmp(c,"robot1:",7))return request64(c+7,q.auth,out);
   if(!token[0]||strlen(q.auth)!=32||memcmp(token,q.auth,32))return 401;
+  if(!strncmp(c,"access64:",9))return owner64(c+9,out);
   if(!strcmp(c,"revoke44"))return revoke()?200:409;
   if(!strncmp(c,"pack:",5)){
     if(!storageOK)return 409;
@@ -196,6 +199,7 @@ void advertiseLocal(){
   else MDNS.end();
 }
 void tick(){
+  expire64();
   static uint32_t attempt=0;
   if(!live && Net::online && !Net::ota && (!attempt||millis()-attempt>15000)){
     attempt=millis();live=start();if(page==12)repaint=true;

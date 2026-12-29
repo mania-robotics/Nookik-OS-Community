@@ -28,7 +28,7 @@
   pages.push(groups[i].map(x=>$(x)).filter(Boolean))
  }
  host.insertBefore($('#lifePanel'),$('#learn13'))
- $('#caption').textContent='Living Companion · 6.2'
+ $('#caption').textContent='Living Companion · 7.6'
  const play=el('button',$('#lifePanel'),t('Mimik ansehen · 14 s','Preview motion · 14 s'),'cta')
  const hint=el('p',$('#lifePanel'))
  hint.setAttribute('role','status')
@@ -70,8 +70,36 @@
  })
  const ncpPanel=el('div',null,'','card52')
  host.insertBefore(ncpPanel,panel61);pages[4].push(ncpPanel)
+ const robotics=el('div',null,'','card52')
+ host.insertBefore(robotics,ncpPanel);pages[4].push(robotics)
+ el('h2',robotics,'Open Robotics API · 1.0')
+ el('p',robotics,t('15 Minuten im lokalen Netz. Status und Gerätefunktionen sind enthalten. Nur mit vertrauten Geräten teilen. Bei Kids oder pausiertem Social gesperrt.','15 minutes on the local network. Includes status and capabilities. Share only with trusted devices. Blocked for Kids or paused Social.'))
+ const grant64=t(['Gefühle lesen','Persönlichkeit lesen','Ereignisse empfangen (nur im Gesicht)'],['Read emotions','Read personality','Receive events (face mode only)']).map(name=>{
+  const label=el('label',robotics),box=el('input',label);box.type='checkbox';el('span',label,name);return box
+ })
+ const result64=el('p',robotics),secret64=el('input',robotics)
+ secret64.readOnly=true;secret64.hidden=true;secret64.autocomplete='off';secret64.setAttribute('aria-label',t('Einmalig angezeigter Sitzungsschlüssel','Session key shown once'))
+ let wipe64
+ for(const [op,label] of [['open',t('Neu freigeben','New session')],['status','Status'],['stop',t('Widerrufen','Revoke')]]){
+  const btn=el('button',robotics,label);btn.type='button'
+  btn.onclick=async()=>{
+   if(op==='open'&&!confirm(t('Neue Freigabe erstellen? Die bisherige endet.','Create access and replace any existing session?')))return
+   secret64.hidden=true;secret64.value='';clearTimeout(wipe64)
+   try{
+    const mask=grant64.reduce((s,n,i)=>s+(n.checked?1<<i:0),0)
+    const r=await exchange62('access64:'+op+(op==='open'?mask:''))
+    if(!Number.isInteger(r.seconds))throw Error()
+    if(r.session){
+     secret64.value=r.session;secret64.hidden=false
+     wipe64=setTimeout(()=>{secret64.hidden=true;secret64.value=''},60000)
+    }
+    if(r.grants!==undefined)grant64.forEach((n,i)=>n.checked=!!(r.grants&(1<<i)))
+    result64.textContent=r.seconds?t('Restzeit bei Abfrage ','Remaining at query ')+r.seconds+' s':t('Deaktiviert','Disabled')
+   }catch{result64.textContent=t('Nicht bestätigt. Kopplung und Profil prüfen.','Not confirmed. Check pairing and profile.')}
+  }
+ }
  const cfg62={touch:3,invites:5,drink:10,break:11,quiz:12,call:13,appointment:14}
- const path62={profile:'profile61',night:'night',activities:'hobby'}
+ const path62={profile:'profile61',night:'night',activities:'hobby',traits:'traits63'}
  async function exchange62(c){
   if(!key)throw Error('pair')
   const response=await fetch('/v1',{method:'POST',headers:{'X-Nookik':c,'X-Device-Key':key},signal:AbortSignal.timeout(15000)})
@@ -84,16 +112,18 @@
    if(s.busy||s.talk)throw Error('busy')
    const cfg=keys.some(k=>k in cfg62)?(await exchange62('rotation:cfg')).cfg:[]
    for(const k of keys){
-    if(k in cfg62)data[k]=cfg[cfg62[k]]
+    if(k==='persona74')data[k]=(await exchange62('rotation:persona74')).persona74
+    else if(k in cfg62)data[k]=cfg[cfg62[k]]
     else if(k in path62){
      const x=await exchange62('rotation:'+path62[k])
-     data[k]=k==='activities'?x.life58.slice(0,2):k==='profile'?x.profile61:x.night
+     data[k]=k==='activities'?x.life58.slice(0,2):k==='profile'?x.profile61:k==='traits'?x.traits63:x.night
     }else data[k]=k==='volume'?s.volume:s.voiceEN
    }
    return data
   },
   async put(k,v){
-   if(k in cfg62)await exchange62('rotation:cfg'+cfg62[k]+'/'+v)
+   if(k==='persona74')await exchange62('rotation:persona74'+v.map(x=>x.toString(16).padStart(2,'0')).join(''))
+   else if(k in cfg62)await exchange62('rotation:cfg'+cfg62[k]+'/'+v)
    else if(k in path62)await exchange62('rotation:'+path62[k]+v.join('/'))
    else if(k==='volume')await exchange62('volume='+v)
    else if(k==='language')await exchange62('voice='+(v?'en':'de'))
@@ -101,6 +131,7 @@
   finish(){reload61();send('state')}
  },()=>show(4,false))
  const care=card(1,t('Verhalten','Behaviour'))
+ const evolution75=evolutionPanel75(card(1,t('Persönlichkeitstagebuch','Personality journal')),t,async action=>(await exchange62('rotation:evo75'+action)).evo75)
  const bond=card(1,t('Wir zwei','Our bond'),t('Jede gemeinsame Aktivität zählt einmal am Tag. Pausen kosten nichts.','Each activity counts once a day. Breaks never cost progress.'))
  const summary=el('p',bond),next=el('small',bond),actions=row(bond,'')
  const saveBond=el('button',actions,t('Speichern','Save')),eraseBond=el('button',actions,t('Vergessen','Forget'),'erase52')
@@ -255,7 +286,7 @@
    nodes.forEach(x=>x.classList.toggle('off52',n!==i))
    tabs[n].setAttribute('aria-current',n===i?'page':'false')
   })
-  if(read){if(i===4)reload61();window.scrollTo(0,0);if(i===2)nightSync(false);if(i===1||i===2)sync();if(i===1){readBond();diary();initiative();environment();hobbies()}}
+  if(read){if(i===4)reload61();window.scrollTo(0,0);if(i===2)nightSync(false);if(i===1||i===2)sync();if(i===1){evolution75.run();readBond();diary();initiative();environment();hobbies()}}
  }
  let seen43=false
  const watch=new MutationObserver(()=>{
