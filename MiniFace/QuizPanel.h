@@ -161,18 +161,18 @@ void draw(){
  if(automatic){Bulletin36::question(c.text);return;}
  if(g.choice>=0){
   bool ok=c.key==g.choice;
-  label(R77::warning?(englishVoice?"Not saved":"Nicht gespeichert"):ok?"Richtig!":"Die Lösung",233,80,26,ok?mint:0xfde9);
+  label(R77::warning?(englishVoice?"Not saved":"Nicht gespeichert"):ok?"Richtig!":"Die Lösung",233,80,28,ok?mint:0xfde9);
   optionText(c.opts[c.key],233,130);
   const char* line=notes79[englishVoice?1:0][g.id];
-  for(int y=184;*line&&y<=314;y+=25){
+  for(int y=182;*line&&y<=317;y+=27){
    const char* end=strchr(line,'\n');
    char part[108]={};size_t len=end?size_t(end-line):strlen(line);
    memcpy(part,line,len<107?len:107);
-   label(part,233,y,18,white,326);
+   label(part,233,y,20,white,346);
    if(!end)break;
    line=end+1;
   }
-  label(String(g.score)+localText(" von ")+String(g.step+1)+localText(" richtig"),233,350,18,muted);
+  label(String(g.score)+localText(" von ")+String(g.step+1)+localText(" richtig"),233,351,20,muted);
   button(46,g.step+1==g.total?"Fertig":"Weiter",233,405,188,54,true);return;
  }
  label(String(c.cat)+"   "+String(g.step+1)+"/"+String(g.total),233,57,20,mint,270);

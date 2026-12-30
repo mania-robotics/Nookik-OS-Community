@@ -108,6 +108,8 @@ uint16_t mix(uint16_t a,uint16_t b,int t) {
   return (r<<11)|(g<<5)|v;
 }
 void label(String s,int x,int y,int sz=20,uint16_t fg=white,int maxWidth=345) {
+  // Match row count and baseline to the actual bitmap, including legacy sizes.
+  sz=sz<=24?20:28;
   if(englishVoice){auto t=localText(s.c_str());if(t!=s.c_str())s=t;}
   unsigned i=0;
   int w=0;
