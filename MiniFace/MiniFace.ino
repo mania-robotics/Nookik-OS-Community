@@ -397,7 +397,7 @@ void loop() {
   #endif
   namespace I54=UI::InitiativeUI54;
   bool moving56=Env56::status()==Environment56::Moving;
-  I54::tick(now,!moving56&&touchOK&&prompts51&&!demo51&&!sleep52&&!Inbox::icon&&!mood&&!moment&&
+  I54::tick(now,!page&&Life58::active<0&&currentPose!=8&&!moving56&&touchOK&&prompts51&&!demo51&&!sleep52&&!Inbox::icon&&!mood&&!moment&&
       !greetingPending&&!Net::ota&&!NoticeVoice::active.load()&&!Family33::playing.load()&&
       (level<0||I54::kind==1)&&!SocialMood::pending.length());
   Life58::tick(now,touchOK&&prompts51&&!busy51&&!moving56&&!demo51&&!sleep52&&!I54::kind&&

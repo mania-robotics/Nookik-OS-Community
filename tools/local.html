@@ -509,7 +509,7 @@ class QuizElement extends HTMLElement{
     el.innerHTML=head+'<p>40 Fragen · 10 Kategorien</p><div class="line">'+btn(40,'Tagesfrage','primary')+btn(41,'5 Fragen')+'</div>'
    }else{
     const progress=Array.from({length:total},(_,i)=>'<i class="'+(i<=pos?'done':'')+'"></i>').join('')
-    el.innerHTML=head+`<div class="progress">${progress}</div><header><small>${auto?'Spontanfrage':total===1?'Tagesfrage':'Frage '+(pos+1)+' / 5'}</small><strong>★ ${score}</strong></header><h3>${q.replaceAll('\n',' ')}</h3>`+
+    el.innerHTML=head+`<div class="progress">${progress}</div><header><small>${auto?'Spontanfrage':total===1?'Tagesfrage':'Frage '+(pos+1)+' / '+total}</small><strong>★ ${score}</strong></header><h3>${q.replaceAll('\n',' ')}</h3>`+
      answers.map((a,i)=>`<button type="button" data-id="${42+i}" class="answer ${answered?i===key?'ok':i===choice?'miss':'':''}" ${answered?'disabled':''}><b>${answered&&i===key?'✓':'ABC'[i]}</b>${a}</button>`).join('')+
      (answered?`<p role="status">${right?'Richtig!':'Die Lösung ist '+answers[key]+'.'} ${pos+1===total?score+' von '+total+' richtig.':''}</p>`:'')+
      '<footer>'+btn(1,'Beenden')+(answered?btn(46,pos+1===total?'Fertig':'Weiter','primary'):phone?btn(45,reading?'Stopp':'Hören'):'')+'</footer>'
@@ -523,7 +523,7 @@ class QuizElement extends HTMLElement{
     const data=await send('quiz:'+(id===0?'state':state[0]+'/'+id))
     if(!data?.quiz){if(id)note.textContent='Bitte schließe andere Menüs und prüfe die Uhrzeit am Mini.';return}
     const next=JSON.stringify(data.quiz)
-    if(next!==old){state=data.quiz;old=next;render();note.textContent=''}
+    if(next!==old){state=data.quiz;old=next;render();note.textContent=(id===40||id===41)&&!state[3]?'Keine offenen Fragen · 28 Tage Pause':''}
    }finally{busy=false}
   }
   el.onclick=e=>{

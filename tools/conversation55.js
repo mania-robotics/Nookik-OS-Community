@@ -22,7 +22,7 @@ function conversation55(){
  [3,'mein name|wie heisse ich|wer bin ich|my name|who am i'],
  [4,'hobby|hobbys|hobbies'],
  [2,'wie geht es dir|wie geht s dir|wie fuehlst|wie gehts dir|wie gehts|wie geht|und dir|how are you|how do you feel|and you'],
- [24,'spielen|spiel|quiz|play|game'],
+ [24,'spielen|spiel|quiz|play|game|ritual|rituale|rituals'],
  [7,'idee|vorschlag|idea|bored|langweilig|ablenkung|distract me'],
  [19,'gut|prima|schoen[a-z]*|super|toll[a-z]*|freue mich|gluecklich|happy|great|good|wonderful|excited|well'],
  [28,'ganz normal|so lala|normal|okayish|comme ci comme ca|so so|average|fine'],

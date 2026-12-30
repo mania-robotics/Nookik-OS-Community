@@ -34,6 +34,7 @@ void draw(){
   }
   int i=selected;
   if(i<0||i>8||!(pack.mask&(1u<<i))){page=22;draw();return;}
+  if(i==2&&question>=pack.count){title("Quiz");label(englishVoice?"No open questions":"Keine offenen Fragen",233,220,22,mint);back(389);return;}
   if(i==2&&passive){Bulletin36::question(pack.line(question,0));return;}
   title(i==3?"Timer":name(i));
   if(i>=4)drawGame();else if(i==2){
@@ -71,18 +72,29 @@ void act(int id){
   if(id==114&&selected>=0){rotate^=1u<<selected;if(storageOK)prefs.putUShort("rotation22",rotate);return;}
   if(id==1){page=page==22?19:22;return;}
   if(page==22){
+    bool viaRandom77=id>=120&&id<=128&&displayCycle.running;
     if(id==109){section22++;return;}
     if(id>=120&&id<=128)id-=20;
     if(id<100||id>108||!(pack.mask&(1u<<(id-100))))return;
     if(selected!=id-100||id==102){reset();selected=id-100;if(selected>=4)game.open(selected,esp_random());duration=(selected==3?pack.minutes:25)*60000u;}
+    if(selected==2){
+     while(question<pack.count&&!R77::history.available(R77::hash(pack.line(question,0)),R77::nowSec()))question++;
+     if(question>=pack.count){if(viaRandom77){page=0;screen.fillScreen(0);return;}}
+    }
     page=23;return;
   }
   if(selected>=4){if(id>=129&&id<=137)game.step(id==129?9:id-129,millis(),esp_random());return;}
-  if(selected==2&&id>=110&&id<=112&&answer<0){
-    answer=id-110;score+=SkillRuntime::point(pack.solution(question),answer+1);
+  if(selected==2&&question<pack.count&&id>=110&&id<=112&&answer<0){
+    answer=id-110;
+    if(unsigned(answer+1)==pack.solution(question)){
+     if(R77::history.add(R77::hash(pack.line(question,0)),R77::nowSec()))R77::saveQuiz();
+     else R77::warning=true;
+    }
+    Evo75::habit(6);score+=SkillRuntime::point(pack.solution(question),answer+1);
   }
   if(selected==2&&id==113&&answer>=0){
-    answer=-1;if(++question>=pack.count){question=score=0;page=22;}
+    answer=-1;do{question++;}while(question<pack.count&&!R77::history.available(R77::hash(pack.line(question,0)),R77::nowSec()));
+    if(question>=pack.count){question=score=0;page=22;}
   }
   if(selected==1&&id==105&&!rolling){
     do{answer=SkillRuntime::roll(esp_random());}while(!answer);

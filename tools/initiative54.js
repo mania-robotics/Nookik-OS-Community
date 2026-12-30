@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 function controls54(t,root,request){
  const add=(p,tag,text='')=>{const e=document.createElement(tag);e.textContent=text;p.append(e);return e}
- const checks=t(['Aktivieren','Tagesbegrüßung','Rückblicke aus dem Tagebuch','Spielvorschläge','Gruß mit Stimme'],['Enable','Daily greeting','Diary memories','Game suggestions','Voice greeting']).map(name=>{
+ const checks=t(['Aktivieren','Tagesbegrüßung','Rückblicke aus dem Tagebuch','Spielvorschläge','Gruß mit Stimme','Kurze Gespräche','Lernaufgabe anbieten'],['Enable','Daily greeting','Diary memories','Game suggestions','Voice greeting','Quick conversations','Suggest daily lesson']).map(name=>{
   const l=add(root,'label',name);l.style.display='flex';l.style.justifyContent='space-between'
   const c=add(l,'input');c.type='checkbox';c.style.width='auto';return c
  })
+ add(root,'small',t('Nookik berücksichtigt Stimmung, Vertrautheit und Rituale. Später verlängert die Pause vor dem nächsten Vorschlag.','Nookik considers mood, familiarity and rituals. Later increases the interval before the next suggestion.'))
  const pace=add(add(root,'label',t('Aktivität ','Activity ')),'select')
  t(['Zurückhaltend','Ausgeglichen','Aktiv'],['Reserved','Balanced','Active']).forEach((s,i)=>add(pace,'option',s).value=i+1)
  function field(name,type,min,max){

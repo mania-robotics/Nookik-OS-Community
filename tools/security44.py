@@ -77,6 +77,27 @@ let key=sessionStorage.getItem('nk44')||localStorage.getItem('nk44')||''""",
                         "if(!document.hidden&&key&&!count&&!editing&&!$('#controls').hidden"
                         "&&!document.querySelector('nookik-quiz').classList.contains('off52'))remote(0)")
     tools = Path(__file__).parent
+    import json
+    adaptive = json.loads((tools / "adaptive78.json").read_text())
+    extra = json.dumps(adaptive["cards"][int(english)], ensure_ascii=False)
+    names = json.dumps([x[int(english)] for x in adaptive["topics"]], ensure_ascii=False)
+    html = html.replace("globalThis.nookikQuestion36=", "bank.push(..."+extra+");const names78="+names+";globalThis.nookikQuestion36=")
+    html = html.replace("Quiz 1.1", "Quiz 7.8")
+    marker = "const [cat,q,answers,key]=bank[id]"
+    assert marker in html and "const names78=" in html
+    html = html.replace(marker,marker+";const en78="+str(english).lower())
+    start78 = html.index("    el.innerHTML=head+'<p>",html.index(marker))
+    end78 = html.index("\n",start78)
+    html = html[:start78]+"""    el.innerHTML=head+'<p>'+(state[11]||1000)+(en78?' questions':' Fragen')+'</p><div class="line">'+btn(40,en78?'Daily question':'Tagesfrage','primary')+btn(41,en78?'5 questions':'5 Fragen')+'</div><p>'+(en78?'Preferred topic · Level':'Lieblingsthema · Stufe')+'</p><div class="line">'+btn(48,names78[state[8]-1]||(en78?'Mixed':'Gemischt'))+btn(49,state[9]||'Auto '+((state[10]??1)+1))+'</div>'"""+html[end78:]
+    notes = json.loads((tools / "notes79.json").read_text())[int(english)]
+    html = html.replace("const names78=", "const notes79="+json.dumps(notes,ensure_ascii=False)+";const names78=")
+    html = html.replace("Quiz 7.8","Quiz 7.9")
+    at = html.index("\n",html.index("    el.innerHTML=head+'<p>'",start78))
+    html=html[:at]+"""
+    const weak=state[17],focus=weak===0?(en78?'Basics':'Basis'):names78[weak-1]
+    el.innerHTML+='<p>'+ (state[13]||0)+' / '+(state[12]||0)+(en78?' correct · best streak ':' richtig · beste Serie ')+(state[15]||0)+'</p>'+(focus?'<p>'+(en78?'Practise ':'Üben · ')+focus+'</p>':'')+(state[18]?(en78?'Lesson done':'Lernaufgabe erledigt'):btn(50,en78?'Daily lesson':'Lernaufgabe','primary'))"""+html[at:]
+    at=html.index("     '<footer>'+btn(1,",at)
+    html=html[:at]+"     (answered?'<p>'+notes79[id]+'</p>':'')+\n"+html[at:]
     start = html.index(" const topics=[", html.index("let follow=0,busy=false"))
     end = html.index(" function bubble(text,mine)", start)
     html = html[:start] + """ const understand55=conversation55()

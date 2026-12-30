@@ -82,7 +82,7 @@ int randomSettings38(const char* args,char* out){
    if(*p){
     if(page)return 409;
     unsigned a,b,c,d,e,f;
-    if(!SkillPack::number(p,a,2,'/')||!SkillPack::number(p,b,1,'/')||
+    if(!SkillPack::number(p,a,3,'/')||a>127||!SkillPack::number(p,b,1,'/')||
        !SkillPack::number(p,c,1,'/')||!SkillPack::number(p,d,3,'/')||
        !SkillPack::number(p,e,4,'/')||!SkillPack::number(p,f,4,0)||d>100)return 400;
     s.flags=a;s.pace=b;s.limit=c;s.volume=d;s.from=e;s.to=f;

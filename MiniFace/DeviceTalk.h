@@ -122,6 +122,17 @@ int answer(const char* c,char *out){
       else text=memory+" "+text;
     }
   }
+  if(intent==24||intent==1){
+   static uint32_t greeted77=0;
+   int slot77=0;auto day77=R77::today(slot77);
+   if(intent==24||day77>greeted77){
+    String hint=Evo75::suggestion();
+    if(hint.length()){
+     text=intent==24?hint:String(englishVoice?"Hello! ":"Hallo! ")+hint;
+     greeted77=day77;
+    }
+   }
+  }
   pose=(result>>8)&255;until=millis()+4200;
   UI::activity=millis();
   voicing=!englishVoice&&c[3]=='1'&&speaker&&volumePct.load()&&FeedBank::ready.load()&&NoticeVoice::letterAudio(text);

@@ -27,6 +27,6 @@ struct State {
  uint32_t day=0,last=0;
  uint16_t from=1320,to=420;
  uint8_t flags=14,pace=2,limit=3,volume=50,count=0,penalty=0,version=54;
- bool valid()const{return version==54&&from<1440&&to<1440&&flags<32&&pace>=1&&pace<=3&&limit&&limit<=8&&volume<=100&&count<=8&&penalty<=4;}
+ bool valid()const{return version==54&&from<1440&&to<1440&&flags<128&&pace>=1&&pace<=3&&limit&&limit<=8&&volume<=100&&count<=8&&penalty<=4;}
 };
 }
