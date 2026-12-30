@@ -9,6 +9,7 @@
 #endif
 
 namespace Net {
+uint32_t joins802=0;
 struct Credentials { char ssid[33]; char pass[65]; };
 Credentials saved{}, candidate{};
 struct Entry { String name; bool open; };
@@ -114,7 +115,7 @@ void tick(uint32_t now) {
     }
   }
   if(joining && now-started>400 && WiFi.isConnected() && WiFi.SSID()==candidate.ssid) {
-    joining=false;online=true;message="Verbunden";retryAt=0;
+    joining=false;online=true;++joins802;message="Verbunden";retryAt=0;
     if(memcmp(&saved,&candidate,sizeof(saved))!=0) {
       saved=candidate;
       if(!storageOK || prefs.putBytes("station",&saved,sizeof(saved))!=sizeof(saved))

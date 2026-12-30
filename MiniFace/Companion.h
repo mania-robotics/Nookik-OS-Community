@@ -112,6 +112,7 @@ int run(const Request& q,char* out){
     if(result==200&&page)repaint=true;
     return result;
   }
+  if(!strcmp(c,"rotation:diag802")){Diag802::report(out,touchResets,busFaults);return 200;}
   if(!strncmp(c,"rotation:",9))return randomSettings38(c+9,out);
   if(!strncmp(c,"news:",5)){
     if(!storageOK)return 409;
@@ -188,15 +189,18 @@ void advertiseLocal(){
   uint32_t now=millis();
   if(!ip){
     if(advertised)MDNS.end();
-    advertised=lastTry=0;return;
+    Diag802::named=false;advertised=lastTry=0;return;
   }
+  static uint32_t seen802=0;
+  if(seen802!=Net::joins802){seen802=Net::joins802;refreshName=true;}
   if(ip==advertised&&!refreshName)return;
-  if(!advertised&&!refreshName&&lastTry&&now-lastTry<15000u)return;
+  if(!advertised&&!refreshName&&lastTry&&now-lastTry<3000u)return;
   refreshName=false;lastTry=now;
   if(advertised)MDNS.end();
   advertised=0;
   if(MDNS.begin("nookik")&&MDNS.addService("https","tcp",443))advertised=ip;
-  else MDNS.end();
+  else {++Diag802::mdnsFailures;MDNS.end();}
+  Diag802::named=advertised!=0;
 }
 void tick(){
   expire64();

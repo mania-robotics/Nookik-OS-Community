@@ -30,4 +30,20 @@ inline int choose80(int slot,int flags,int joy,int energy,int curiosity,int soci
  }
  return choice;
 }
+// 10..14 are read-only previews. A preview never marks a routine done.
+inline int ahead83(int current,int index,int delta,int enabled,int blocked){
+ if(!enabled||blocked||index<0||index>=5||delta<1||delta>15)return current;
+ int candidate=delta*10+4-index;
+ return current==0||candidate<current?candidate:current;
+}
+inline int smart83(int slot,int choice,int ahead,int flags,int energy,int joy,int curiosity,int drive,int penalty,int lesson,int practice,int ritual,int minute){
+ if(!slot||!(flags&1)||energy<30||drive<10)return 0;
+ if(ahead)return 14-ahead%10;
+ if(slot==1||penalty||joy<35||energy<50)return choice;
+ // A practiced topic or a learned study ritual gets the next available slot.
+ if((flags&64)&&lesson&&(ritual==6||(practice&&curiosity>=65&&minute<1080)))return 6;
+ // Prefer a short shared activity in the evening, respecting learned preferences.
+ if((flags&8)&&minute>=1080&&energy>=55&&ritual>=0&&ritual<3)return 3+ritual;
+ return choice;
+}
 }

@@ -54,8 +54,12 @@ void beginSettings() {
   applyBrightness();
 }
 void beginMenu() {
-  Wire.beginTransmission(0x5a);
-  touchOK=Wire.endTransmission()==0 && panel.begin(GFX_SKIP_OUTPUT_BEGIN);
+  for(int n=0;n<3;n++){
+    Wire.beginTransmission(0x5a);
+    if(Wire.endTransmission()==0){touchOK=panel.begin(GFX_SKIP_OUTPUT_BEGIN);break;}
+    ++Diag802::reads;
+    if(n<2){++Diag802::retries;delay(12);}
+  }
 }
 
 // CST9217 single contact, mirrored on both axes as in Waveshare 08_ES8311.
@@ -63,11 +67,11 @@ bool contact(int &x,int &y) {
   uint8_t b[15];
   Wire.beginTransmission(0x5a);
   Wire.write(0xd0); Wire.write(0);
-  if(Wire.endTransmission(false)!=0 || Wire.requestFrom((uint8_t)0x5a,sizeof b)!=sizeof b) {++busFaults;return false;}
-  Wire.readBytes(b,sizeof b);
+  if(Wire.endTransmission(false)!=0 || Wire.requestFrom((uint8_t)0x5a,sizeof b)!=sizeof b) {++Diag802::reads;++busFaults;return false;}
+  if(Wire.readBytes(b,sizeof b)!=sizeof b){++Diag802::shorts;++busFaults;return false;}
   Wire.beginTransmission(0x5a);
   Wire.write(0xd0); Wire.write(0); Wire.write(0xab);
-  if(Wire.endTransmission()!=0){++busFaults;return false;}
+  if(Wire.endTransmission()!=0){++Diag802::acks;++busFaults;return false;}
   busFaults=0;
   if(b[6]!=0xab || (b[5]&127)!=1 || (b[0]&15)!=6) return false;
   x=465-((b[1]<<4)|(b[3]>>4));
@@ -147,6 +151,7 @@ void label(String s,int x,int y,int sz=20,uint16_t fg=white,int maxWidth=345) {
   }
 }
 void button(int id,String s,int x,int y,int w,int h=60,bool accent=false,int sz=20) {
+  if(nk>=int(sizeof(keys)/sizeof(keys[0])))return;
   keys[nk++]={x,y,w,h,id};
   uint16_t color=focus==id?0x3650:accent?mint:card;
   panel.fillRoundRect(x-w/2,y-h/2,w,h,h/3,color);
@@ -543,10 +548,15 @@ void action(int id){
 }
 void paintMenu(){UI::paint();}
 static bool tracking45=false; static int gx45,gy45;
+#include "TouchReset803.h"
 void menuLoop(uint32_t now){
   tracking45=false;
   using namespace UI;
   if(!touchOK)return;
+  static TouchReset803 reset803;
+  const auto step803=reset803.advance(now);
+  if(step803==TouchReset803::Raise)digitalWrite(TP_RESET,HIGH);
+  if(step803!=TouchReset803::Ready)return;
   static bool held=false,drag=false,twice=false,busy=false;
   static uint32_t last=0,start=0,tap=0,resetTime=0;
   static int sx,sy,tx,ty,downPage;
@@ -657,8 +667,8 @@ void menuLoop(uint32_t now){
      ((busFaults>=6 || (held&&now-start>6000)) && now-resetTime>2500)){
     recover=false;
     held=false;focus=-1;resetTime=now;touchResets++;busFaults=0;
-    pinMode(TP_RESET,OUTPUT);digitalWrite(TP_RESET,LOW);delay(15);
-    digitalWrite(TP_RESET,HIGH);delay(120);
+    pinMode(TP_RESET,OUTPUT);digitalWrite(TP_RESET,LOW);
+    reset803.begin(millis());
     repaint=page!=0;
   }
   if(visible && now-activity>5000){visible=false;repaint=page!=0;}

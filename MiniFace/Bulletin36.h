@@ -75,7 +75,7 @@ void question(String s){
    lines(s,0,0,7,size,&rows);
  }
  lines(s,0,233-(rows-1)*(size+5)/2,rows,size);
- label("Zum Antworten 1x tippen",233,388,20,mint,286);
+ label("Zum Antworten 1x tippen",233,388,20,mint,310);
  keys[nk++]={233,233,466,466,47};
 }
 void tick(uint32_t,bool){} void draw(){} void act(int){}

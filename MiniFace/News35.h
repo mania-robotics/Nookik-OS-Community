@@ -97,7 +97,7 @@ void draw(){
      label(line,233,215+(2*r-rows+1)*16,28,white,344);
    }
    if(source.length())label(source,233,343,20,muted,310);
-   label("Zum Lesen einmal tippen",233,382,20,mint,286);
+   label("Zum Lesen einmal tippen",233,382,20,mint,310);
    keys[nk++]={233,215,356,226,3};
    return;
  }

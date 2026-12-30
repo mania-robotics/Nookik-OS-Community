@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 function controls54(t,root,request){
  const add=(p,tag,text='')=>{const e=document.createElement(tag);e.textContent=text;p.append(e);return e}
+ add(root,'small',t('Smart Assistant · Bei aktiver Eigeninitiative kann Nookik bis zu 15 Minuten vorher an Mein Tag erinnern. Jede Vorschau zählt als Impuls.','Smart Assistant · With initiative enabled, My day reminders may appear up to 15 minutes early. Each preview counts as a prompt.'))
  const checks=t(['Aktivieren','Tagesbegrüßung','Rückblicke aus dem Tagebuch','Spielvorschläge','Gruß mit Stimme','Kurze Gespräche','Lernaufgabe anbieten'],['Enable','Daily greeting','Diary memories','Game suggestions','Voice greeting','Quick conversations','Suggest daily lesson']).map(name=>{
   const l=add(root,'label',name);l.style.display='flex';l.style.justifyContent='space-between'
   const c=add(l,'input');c.type='checkbox';c.style.width='auto';return c

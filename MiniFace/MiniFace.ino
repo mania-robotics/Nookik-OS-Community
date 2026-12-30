@@ -38,6 +38,7 @@ std::atomic<bool> englishVoice{false};
 #include "LanguageSync.h"
 #include "Privacy44.h"
 #include "Profiles61.h"
+#include "Diagnostics802.h"
 #include "TouchMenu.h"
 #include "FeelingTiles39.h"
 #include "EnvironmentM02.h"
@@ -45,6 +46,7 @@ std::atomic<bool> englishVoice{false};
 #include "Profiles61UI.h"
 #include "Companion.h"
 #include "ExtensionConfig.h"
+#include "RecoveryM02.h"
 
 void play(void *) {
   constexpr size_t frames = 320;
@@ -135,18 +137,28 @@ bool initVoice() {
   return true;
 }
 void setup() {
+  Diag802::start();
   Serial.begin(115200);
+  Rescue804::boot();
   face.buf = (uint16_t *)ps_calloc(Face::W * Face::H, 2);
   if (!face.buf || !screen.begin()) {
+    free(face.buf);face.buf=nullptr;
     Serial.println("PSRAM / Display prüfen");
+    Rescue804::check(true);
     return;
   }
+  Rescue804::hasScreen=true;
   face.turns = 1;  // 49U, USB down. 0..3 clockwise quarter turns.
   screen.fillScreen(0);
   if(!Privacy44::boot()){
     screen.fillScreen(0x7800);
     Serial.println("Storage unavailable / reset incomplete");
-    while(true)delay(1000);
+    Rescue804::check(true);return;
+  }
+  Diag802::rtc.stage=2;
+  if(Rescue804::history.failures>=3){
+    if(Wire.begin(IIC_SDA,IIC_SCL)){Wire.setTimeOut(25);beginMenu();Rescue804::hasPanel=touchOK;}
+    Rescue804::check(true);return;
   }
   beginSettings();
   configureExtension(os4);
@@ -155,16 +167,18 @@ void setup() {
   auto logo=(uint16_t*)ps_malloc(140*416*sizeof(uint16_t));
   if(logo){
     size_t pos=0;
-    for(size_t i=0;i<sizeof(bootLogo)/2;i+=2)
-      for(int j=0;j<bootLogo[i];j++)logo[pos++]=bootLogo[i+1];
-    screen.draw16bitRGBBitmap(163,25,logo,140,416);
+    for(size_t i=0;i+1<sizeof(bootLogo)/sizeof(bootLogo[0])&&pos<140*416;i+=2)
+      for(int j=0;j<bootLogo[i]&&pos<140*416;j++)logo[pos++]=bootLogo[i+1];
+    if(pos==140*416)screen.draw16bitRGBBitmap(163,25,logo,140,416);
     free(logo);
   }
   delay(1500);
   screen.fillScreen(0);
+  Diag802::rtc.stage=3;
   if (Wire.begin(IIC_SDA, IIC_SCL)) {
     Wire.setTimeOut(25);
     beginMenu();
+    Rescue804::hasPanel=touchOK;
     if(storageOK){Pack42::boot(prefs);englishVoice=Pack42::active||prefs.getBool("voiceEN",false);}
     // The device was in clock mode before upgrading from volatile settings.
     if (touchOK && storageOK)
@@ -179,11 +193,16 @@ void setup() {
   ready = true;
 }
 void loop() {
+  if(Rescue804::safe){Rescue804::tick();return;}
   if (!ready) {
     delay(500);
     return;
   }
   uint32_t now = millis();
+  Rescue804::check(false);
+  if(Rescue804::safe)return;
+  Diag802::rtc.stage=4;
+  Diag802::sample(now,Net::online);
   if (Serial.available()) {
     int key = Serial.read();
     if (key == 'd') {
@@ -255,6 +274,7 @@ void loop() {
                       active->label, (unsigned long)active->size, next->label,
                       (unsigned long)next->size, (unsigned long)ESP.getSketchSize());
     }
+    if(key=='~'){char info802[400];Diag802::report(info802,touchResets,busFaults);Serial.println(info802);}
     if (key == '?')
       Serial.printf("Nookik logo=1500ms greetings=%u mouthFrames=%u turns=%d cycle=%d level=%d touch=%d page=%d volume=%d storage=%d runs=%u audioError=%d resets=%u wifi=%d resetReason=%d scan=%d count=%d faults=%u clock=%d synced=%d brightness=%d random=%d app=%d social047=%d bank=%d\n",
                     greetings.load(), mouthFrames, face.turns, face.cycle, speech.load(), touchOK, page, volumePct.load(), storageOK, audioRuns.load(),audioError.load(),touchResets,Net::online,esp_reset_reason(),Net::scanning,Net::count,busFaults,displayCycle.enabled?displayCycle.clockPhase:ClockFace::enabled,ClockFace::valid,brightnessPct,displayCycle.enabled,Companion::live,SocialLink::paired,FeedBank::ready.load());
@@ -274,8 +294,11 @@ void loop() {
    else if(storageOK&&prefs.getBytesLength("traits63")==8&&prefs.getBytes("traits63",traits,8)==8)
     Personality63::set(traits);
    Evo75::boot();init61=true;}
+  Diag802::rtc.stage=5;
   menuLoop(millis());
+  Diag802::rtc.stage=6;
   Companion::tick();
+  Diag802::rtc.stage=7;
   Profiles61::capture();
   if(!Profiles61::current.paused()&&os4.extension)os4.extension->service();
   if(!Profiles61::current.paused()&&!Net::ota&&!page&&os4.extension&&os4.poll(LocalBehavior::present,LocalBehavior::profile.trait())){
@@ -284,6 +307,7 @@ void loop() {
   }
   if(!Net::ota)Env56::tick(millis());
   UI::Store20::tick();
+  Diag802::rtc.stage=8;
   static bool restoredSkills=false;
   if(!restoredSkills&&storageOK){MiniSkills::rotate=prefs.getUShort("rotation22",prefs.getUChar("skillRot",0))&MiniSkills::pack.mask;restoredSkills=true;}
   displayCycle.extras=MiniSkills::rotate&MiniSkills::pack.mask;

@@ -29,3 +29,11 @@ main>header{margin-bottom:20px}
 #controls footer,footer{margin-top:22px}
 @media(min-width:1000px){#nav52{inset:100px auto auto calc(50% - 490px);display:grid;width:154px;border-radius:20px;padding:10px}#nav52 button{display:flex;padding:14px;gap:12px;font-size:15px}}
 @media(max-width:440px){.time52>span{flex-basis:100%}.time52 select,.time52 input{flex:1;min-width:0;width:44%}.line52>select{max-width:56%}}
+
+#controls .finder81{margin:0 0 16px}
+#controls .finder81 input{width:100%;border:1px solid #456270;border-radius:16px;background:#0b1c2a;color:white;font:inherit;font-size:16px;padding:13px 15px;box-sizing:border-box}
+#controls .finder81 input::placeholder{color:#afc8d3}
+#controls .finder81 button{display:block;width:100%;text-align:left;margin:6px 0;white-space:normal;overflow-wrap:anywhere}
+#controls :is(button,summary,select){min-height:44px}
+#controls :focus-visible,#controls .found81{outline:3px solid #79f1d2;outline-offset:3px}
+#controls :is(h2,h3,summary,label){scroll-margin-block:100px}

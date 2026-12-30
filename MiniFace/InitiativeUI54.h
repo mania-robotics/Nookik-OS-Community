@@ -5,6 +5,7 @@ namespace InitiativeUI54 {
 using RhythmUI::tr;
 Initiative54::State state;
 bool loaded=false;
+int preview83=0;
 int kind=0,remembered=-1;
 uint32_t shown=0,checked=0;
 bool load(){
@@ -70,7 +71,12 @@ void tick(uint32_t now,bool safe){
   }
  }
  int flags=state.flags;
- int gate=(flags&96)?flags|8:flags;
+ int ahead=0;
+ for(int i=0;i<5;i++){
+  const auto &r=plan31.slots[i];
+  ahead=Companion80::ahead83(ahead,i,r.minute-m,r.mode,r.pending||r.snooze||r.done>=day);
+ }
+ int gate=(flags&96)||ahead?flags|8:flags;
  int k=Initiative54::decide(gate,state.pace,state.limit,state.from,state.to,m,
   int(ts/60-state.last),next.count,(now-activity)/1000,LocalBehavior::emotion.energy,
   LocalBehavior::emotion.curiosity,Duo::history47.favourite(),remembered>=0,state.penalty,1);
@@ -87,7 +93,10 @@ void tick(uint32_t now,bool safe){
  }
  auto &e=LocalBehavior::emotion;
  auto p=Personality63::values();
+ int slot83=k;
  k=Companion80::choose80(k,flags,e.joy,e.energy,e.curiosity,e.sociability,level,Duo::history47.favourite(),ritual,remembered>=0,lesson,practice,p[0],p[1],p[2],p[3],p[5],state.penalty,next.count);
+ k=Companion80::smart83(slot83,k,ahead,flags,e.energy,e.joy,e.curiosity,p[3],state.penalty,lesson,practice,ritual,m);
+ preview83=ahead/10;
  if(!k)return;
  next.count++;next.last=ts/60;
  if(!save(next))return;
@@ -106,7 +115,10 @@ void draw(uint32_t now){
  const char* memories[]={tr("Unser Spiel: Dein Zug","Our game: Your turn"),tr("Unser Teamquiz","Our team quiz"),tr("Unsere Grußkarte","Our card"),tr("Du hast mich gestreichelt","You stroked me"),tr("Du hast mich gekitzelt","You tickled me"),tr("Du hast mich gefüttert","You fed me")};
  const char* games[]={tr("Dein Zug?","Your turn?"),tr("Teamquiz?","Team quiz?"),tr("Eine Grußkarte?","Make a card?")};
  const char* messages[]={tr("Eine Lernaufgabe?","A daily lesson?"),tr("Wie war dein Tag?","How was your day?"),tr("Das freut mich!","Glad to hear it!"),tr("Ich bin für dich da.","I am here for you.")};
- label(kind>=6?messages[kind-6]:kind==1?tr("Schön, dich zu sehen!","Good to see you!"):kind==2?memories[remembered]:games[kind-3],233,y+9,20,bg,336);
+ if(kind>=10){
+  const char* names[]={tr("Trinken","Drink"),tr("Pause","Break"),"Quiz",tr("Anruf","Call"),tr("Termin","Appointment")};
+  label(String(names[kind-10])+" in "+String(preview83)+" min",233,y+9,20,bg,336);
+ }else label(kind>=6?messages[kind-6]:kind==1?tr("Schön, dich zu sehen!","Good to see you!"):kind==2?memories[remembered]:games[kind-3],233,y+9,20,bg,336);
  if(kind==7){
   const char* choices[]={tr("Gut","Good"),tr("Schwer","Hard"),tr("Später","Later")};
   for(int i=0;i<3;i++){int x=140+93*i;panel.fillRoundRect(x-43,351,86,48,20,white);label(choices[i],x,375,18,bg,80);}

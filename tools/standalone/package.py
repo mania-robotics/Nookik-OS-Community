@@ -53,14 +53,27 @@ for file, expected in json.loads(Path("tools.json").read_text()).items():
                 if src.read("VERSION").strip() != b"4.4.4":
                     raise ValueError("Unexpected OS source version")
                 for local in Path(".").iterdir():
-                    if local.is_file() and local.suffix in {".go", ".mod", ".sum", ".html", ".js", ".css", ".py", ".json", ".txt"}:
+                    if local.is_file() and local.suffix in {
+                        ".go",
+                        ".mod",
+                        ".sum",
+                        ".html",
+                        ".js",
+                        ".css",
+                        ".py",
+                        ".json",
+                        ".txt",
+                    }:
                         if local.read_bytes() != src.read("tools/standalone/" + local.name):
                             raise ValueError("Source mismatch: " + local.name)
                 for notice in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
                     (base / notice).write_bytes(src.read(notice))
                 src.getinfo("MiniFace/MiniFace.ino")
             sdist = cache / "esptool-5.3.1.tar.gz"
-            if hashlib.sha256(sdist.read_bytes()).hexdigest() != "125781f36e6a2d08c484524a45f340694675368b5eeead9d0cb21b2034a91d98":
+            if (
+                hashlib.sha256(sdist.read_bytes()).hexdigest()
+                != "125781f36e6a2d08c484524a45f340694675368b5eeead9d0cb21b2034a91d98"
+            ):
                 raise ValueError("Incorrect esptool source digest")
             for item in (source, sdist):
                 (base / item.name).write_bytes(item.read_bytes())
@@ -118,11 +131,16 @@ for file, expected in json.loads(Path("tools.json").read_text()).items():
             if arch == "arm64" and os.uname().machine == "arm64":
                 run(exe, "--check")
         (base / "START.txt").write_text(
-            "Nookik " + edition + " · Installer 1.1.4 · Mini M02 · Firmware 4.4.4\n" + Path("START.txt").read_text()
+            "Nookik "
+            + edition
+            + " · Installer 1.1.4 · Mini M02 · Firmware 4.4.4\n"
+            + Path("START.txt").read_text()
         )
         if edition == "OS":
             with (base / "START.txt").open("a", encoding="utf-8") as notice:
-                notice.write("\nNookik OS · MPL 2.0 · Lizenz in LICENSE. Quellcode und Bauanleitung in Nookik-OS-source.zip unter docs/STANDALONE.md. esptool-Quellen in esptool-5.3.1.tar.gz. Nur interne Prüfung. Keine externe Binärfreigabe.\n")
+                notice.write(
+                    "\nNookik OS · MPL 2.0 · Lizenz in LICENSE. Quellcode und Bauanleitung in Nookik-OS-source.zip unter docs/STANDALONE.md. esptool-Quellen in esptool-5.3.1.tar.gz. Nur interne Prüfung. Keine externe Binärfreigabe.\n"
+                )
         (base / "LICENSES.txt").write_text(
             "\n\n".join(p.parent.name + "\n" + p.read_text() for p in licenses)
             + "\n\nEspressif esptool 5.3.1 · "

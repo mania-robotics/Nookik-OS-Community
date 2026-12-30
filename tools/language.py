@@ -71,15 +71,21 @@ def local_page(html):
 ui = out / "WebUI.h"
 data = ui.read_text().split("webUI[]={")[1].split("}")[0]
 html = gzip.decompress(bytes(map(int, re.findall(r"\d+", data)))).decode()
-prefix44=ui.read_text().split("const unsigned char webUI[]=")[0]
+prefix44 = ui.read_text().split("const unsigned char webUI[]=")[0]
 assert "webUI[]=" not in prefix44
 de, dehash = page(html, False)
 en, enhash = page(local_page(html), True)
 with ui.open("w") as f:
     f.write(prefix44)
-    for name, text, digest in [("webUI",de,dehash),("webEN",en,enhash)]:
-        f.write("const unsigned char "+name+"[]={"+",".join(map(str,gzip.compress(text.encode(),mtime=0)))+"};\n")
-        f.write('constexpr char '+name+'Hash[]="'+digest+'";\n')
+    for name, text, digest in [("webUI", de, dehash), ("webEN", en, enhash)]:
+        f.write(
+            "const unsigned char "
+            + name
+            + "[]={"
+            + ",".join(map(str, gzip.compress(text.encode(), mtime=0)))
+            + "};\n"
+        )
+        f.write("constexpr char " + name + 'Hash[]="' + digest + '";\n')
 if len(sys.argv) > 2:
     raise SystemExit(0)
 

@@ -6,6 +6,8 @@
 #include <vector>
 #include <iostream>
 #include <string>
+using String=std::string;
+bool englishVoice=false;
 bool storageOK=true;
 struct Storage {
  std::vector<unsigned char> data;

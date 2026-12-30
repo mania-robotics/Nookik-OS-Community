@@ -5,7 +5,7 @@
 int main(){
  using namespace Initiative54;
  State s;assert(s.valid()&&!(s.flags&1));
- s.flags=32;assert(!s.valid());
+ for(int flags=0;flags<256;flags++){s.flags=flags;assert(s.valid()==(flags<128));}
  int last=-1000,penalty=0;
  for(int day=0;day<42;day++){
   int count=0;

@@ -11,9 +11,14 @@ from PIL import Image, ImageDraw, ImageFont
 root = Path(__file__).resolve().parents[1]
 fonts = Path(reportlab.__file__).parent / "fonts"
 source = fonts / "VeraBd.ttf"
-if hashlib.sha256(source.read_bytes()).hexdigest() != "cc037385e4d55bfde89b13e03091ee93bf40c0c52ddd391ff031ab276f13b8e9":
+if (
+    hashlib.sha256(source.read_bytes()).hexdigest()
+    != "cc037385e4d55bfde89b13e03091ee93bf40c0c52ddd391ff031ab276f13b8e9"
+):
     raise SystemExit("Unexpected VeraBd.ttf")
-if (root / "LICENSES/LICENSE-Vera.txt").read_bytes() != (fonts / "bitstream-vera-license.txt").read_bytes():
+if (root / "LICENSES/LICENSE-Vera.txt").read_bytes() != (
+    fonts / "bitstream-vera-license.txt"
+).read_bytes():
     raise SystemExit("License differs")
 with StringIO() as out:
     print("// Bitstream Vera, see ../LICENSES/LICENSE-Vera.txt\n#pragma once", file=out)

@@ -28,7 +28,7 @@
   pages.push(groups[i].map(x=>$(x)).filter(Boolean))
  }
  host.insertBefore($('#lifePanel'),$('#learn13'))
- $('#caption').textContent='Companion Intelligence · 8.0'
+ $('#caption').textContent='Companion Intelligence · 8.3.0'
  const play=el('button',$('#lifePanel'),t('Mimik ansehen · 14 s','Preview motion · 14 s'),'cta')
  const hint=el('p',$('#lifePanel'))
  hint.setAttribute('role','status')
@@ -60,6 +60,78 @@
   if(k===4){show(1,true);diaryPanel61.scrollIntoView({block:'center'});return}
   const response=await send('rotation:launch61'+k)
   status.textContent=response?.opened?t('Weiter auf dem Mini','Continue on Mini'):t('Bitte Menü schließen und Schlafzeit prüfen.','Close the menu and check night hours.')
+ }
+ const diag=card(4,t('Health Monitor · 8.3.0','Health Monitor · 8.3.0'),t('Lokale Messwerte seit dem Start. Die letzte Phase ist ein Hinweis auf den Zeitpunkt, keine Fehlerursache.','Local readings since startup. The last phase indicates timing only.'))
+ const badge82=el('strong',diag,t('Noch keine Messung','Awaiting data'))
+ badge82.style.cssText='display:block;margin:12px 0;font-size:18px'
+ const progress82=el('progress',diag)
+ progress82.max=259200;progress82.value=0;progress82.style.width='100%'
+ progress82.setAttribute('aria-label',t('72-Stunden-Test','72-hour test'))
+ const test82=el('p',diag)
+ const live82=el('button',diag,t('Live starten','Start live'))
+ const save82=el('button',diag,t('Bericht speichern','Save report'))
+ live82.type=save82.type='button';save82.disabled=true
+ let timer82=null,snapshot82=null
+ function stop82(){
+  clearInterval(timer82);timer82=null;live82.textContent=t('Live starten','Start live')
+ }
+ live82.onclick=()=>{
+  if(timer82){stop82();return}
+  live82.textContent=t('Live stoppen · 10 s','Stop live · 10 s')
+  timer82=setInterval(()=>{if(!document.hidden&&!refresh.disabled)refresh.click()},10000)
+  refresh.click()
+ }
+ save82.onclick=()=>{
+  if(!snapshot82)return
+  const link=document.createElement('a')
+  link.download='Nookik-Health-8.2.json'
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot82,null,2)],{type:'application/json'}))
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ }
+ const refresh=el('button',diag,t('Messwerte abrufen','Read diagnostics'))
+ refresh.type='button'
+ const result=el('div',diag)
+ result.setAttribute('role','status')
+ refresh.onclick=async()=>{
+  refresh.disabled=true
+  try{
+   const {diag802:a,health82:h}=await exchange62('rotation:diag802')
+   if(!Array.isArray(h)||h.length!==9||!h.every(Number.isSafeInteger))throw Error()
+   if(!Array.isArray(a)||a.length!==21||!a.every(Number.isSafeInteger))throw Error()
+   result.replaceChildren()
+   const metric=(name,value)=>el('p',result,name+' · '+value)
+   const kb=n=>Math.floor(n/1024)+' KiB'
+   const phases=t(['unbekannt','Start','Speicher','Touch und Audio','Netz und Uhr','Menü','Lokale App','Erweiterungen','Anzeige und Verhalten'],['unknown','Startup','Storage','Touch and audio','Network and clock','Menu','Local app','Extensions','Display and behavior'])
+   metric(t('Laufzeit','Uptime'),Math.floor(a[0]/3600)+' h '+Math.floor(a[0]%3600/60)+' min '+a[0]%60+' s')
+   metric(t('Startgrund / Starts seit RTC-Reset','Reset reason / boots since RTC reset'),a[1]+(a[1]===4?' (Panic)':'')+' / '+a[2])
+   metric(t('Vorherige Phase','Previous phase'),phases[a[3]]+' · ≈ '+a[4]+' s')
+   metric(t('RAM frei / Start / Minimum','RAM free / start / low'),[a[6],a[5],a[7]].map(kb).join(' / '))
+   metric(t('Größter Block / Tiefstwert','Largest block / sampled low'),kb(a[8])+' / '+kb(a[9]))
+   metric('PSRAM',kb(a[10]))
+   metric(t('Touchfehler · Lesen / Kurzlesung / Quittung','Touch errors · read / short / ACK'),a.slice(11,14).join(' / '))
+   metric(t('Fehler in Folge / Touch-Resets / Startwiederholungen','Streak / touch resets / boot retries'),[a[14],a[15],a[20]].join(' / '))
+   metric(t('WLAN-Abbrüche','Wi-Fi drops'),a[16])
+   metric('mDNS', (a[17]?t('angemeldet','registered'):t('inaktiv','inactive'))+' · '+a[18]+t(' Fehlversuche',' failures'))
+   metric(t('Längste Schleifenpause','Longest loop interval'),a[19]+' ms')
+   const [elapsed,flags,verdict,lowPS,windows,count,reason,stage,seconds]=h
+   const critical=a[6]<24576||a[8]<8192||a[14]>=3
+   const warning=flags||a[14]||[4,5,6,7,9].includes(a[1])
+   badge82.textContent=critical?t('🔴 Eingriff nötig','🔴 Action needed'):warning?t('🟠 Auffällig','🟠 Review'):t('🟢 Stabil','🟢 Stable')
+   progress82.value=elapsed
+   test82.textContent='72 h · '+(verdict===1?t('ohne Auffälligkeit','no warnings'):verdict===2?t('mit Hinweisen','review warnings'):Math.floor(elapsed/3600)+' h '+Math.floor(elapsed%3600/60)+' min')+t(' seit Start',' since boot')
+   metric(t('5-Minuten-Fenster','5-minute windows'),windows)
+   metric(t('PSRAM Minimum','PSRAM low'),kb(lowPS))
+   if(flags&1)metric('RAM',t('Reserve war knapp','Low reserve recorded'))
+   if(flags&6)metric(flags&2?(flags&4?'RAM + PSRAM':'RAM'):'PSRAM',t('Freier Speicher sank mehrfach. Mögliches Leck prüfen.','Repeated decline. Check for possible leak.'))
+   if(flags&16)metric(t('Messlücke','Sampling gap'),'> 60 s')
+   if(critical)metric(t('Prüfen','Check'),a[14]>=3?'Touch':'RAM')
+   const resetName=n=>n===4?t('Programmabsturz','Panic'):n===9?t('Spannungseinbruch','Brownout'):[5,6,7].includes(n)?t('Zeitüberschreitung','Watchdog'):String(n)
+   metric(t('Fehlerstarts seit RTC-Reset','Fault boots since RTC reset'),count)
+   if(count)metric(t('Letzter Fehler','Last fault'),resetName(reason)+' · '+phases[stage]+' · '+seconds+' s')
+   snapshot82={version:'8.3.0',source:'M02',uptimeSeconds:a[0],freeBytes:a[6],minFreeBytes:a[7],largestBlock:a[8],psramFreeBytes:a[10],lowPS,windows,elapsedSeconds:elapsed,flags,verdict,faults:count,lastFault:{reason,stage,seconds},touchResets:a[15],wifiDrops:a[16],maxLoopMs:a[19]}
+   save82.disabled=false
+  }catch{stop82();save82.disabled=true;badge82.textContent=t('⚪ Keine aktuellen Daten','⚪ No current data');result.textContent=t('Abruf fehlgeschlagen. Verbindung und Kopplung prüfen.','Read failed. Check connection and pairing.')}
+  finally{refresh.disabled=false}
  }
  const panel61=card(4,t('Nutzerprofil','User profile'))
  const reload61=profiles61(panel61,t,async data=>{
@@ -280,7 +352,45 @@
  const initiative=controls54(t,card(1,t('Eigeninitiative','Initiative')),async data=>(await send('rotation:init54'+(data?data.join('/'):'')))?.init54)
  const diaryPanel61=card(1,t('Erinnerungen','Memories'))
  const diary=diary53(t,diaryPanel61,async cmd=>(await send('rotation:diary'+cmd))?.diary)
+ const finder81=el('div',null,'','finder81')
+ const query81=el('input',finder81)
+ query81.type='search'
+ query81.placeholder=t('Einstellung suchen','Find a setting')
+ query81.setAttribute('aria-label',query81.placeholder)
+ const matches81=el('div',finder81)
+ matches81.setAttribute('aria-live','polite')
+ title.after(finder81)
+ const normalize81=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
+ function clear81(){query81.value='';matches81.replaceChildren()}
+ query81.onkeydown=e=>{
+  if(e.key==='Escape')clear81()
+  if(e.key==='Enter'){e.preventDefault();matches81.querySelector('button')?.click()}
+ }
+ query81.oninput=()=>{
+  matches81.replaceChildren()
+  const term=normalize81(query81.value)
+  if(!term)return
+  const hits=new Set()
+  pages.forEach((nodes,i)=>nodes.forEach(n=>{
+   if(n.hidden||hits.has(n)||hits.size>=8)return
+   const labels=[...n.querySelectorAll('h2,h3,summary,label,legend,strong')].filter(x=>!x.closest('[hidden]'))
+   const hit=labels.find(x=>normalize81(x.textContent).includes(term))
+   if(!hit)return
+   hits.add(n)
+   const b=el('button',matches81,names[i]+' › '+hit.textContent.trim().slice(0,56))
+   b.type='button'
+   b.onclick=()=>{
+    show(i,true)
+    for(let p=hit;p&&p!==host;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true
+    hit.tabIndex=-1;hit.focus({preventScroll:true});hit.scrollIntoView({block:'center'})
+    hit.classList.add('found81');setTimeout(()=>hit.classList.remove('found81'),2400)
+   }
+  }))
+  if(!hits.size)el('p',matches81,t('Keine passende Einstellung.','No matching setting.'))
+ }
  function show(i,read){
+  clear81()
+  if(i!==4)stop82()
   current=i;title.textContent=heads[i];status.textContent=''
   pages.forEach((nodes,n)=>{
    nodes.forEach(x=>x.classList.toggle('off52',n!==i))

@@ -74,9 +74,12 @@ with tempfile.TemporaryDirectory() as voice_tmp:
         subprocess.run([sys.executable, str(root / "tools/community.py"), voice], check=True)
     if not os.getenv("NOOKIK_VOICE"):
         import json
-        expected=json.loads((root/"tools/voice45.json").read_text())
-        actual={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(voice).glob("*.wav")}
-        if actual!=expected or len(actual)!=34:
+
+        expected = json.loads((root / "tools/voice45.json").read_text())
+        actual = {
+            p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(voice).glob("*.wav")
+        }
+        if actual != expected or len(actual) != 34:
             raise ValueError("Community voice manifest mismatch")
     subprocess.run(
         [sys.executable, str(root / "tools/voice.py"), voice, str(out)]
