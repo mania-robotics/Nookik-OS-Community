@@ -28,7 +28,7 @@
   pages.push(groups[i].map(x=>$(x)).filter(Boolean))
  }
  host.insertBefore($('#lifePanel'),$('#learn13'))
- $('#caption').textContent='Companion Intelligence · 8.3.0'
+ $('#caption').textContent='Companion Intelligence · 8.9.0'
  const play=el('button',$('#lifePanel'),t('Mimik ansehen · 14 s','Preview motion · 14 s'),'cta')
  const hint=el('p',$('#lifePanel'))
  hint.setAttribute('role','status')
@@ -61,7 +61,127 @@
   const response=await send('rotation:launch61'+k)
   status.textContent=response?.opened?t('Weiter auf dem Mini','Continue on Mini'):t('Bitte Menü schließen und Schlafzeit prüfen.','Close the menu and check night hours.')
  }
- const diag=card(4,t('Health Monitor · 8.3.0','Health Monitor · 8.3.0'),t('Lokale Messwerte seit dem Start. Die letzte Phase ist ein Hinweis auf den Zeitpunkt, keine Fehlerursache.','Local readings since startup. The last phase indicates timing only.'))
+ const box85=card(4,'Hey Nookik · Beta',t('Am Mini auf dem Startbildschirm jede gewünschte Phrase einzeln anlernen. Erst nach „Jetzt sprechen“ reden. Pro Satz bis zu drei Aufnahmen. Das Gerät speichert Klangmuster dauerhaft bis zum Löschen, keine Tondateien. Danach Zuhören starten, „Hey Nookik“ sagen, kurz pausieren und innerhalb von 6 Sekunden einen Befehl sprechen.','Teach each German phrase on the Mini home screen after the prompt. Up to three samples per phrase. Patterns persist until erased. No audio files. Start listening, say Hey Nookik, pause and speak within 6 seconds.'))
+ const phrases85=['Hey Nookik','Wie spät ist es?','Starte das Quiz','Zeig mir die Nachrichten','Wie geht es dir?','Geh schlafen','Wach auf','Sei leiser','Sei lauter']
+ const status85=el('p',box85,t('Mikrofon aus','Microphone off'));status85.setAttribute('role','status')
+ let gen85=0,live85=false
+ function button85(label,op){const b=el('button',box85,label);b.type='button';b.onclick=()=>send85(op,++gen85);return b}
+ phrases85.push('Pomodoro','Würfel','Social Quiz',t('Eigener Skill','Custom skill'),'Magic Ball','Münzwurf','Memory','Reaktion','Glücksrad')
+ const progress89=el('p',box85)
+ el('p',box85,t('Pro Aktion bis zu drei eigene Formulierungen einsprechen, z. B. „Uhrzeit“ und „Wie spät ist es?“. Der Aktivierungssatz bleibt Hey Nookik.','Teach up to three spoken alternatives per action. Keep the wake phrase Hey Nookik.'))
+ const say89=el('input',box85);say89.type='checkbox'
+ const sayLabel89=el('label',box85,t(' Gesprochenes Okay · außer beim Einschlafen',' Spoken OK · except when falling asleep'));sayLabel89.prepend(say89)
+ say89.onchange=()=>send85(say89.checked?'say1':'say0',++gen85)
+ const keys85=phrases85.map((v,i)=>{
+  const row=el('div',box85),b=button85(v,String(i)),del=button85('×','drop'+i)
+  del.setAttribute('aria-label',t('Löschen ','Delete ')+v)
+  row.append(b,del);row.hidden=i>=9;return b
+ })
+ const label86=el('label',box85,t('Empfindlichkeit ','Sensitivity '))
+ const sense86=el('select',label86)
+ t(['Niedrig','Normal','Hoch'],['Low','Normal','High']).forEach((v,i)=>{el('option',sense86,v).value=i})
+ sense86.value='1';sense86.onchange=()=>send85('sense'+sense86.value,++gen85)
+ function refresh86(){if(!live85)send85('read',++gen85)}
+ button85(t('Zuhören · max. 5 min','Listen · max 5 min'),'listen')
+ button85(t('Stopp','Stop'),'stop')
+ button85(t('Muster löschen','Erase patterns'),'erase')
+ const feedback88=el('div',box85);feedback88.hidden=true
+ const ask88=el('strong',feedback88),note88=el('p',box85)
+ note88.setAttribute('role','status')
+ let token88=0,hide88
+ const yes88=button85(t('Richtig','Correct'),'yes'),no88=button85(t('Falsch','Incorrect'),'bad')
+ feedback88.append(yes88,no88)
+ const fix89=el('select',feedback88);fix89.setAttribute('aria-label',t('Gemeint war','I meant'))
+ const fixButton89=el('button',feedback88,t('Korrigieren','Correct target'));fixButton89.type='button'
+ fixButton89.onclick=()=>{if(fix89.value)send85('fix'+token88+':'+fix89.value,++gen85)}
+ let query89=false
+ function vote88(op){
+  if(query89)op=op==='yes'?'go':'no'
+  feedback88.hidden=true
+  send85(op+token88,++gen85)
+ }
+ yes88.onclick=()=>vote88('yes');no88.onclick=()=>vote88('bad')
+ const clear88=button85(t('Anpassungen zurücksetzen','Reset adaptations'),'clear88')
+ el('p',box85,t('Richtig macht den Befehl etwas toleranter, Falsch macht ihn strenger. Deine Aufnahmen bleiben erhalten.','Correct slightly increases tolerance. Incorrect makes matching stricter. Samples are retained.'))
+ const quality87=el('p',box85),summary87=el('p',box85)
+ quality87.setAttribute('role','status')
+ const reset87=button85(t('Statistik zurücksetzen','Reset statistics'),'reset87')
+ function stop85(){if(live85)send85('stop',++gen85)}
+ async function send85(op,g){
+  if(g!==gen85)return
+  if(!/^(yes|bad|fix)/.test(op)&&!op.startsWith("drop")&&!['stop','erase','read'].includes(op)&&live85)return send85('read',g)
+  live85=true
+  try{
+   const [mask,on,id,armed,ready,counts,sense,noise,threshold,quality,wakes,commands,rejected,expired,pending,nonce,installed,extra,query,spoken]=(await exchange62('vc85:'+op)).vc85
+   if(g!==gen85)return
+   live85=!!on
+   reset87.disabled=clear88.disabled=!!on
+   query89=!!query
+   say89.checked=!!spoken;say89.disabled=!!on
+   yes88.textContent=query?t('Starten','Start'):t('Richtig','Correct')
+   no88.textContent=query?t('Nein','No'):t('Falsch','Incorrect')
+   fix89.hidden=fixButton89.hidden=!!query
+   feedback88.hidden=!pending
+   if(pending){
+    ask88.textContent=(query?t('Meinst du ','Did you mean '):t('Richtig erkannt? ','Recognized correctly? '))+phrases85[pending]+' '
+    if(nonce!==token88){
+     fix89.replaceChildren();el('option',fix89,t('Gemeint war …','I meant …')).value=''
+     phrases85.forEach((v,i)=>{if(i&&i!==pending&&(i<9||(installed&(1<<(i-9)))))el('option',fix89,v).value=i})
+     token88=nonce;clearTimeout(hide88);note88.textContent=''
+     hide88=setTimeout(()=>{feedback88.hidden=true},30000)
+    }
+   }
+   if(/^(yes|bad|fix)/.test(op))note88.textContent=t('Danke, Rückmeldung gespeichert.','Thanks, feedback saved.')
+   else if(op==='clear88')note88.textContent=t('Anpassungen zurückgesetzt.','Adaptations reset.')
+   else if(op!=='read')note88.textContent=''
+   const grades=t(['','Gut','Brauchbar','Zu kurz · länger sprechen','Zu lang · kürzer sprechen','Übersteuert · Abstand erhöhen','Zu leise · näher sprechen'],['','Good','Usable','Too short · speak longer','Too long · shorten','Clipping · move away','Too quiet · move closer'])
+   quality87.textContent=(ready?t('Umgebungspegel ','Noise level ')+noise+t(' · Schwelle ',' · Threshold ')+threshold:'')+(quality?t(' · Aufnahme · ',' · Sample · ')+grades[quality]:'')
+   summary87.textContent=t('Seit Neustart oder Reset · Aktivierungen ','Since boot or reset · Wakes ')+wakes+t(' · Befehle erkannt ',' · Commands recognized ')+commands+t(' · Verworfen ',' · Rejected ')+rejected+t(' · Zeitfenster abgelaufen ',' · Expired ')+expired
+   sense86.value=String(sense);sense86.disabled=!!on
+   let trained89=0,total89=0,examples89=0
+   keys85.forEach((b,i)=>{
+    const present=i<9||!!(installed&(1<<(i-9)))
+    b.parentElement.hidden=!present
+    const n=((i<9?counts:extra)>>(2*(i%9)))&3
+    if(present){total89++;examples89+=n;if(n)trained89++}
+    b.disabled=!!on||n>=3;b.textContent=phrases85[i]+' · '+n+'/3'})
+   progress89.textContent=trained89+' / '+total89+t(' angelernt · ',' trained · ')+examples89+t(' Beispiele',' samples')
+   status85.textContent=on?(!ready?t('Kalibriere · kurz still bleiben…','Quiet please…'):armed?t('Befehl sagen','Say command'):t('Jetzt sprechen','Speak now')):id===-5?t('Nicht gespeichert · erneut versuchen','Not saved · retry'):id===-4?t('Speicher voll oder Schreibfehler','Storage full or write failed'):id===-2?t('Gelernt · Mikrofon aus','Learned · Mic off'):id>0?phrases85[id]+' ✓':t('Mikrofon aus','Mic off')
+   if(on)setTimeout(()=>send85('read',g),500)
+  }catch{if(g===gen85){live85=false;status85.textContent=t('Startbildschirm, Verbindung und Lernmuster prüfen.','Check home screen, connection and patterns.')}}
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop85()})
+ window.addEventListener('pagehide',stop85)
+ const voice84=card(4,t('Mikrofon testen','Microphone test'),t('20 Sekunden · Zuerst 2 Sekunden ruhig bleiben, dann sprechen. Keine Speicherung. Wiedergabe beendet den Test.','20 seconds · Stay quiet for two seconds, then speak. No storage. Playback ends the test.'))
+ const meter84=el('progress',voice84);meter84.max=100;meter84.value=0;meter84.style.width='100%';meter84.setAttribute('aria-label',t('Pegel','Level'))
+ const status84=el('p',voice84,t('Mikrofon aus','Microphone off'))
+ const toggle84=el('button',voice84,t('Test starten','Start test'));toggle84.type='button'
+ let session84=0,active84=false
+ function close84(){
+  if(!active84)return
+  ++session84;active84=false;meter84.value=0
+  toggle84.textContent=t('Test starten','Start test')
+  const id=session84
+  status84.textContent=t('Stoppe …','Stopping…')
+  exchange62('mic84:stop').then(r=>{if(id===session84)status84.textContent=r.mic84?.[5]===0?t('Mikrofon aus','Microphone off'):t('Stopp prüfen','Check stop')}).catch(()=>{if(id===session84)status84.textContent=t('Keine Bestätigung. Zeitlimit 20 s.','No confirmation. 20 s limit.')})
+ }
+ async function poll84(cmd,id){
+  try{
+   const [on,level,floor,peak,voice,err,ready]=(await exchange62('mic84:'+cmd)).mic84
+   if(session84!==id)return
+   if(!on){
+    active84=false;meter84.value=0;toggle84.textContent=t('Test starten','Start test')
+    status84.textContent=t(['Mikrofon aus','Eingang nicht verfügbar','Audio belegt oder Ruhezeit','Kein Audiosignal','Abschaltung prüfen'],['Microphone off','Input unavailable','Audio busy or quiet time','No audio data','Check shutdown'])[err];return
+   }
+   meter84.value=Math.min(100,Math.sqrt(level/32768)*150)
+   status84.textContent=(ready?(voice?t('Mögliche Sprache','Possible speech'):t('Umgebung','Background')):t('Kalibriere …','Calibrating…'))+' · '+level+' / '+floor+' · Peak '+peak
+   setTimeout(()=>{if(session84===id)poll84('read',id)},500)
+  }catch{if(session84===id)close84()}
+ }
+ toggle84.onclick=()=>{if(active84)return close84();active84=true;toggle84.textContent=t('Mikrofon stoppen','Stop microphone');poll84('start',++session84)}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)close84()})
+ window.addEventListener('pagehide',close84)
+ const diag=card(4,t('Health Monitor · 8.9.0','Health Monitor · 8.9.0'),t('Lokale Messwerte seit dem Start. Die letzte Phase ist ein Hinweis auf den Zeitpunkt, keine Fehlerursache.','Local readings since startup. The last phase indicates timing only.'))
  const badge82=el('strong',diag,t('Noch keine Messung','Awaiting data'))
  badge82.style.cssText='display:block;margin:12px 0;font-size:18px'
  const progress82=el('progress',diag)
@@ -128,7 +248,7 @@
    const resetName=n=>n===4?t('Programmabsturz','Panic'):n===9?t('Spannungseinbruch','Brownout'):[5,6,7].includes(n)?t('Zeitüberschreitung','Watchdog'):String(n)
    metric(t('Fehlerstarts seit RTC-Reset','Fault boots since RTC reset'),count)
    if(count)metric(t('Letzter Fehler','Last fault'),resetName(reason)+' · '+phases[stage]+' · '+seconds+' s')
-   snapshot82={version:'8.3.0',source:'M02',uptimeSeconds:a[0],freeBytes:a[6],minFreeBytes:a[7],largestBlock:a[8],psramFreeBytes:a[10],lowPS,windows,elapsedSeconds:elapsed,flags,verdict,faults:count,lastFault:{reason,stage,seconds},touchResets:a[15],wifiDrops:a[16],maxLoopMs:a[19]}
+   snapshot82={version:'8.9.0',source:'M02',uptimeSeconds:a[0],freeBytes:a[6],minFreeBytes:a[7],largestBlock:a[8],psramFreeBytes:a[10],lowPS,windows,elapsedSeconds:elapsed,flags,verdict,faults:count,lastFault:{reason,stage,seconds},touchResets:a[15],wifiDrops:a[16],maxLoopMs:a[19]}
    save82.disabled=false
   }catch{stop82();save82.disabled=true;badge82.textContent=t('⚪ Keine aktuellen Daten','⚪ No current data');result.textContent=t('Abruf fehlgeschlagen. Verbindung und Kopplung prüfen.','Read failed. Check connection and pairing.')}
   finally{refresh.disabled=false}
@@ -390,7 +510,7 @@
  }
  function show(i,read){
   clear81()
-  if(i!==4)stop82()
+  if(i!==4){stop82();close84();stop85()}else refresh86()
   current=i;title.textContent=heads[i];status.textContent=''
   pages.forEach((nodes,n)=>{
    nodes.forEach(x=>x.classList.toggle('off52',n!==i))

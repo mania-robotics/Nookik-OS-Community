@@ -94,6 +94,56 @@ int run(const Request& q,char* out){
   }
   if(!strncmp(c,"robot1:",7))return request64(c+7,q.auth,out);
   if(!token[0]||strlen(q.auth)!=32||memcmp(token,q.auth,32))return 401;
+  if(!strncmp(c,"vc85:",5)){
+    using namespace Control85;
+    const char* op=c+5;
+    if(!load86())return 409;
+    auto index89=[](const char* s)->int{
+      if(*s<'0'||*s>'9')return -2;
+      if(!s[1])return s[0]-'0';
+      return s[0]=='1'&&s[1]>='0'&&s[1]<='7'&&!s[2]?10+s[1]-'0':-2;
+    };
+    if(!strcmp(op,"say0")||!strcmp(op,"say1")){
+      if(Mic84::on||!prefs.putUChar("say89",op[3]-'0'))return 409;
+      speak89=op[3]=='1';
+    }else if(!strncmp(op,"fix",3)){
+      char prefix[24];snprintf(prefix,sizeof prefix,"fix%u:",pending88.token);
+      if(strncmp(op,prefix,strlen(prefix))||correction89(pending88.token,index89(op+strlen(prefix)))!=200)return 409;
+    }else if(!strncmp(op,"go",2)||!strncmp(op,"no",2)){
+      char expected[16];snprintf(expected,sizeof expected,"%u",pending88.token);
+      if(!ask89||Mic84::on||strcmp(op+2,expected)||!pending88.accepts(pending88.token,millis()))return 409;
+      int choice=pending88.id;pending88.id=0;ask89=false;result=-1;
+      if(op[0]=='g'&&!Mic84::busy()){result=choice;Control85::run(choice);}
+    }else if(!strcmp(op,"clear88")){
+      if(Mic84::on||!persist88({}))return 409;
+      pending88.id=0;result=-1;
+    }else if(!strncmp(op,"yes",3)||!strncmp(op,"bad",3)){
+      char expected[16];snprintf(expected,sizeof expected,"%u",pending88.token);
+      if(strcmp(op+3,expected)||!rate88(pending88.token,op[0]=='y'))return 409;
+      if(Control85::active)ping=millis();
+    }else if(!strcmp(op,"reset87")){
+      if(Mic84::on)return 409;
+      stats87={};cal87={};result=-1;
+    }else if(!strncmp(op,"sense",5)&&strlen(op)==6&&op[5]>='0'&&op[5]<='2'){
+      if(Mic84::on||!prefs.putUChar("sense86",op[5]-'0'))return 409;
+      engine->sensitivity=op[5]-'0';result=-1;
+    }else if(!strcmp(op,"stop")||!strcmp(op,"erase")||(!strncmp(op,"drop",4)&&index89(op+4)>=0)){
+      Mic84::stop();result=-1;
+      if(strcmp(op,"stop")&&!erase86(op[0]=='d'?index89(op+4):-1))return 409;
+    }else if(!strcmp(op,"read"))ping=millis();
+    else {
+      int id=!strcmp(op,"listen")?-1:index89(op);
+      if(id==-2||(id>=9&&!(skills89()&(1u<<(id-9)))))return 400;
+      if(page||Mic84::on)return 409;
+      if(id>=0&&engine->ref[id].count>=3)return 409;
+      if(!engine||(id<0&&(!(engine->mask&1)||engine->mask<3)))return 409;
+      Mic84::start();if(!Mic84::on)return 409;
+      ask89=false;pending88.id=0;cal87={};engine->reset(id);Control85::active=true;ping=millis();result=-1;
+    }
+    const unsigned pendingId88=pending88.current(millis());
+    snprintf(out,400,"{\"vc85\":[%u,%u,%d,%u,%u,%u,%d,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u]}",engine?engine->mask:0,unsigned(Control85::active),Control85::result,unsigned(Control85::active&&engine->armed),unsigned(cal87.ready()),counts86(),engine?engine->sensitivity:1,cal87.noise,cal87.threshold,cal87.quality,stats87.wakes,stats87.commands,stats87.rejected,stats87.expired,pendingId88,pending88.token,skills89(),extra89(),unsigned(ask89&&pendingId88),unsigned(speak89));return 200;
+  }
+  if(!strncmp(c,"mic84:",6))return Mic84::request(c+6,out);
   if(!strncmp(c,"access64:",9))return owner64(c+9,out);
   if(!strcmp(c,"revoke44"))return revoke()?200:409;
   if(!strncmp(c,"pack:",5)){

@@ -6,7 +6,7 @@
     "component": {
       "type": "firmware",
       "name": "Nookik OS",
-      "version": "8.3.0-dev",
+      "version": "8.9.0-dev",
       "bom-ref": "nookik-os"
     }
   },
@@ -1065,7 +1065,26 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4604e0fb8b1ee2a85f5a43838e52e7b4b9dd56f6f890fa10489b57e5300ff0a2"
+          "content": "3c2895cfe18785e9567eb3ccdaf2a5a3b26c87c11912e462cc861bd2609a9c82"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/Control85.h",
+      "name": "MiniFace/Control85.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2a3ed74d04ca855eb2254e51075957bb7524e99c0ab5d2b0dae0b25a07b642fb"
         }
       ],
       "licenses": [
@@ -1356,6 +1375,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:MiniFace/Mic84.h",
+      "name": "MiniFace/Mic84.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d1f40b1fe12093f46b11e1d825fab5e760f597f6eda017bd0dd3ff376cd8e886"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:MiniFace/MiniDisplay.h",
       "name": "MiniFace/MiniDisplay.h",
       "description": "Repository file",
@@ -1381,7 +1419,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "44fc8ccf78b5b49c768d095187d1f78f3ecdd98cc0922b813e2fbabc9c37b742"
+          "content": "77aa196e18f70c0981e059c8555244b91f1acaaa48cc17a94f411f1006e408ba"
         }
       ],
       "licenses": [
@@ -1609,7 +1647,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "98ee610e87c10849555d1a8ea67f46a6bfe28c9f07617dcc213f2fab18d55763"
+          "content": "e7ca985507a6c69d8701839b23f3a7f6cee54752271406c3a96017bebdf4c390"
         }
       ],
       "licenses": [
@@ -2004,7 +2042,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "358a0953634ad39bf28773d9e37cc5f4659bbb2f47141b95dcd59141ce23570b"
+          "content": "20762493e14bd894d0dcddd2b51fd853a427549578984c81099c4f50abd3984c"
         }
       ]
     },
@@ -2150,6 +2188,25 @@
         {
           "alg": "SHA-256",
           "content": "312c8773f91c7c6aae2d35418fdb03bbe3bc8f22a9890b61e238c75337502498"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Calibration87.h",
+      "name": "core/Calibration87.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1d36576f350e2de529789389c12e266f13e76f79d5393844c93f484c362c9190"
         }
       ],
       "licenses": [
@@ -2409,6 +2466,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Feedback88.h",
+      "name": "core/Feedback88.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1ab5c4399dbc4b7cf98fc6a6133927c366f1655d416affe58dd3f79070d8bcb2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/Friends48.h",
       "name": "core/Friends48.h",
       "description": "Repository file",
@@ -2606,6 +2682,25 @@
         {
           "alg": "SHA-256",
           "content": "76dc6b39f6f70f1cf2dcb16f5fb639fc7f19c2a2ea84173737298f34d8144a83"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Okay89.h",
+      "name": "core/Okay89.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fe820caeb2f5c2f19785a670b716edf440352e7f29e6406b030af25589d40c45"
         }
       ],
       "licenses": [
@@ -2891,6 +2986,44 @@
         {
           "alg": "SHA-256",
           "content": "c41d43631a2146747699dc4b302302d556ecf93b19c554a36cdb2bb83827a7d0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Voice84.h",
+      "name": "core/Voice84.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "568ba4f6c4fb2cd3dfc7a8cee7b80d8adbcec6db655e87a92b22b6152ee4f58c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Voice85.h",
+      "name": "core/Voice85.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2a9f045e810daa849772a4b3f89a0c9ba6ef9749572b844d0e26fdeae3ffa830"
         }
       ],
       "licenses": [
@@ -3966,7 +4099,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "86cb18336e7436891155b99c25efce5a668d9959bb54ec3d8f883baa8bd35557"
+          "content": "1c7845ce998218f90d9959e3d61d67ed9060252c3236269154c7511e3cd196cd"
         }
       ],
       "licenses": [

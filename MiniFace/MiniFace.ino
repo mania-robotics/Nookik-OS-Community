@@ -44,10 +44,14 @@ std::atomic<bool> englishVoice{false};
 #include "EnvironmentM02.h"
 #include "AutonomyUI58.h"
 #include "Profiles61UI.h"
+#include "Control85.h"
+#define NK_CONTROL85
+#include "Mic84.h"
 #include "Companion.h"
 #include "ExtensionConfig.h"
 #include "RecoveryM02.h"
 
+#include "Okay89.h"
 void play(void *) {
   constexpr size_t frames = 320;
   uint16_t stereo[frames * 2];
@@ -76,6 +80,7 @@ void play(void *) {
 #else
     constexpr bool expressive=false;
 #endif
+    if(clip==89)total=8960;
     for (size_t offset = 0; offset < total; offset += frames) {
       size_t n = min(frames, total - offset);
       int v = volumePct.load()*gain54/100;
@@ -83,7 +88,7 @@ void play(void *) {
       if (stopVoice.load()) {target=0; stopped=true;}
       for (size_t i = 0; i < n; i++) {
         int g = gain + (target - gain) * int(i + 1) / int(n);
-        mono[i]=family?reinterpret_cast<const int16_t*>(Family33::buffer+8)[offset+i]:(clip||expressive)?samples[offset+i]:notice?decoder.next():int16_t(hello[offset+i]);
+        mono[i]=clip==89?Okay89::sample(offset+i):family?reinterpret_cast<const int16_t*>(Family33::buffer+8)[offset+i]:(clip||expressive)?samples[offset+i]:notice?decoder.next():int16_t(hello[offset+i]);
         stereo[2 * i] = stereo[2 * i + 1] = mono[i] * g / 10000;
       }
       gain = target;
@@ -114,10 +119,11 @@ void play(void *) {
   }
 }
 bool initVoice() {
-  sound.setPins(BCLKPIN, WSPIN, DIPIN, -1, MCLKPIN);
+  sound.setPins(BCLKPIN, WSPIN, DIPIN, DOPIN, MCLKPIN);
   if (!sound.begin(I2S_MODE_STD, 16000, I2S_DATA_BIT_WIDTH_16BIT,
                    I2S_SLOT_MODE_STEREO))
     return false;
+  Mic84::available=sound.rxChan() && i2s_channel_disable(sound.rxChan())==ESP_OK;
   auto codec = es8311_create(0, ES8311_ADDRRES_0);
   es8311_clock_config_t cfg = {};
   cfg.mclk_from_mclk_pin = true;
@@ -193,7 +199,7 @@ void setup() {
   ready = true;
 }
 void loop() {
-  if(Rescue804::safe){Rescue804::tick();return;}
+  if(Rescue804::safe){Mic84::stop();Rescue804::tick();return;}
   if (!ready) {
     delay(500);
     return;
@@ -297,6 +303,7 @@ void loop() {
   Diag802::rtc.stage=5;
   menuLoop(millis());
   Diag802::rtc.stage=6;
+  Mic84::tick();
   Companion::tick();
   Diag802::rtc.stage=7;
   Profiles61::capture();
@@ -352,13 +359,16 @@ void loop() {
     face.body.clear();simulatedArms59.stop();
   }
   bool demo51=face.mind.previewing(now)||face.body.showing(now);
-  bool sleep52=displayCycle.enabled&&(scheduled52||Living51::sleeping(now-UI::activity,12,life51,LocalBehavior::present,em51.energy));
+  if(Control85::nap&&(now-Control85::napAt>=1800000u||UI::activity!=Control85::napAt||page))Control85::nap=false;
+  if(Control85::showTime&&(now-Control85::clockAt>=15000u||page))Control85::showTime=false;
+  bool sleep52=Control85::nap||(!Control85::showTime&&displayCycle.enabled&&(scheduled52||Living51::sleeping(now-UI::activity,12,life51,LocalBehavior::present,em51.energy)));
   if(sleep52&&page==18&&UI::Play::automatic)UI::Play::close(false);
   if(demo51||sleep52){displayCycle.running=false;displayCycle.phase=0;displayCycle.clockPhase=false;}
   if(page||sleep52||demo51||scheduled52)UI::InitiativeUI54::kind=0;
   if(page||sleep52||demo51||scheduled52||speech.load()>=0||greetingPending||Net::ota||now-UI::activity<90000u)Life58::cancel();
   if(UI::InitiativeUI54::kind||Life58::active>=0)displayCycle.started=now;
   bool clockNow=!demo51&&!sleep52&&displayCycle.showClock(now,(!page||(page==34&&UI::News35::passive)||(page==18&&UI::Play::automatic)||(page==23&&MiniSkills::passive)) && speech.load()<0 && !greetingPending,ClockFace::enabled);
+  if(Control85::showTime&&!scheduled52){clockNow=true;displayCycle.running=false;}
   if(page==23&&MiniSkills::passive&&(!displayCycle.running||displayCycle.phase<5)){
     page=0;MiniSkills::passive=false;screen.fillScreen(0);
   }
@@ -392,6 +402,22 @@ void loop() {
   bool weatherNow=!page&&touchOK && !mood && !moment && displayCycle.weatherPhase();
   bool feelingsNow=!page&&touchOK && !mood && !moment && displayCycle.feelingsPhase();
   if(clockNow||weatherNow||feelingsNow||page){simulatedArms59.stop();face.body.clear();}
+  if(Control85::toast88){
+    if(now-Control85::pending88.at<1050u&&!Net::ota){
+      static unsigned drawn88=0;
+      if(drawn88!=Control85::pending88.token){
+        drawn88=Control85::pending88.token;
+        const char* de[]={"","Uhr","Quiz","Nachrichten","Gefühle","Gute Nacht","Ich bin wach","Leiser","Lauter"};
+        const char* en[]={"","Clock","Quiz","News","Feelings","Good night","I'm awake","Quieter","Louder"};
+        panel.setRotation(face.turns);panel.fillScreen(0);
+        UI::label("OK",233,180,28,UI::mint);
+        UI::label(Control85::toast88>=9?UI::Store20::name(Control85::toast88-9):(englishVoice?en:de)[Control85::toast88],233,245,30,UI::white,380);
+        panel.flush();
+      }
+      delay(1);return;
+    }
+    Control85::toast88=0;screen.fillScreen(0);repaint=true;
+  }
   if(weatherNow||feelingsNow){
     if(!showingPanel || now-lastDraw>=100){
       panel.setRotation(face.turns);
@@ -401,7 +427,8 @@ void loop() {
         UI::feelingTiles39();
         if(!Inbox::icon)UI::heart(213,397);
       }else UI::weatherView(now,true);
-      if(Inbox::icon)Inbox::envelope();
+      if(Mic84::on)UI::label(Control85::active&&Control85::engine->armed?"OK":"MIC",233,64,20,UI::mint);
+    if(Inbox::icon)Inbox::envelope();
       panel.flush();
       lastDraw=now;
     }
@@ -503,7 +530,7 @@ void loop() {
     }else UI::label("erhalten",233,401,20,UI::white);
     UI::label(SocialMood::family32?"Sonst: OK":"Antippen",233,429,20,UI::mint,175);
     panel.flush();
-  }else if(preview60||Inbox::icon||bubble||I54::kind||Life58::active>=0){
+  }else if(Mic84::on||preview60||Inbox::icon||bubble||I54::kind||Life58::active>=0){
     unsigned turns=face.turns;
     face.turns=0;
     face.frame(now,level<0?-1:level*.001f,currentPose);
@@ -511,6 +538,7 @@ void loop() {
     panel.setRotation(turns);
     panel.fillScreen(0);
     panel.draw16bitRGBBitmap(33,50,face.buf,400,300);
+    if(Mic84::on)UI::label(Control85::active&&Control85::engine->armed?"OK":"MIC",233,64,20,UI::mint);
     if(Inbox::icon)Inbox::envelope();
     if(preview60){
       const char* de[]={"","Nicken","Anschmiegen","Lachen","Winken","Zuhören","Strecken"};
