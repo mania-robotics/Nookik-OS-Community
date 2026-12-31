@@ -9,7 +9,13 @@ int wellness(){
  auto &s=LocalBehavior::emotion;
  return (s.joy+s.energy+s.curiosity+s.bond+s.sociability+s.attention+3)/6;
 }
+namespace Emotional95 {void open(bool);}
 #include "DayMenu31.h"
+#include "CareUI91.h"
+#include "MedicationUI93.h"
+#include "FamilyCareUI94.h"
+#include "EmotionalUI95.h"
+#include "SafetyUI98.h"
 void heart(int x,int y){
  uint16_t red=0xf28c;
  panel.fillCircle(x-6,y-4,7,red);panel.fillCircle(x+6,y-4,7,red);
@@ -51,7 +57,7 @@ void skillScreen(){
  }
  const bool private81=false;
  if(page==1){
-  label("Nookik",233,58,28,mint,224);
+  button(198,englishVoice?"Help":"Hilfe",233,58,180,48,true,24);
   button(60,englishVoice?"All skills":"Alle Skills",233,116,272,56,true,font);
   button(23,englishVoice?"Clock":"Uhr",148,179,158,54,false,font);
   button(38,"Quiz",318,179,158,54,false,font);

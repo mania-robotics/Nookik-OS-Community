@@ -90,7 +90,8 @@ void dayDraw31(){
   title("Mein Tag");
   button(2,"Jetzt gemacht",233,137,284,46);
   button(3,plan31.mute?"Stimme aus":"Stimme an",233,194,284,46);
-  button(4,lastClip31?"Wiederholen":"Noch kein Satz",233,251,284,46);
+  button(4,englishVoice?"Replay":"Nochmal",149,251,134,46);
+  button(10,englishVoice?"Check in":"Befinden",307,251,158,46,true);
   button(5,plan31.contrast?"Kontrast hoch":"Kontrast normal",233,304,276,44);
   button(1,"Zurück",160,369,116,46);
   button(9,englishVoice?"Night hours":"Nachtzeiten",304,369,158,46,true);
@@ -112,6 +113,7 @@ void dayAct31(int id){
   if(id==29&&draft52.valid()){nightError52=!storeNight52(draft52);editing52=nightError52;}
   return;
  }
+ if(page==31&&id==10){Emotional95::open(false);return;}
  if(page==31&&id==9){editing52=true;draft52=night52;nightError52=false;return;}
  if(id==1){page=page==27?24:27;return;}
  if(page==27){

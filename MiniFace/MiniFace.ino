@@ -1,5 +1,17 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "Face.h"
+#include "Hydration92.h"
+#include "Medication93.h"
+#include "Emotional95.h"
+#include "Connect97.h"
+#define NOOKIK_CC97
+#include "Proactive96.h"
+#define NOOKIK_PC96
+#include "FamilyCare94.h"
+#include "Safety98.h"
+#define NK_SAFE98
+#define NK_MED93
+#define NK_HYDRATION92
 #include "ArmPort59.h"
 Arm59::Simulation simulatedArms59;
 #include "es8311.h"
@@ -9,6 +21,10 @@ Arm59::Simulation simulatedArms59;
 #include <Arduino_GFX_Library.h>
 #include <ESP_I2S.h>
 #include <Wire.h>
+#include <WiFi.h>
+#include <esp_http_client.h>
+#include <esp_crt_bundle.h>
+
 #include <atomic>
 
 Arduino_ESP32QSPI bus(LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2,
@@ -49,6 +65,9 @@ namespace Mic84 {bool mute90(int,int);void badge90();void disable90();}
 #define NK_CONTROL85
 #include "Mic84.h"
 #include "Companion.h"
+#include "CareTick91.h"
+#include "FamilyTick94.h"
+#include "EmotionalTick95.h"
 #include "ExtensionConfig.h"
 #include "RecoveryM02.h"
 
@@ -81,6 +100,8 @@ void play(void *) {
 #else
     constexpr bool expressive=false;
 #endif
+    if(clip==91||clip==92)total=11200;
+    if(clip==94)total=UI::Family94::count/2;
     if(clip==89)total=8960;
     for (size_t offset = 0; offset < total; offset += frames) {
       size_t n = min(frames, total - offset);
@@ -89,7 +110,7 @@ void play(void *) {
       if (stopVoice.load()) {target=0; stopped=true;}
       for (size_t i = 0; i < n; i++) {
         int g = gain + (target - gain) * int(i + 1) / int(n);
-        mono[i]=clip==89?Okay89::sample(offset+i):family?reinterpret_cast<const int16_t*>(Family33::buffer+8)[offset+i]:(clip||expressive)?samples[offset+i]:notice?decoder.next():int16_t(hello[offset+i]);
+        mono[i]=clip==94?UI::Family94::pcm[offset+i]:(clip==91||clip==92)?Care91::hello(offset+i,clip==92):clip==89?Okay89::sample(offset+i):family?reinterpret_cast<const int16_t*>(Family33::buffer+8)[offset+i]:(clip||expressive)?samples[offset+i]:notice?decoder.next():int16_t(hello[offset+i]);
         stereo[2 * i] = stereo[2 * i + 1] = mono[i] * g / 10000;
       }
       gain = target;
@@ -116,6 +137,7 @@ void play(void *) {
       Family33::playing=false;
     }
     NoticeVoice::active=false;
+    if(clip==94)UI::Family94::playing=false;
     speech = -1;
   }
 }
@@ -292,6 +314,24 @@ void loop() {
   ClockFace::syncTime();
   if(!Net::ota)LocalBehavior::tickFeelings(millis());
   UI::dayTick31();
+  careTick91();
+  familyTick94();
+  {
+   namespace H=UI::Help98;
+   H::load();
+   if(H::loaded&&millis()-H::last>=3000){
+    H::last=millis();int m,d=UI::Emotional95::today(m);
+    bool quiet=UI::nightNow52()||Control85::nap||LocalBehavior::care.quiet;
+    if(page==98&&H::mode>=3&&quiet)H::close();
+    if(page==98&&UI::Family94::safeState=='p'&&!UI::Family94::working&&millis()-UI::Family94::checked98>20000)H::send98('s');
+    int k=H::plan.due(d,m);
+    if(k&&!page&&!quiet&&touchOK&&!Net::ota&&LocalBehavior::present&&speech.load()<0&&!greetingPending&&!SocialMood::visible&&(!Mic84::on||Mic84::auto90)){
+     auto x=H::plan;x.seen=d;if(!x.review||k==2)x.review=d;
+     if(H::save(x)){if(Mic84::auto90)Mic84::stop();H::open(k==2?4:3);}
+    }
+   }
+  }
+  emotionalTick95();
   static bool init61=false;
   if(!init61){Profiles61::boot();
    uint8_t traits[8];
@@ -369,7 +409,8 @@ void loop() {
   if(page||sleep52||demo51||scheduled52)UI::InitiativeUI54::kind=0;
   if(page||sleep52||demo51||scheduled52||speech.load()>=0||greetingPending||Net::ota||now-UI::activity<90000u)Life58::cancel();
   if(UI::InitiativeUI54::kind||Life58::active>=0)displayCycle.started=now;
-  bool clockNow=!demo51&&!sleep52&&displayCycle.showClock(now,(!page||(page==34&&UI::News35::passive)||(page==18&&UI::Play::automatic)||(page==23&&MiniSkills::passive)) && speech.load()<0 && !greetingPending,ClockFace::enabled);
+  bool clockNow=!(UI::Emotional95::rating&&int32_t(UI::Emotional95::until-now)>0)&&!demo51&&!sleep52&&displayCycle.showClock(now,(!page||(page==34&&UI::News35::passive)||(page==18&&UI::Play::automatic)||(page==23&&MiniSkills::passive)) && speech.load()<0 && !greetingPending,ClockFace::enabled);
+  if(Control85::active&&!Mic84::auto90){clockNow=false;displayCycle.running=false;displayCycle.phase=0;displayCycle.clockPhase=false;}
   if(Control85::showTime&&!scheduled52){clockNow=true;displayCycle.running=false;}
   if(page==23&&MiniSkills::passive&&(!displayCycle.running||displayCycle.phase<5)){
     page=0;MiniSkills::passive=false;screen.fillScreen(0);
@@ -442,7 +483,8 @@ void loop() {
   } else if (!page) {
   if(showingClock || showingPanel)screen.fillScreen(0);
   int level = speech.load();
-  const int currentPose=dialogPose>=0?dialogPose:LocalBehavior::emotion.expression(LocalBehavior::present);
+  const bool empathetic95=UI::Emotional95::rating&&int32_t(UI::Emotional95::until-now)>0&&!sleep52&&!scheduled52&&!mood&&!moment&&!LocalBehavior::care.quiet;
+  const int currentPose=dialogPose>=0?dialogPose:empathetic95?EC95::pose(UI::Emotional95::rating):LocalBehavior::emotion.expression(LocalBehavior::present);
   bool busy51=dialogPose>=0||moment||mood||level>=0||greetingPending||
       Net::ota||NoticeVoice::active.load()||Family33::playing.load();
   #ifdef NOOKIK_LIVING_GAZE

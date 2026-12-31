@@ -4,6 +4,7 @@
 #include "Listening90.h"
 namespace Mic84 {
 static Voice84::Meter meter;
+static bool probe101=false;
 static bool on=false,available=false;
 static unsigned error=0,runs=0;
 static uint32_t started=0,last=0;
@@ -22,6 +23,7 @@ bool reg(uint8_t addr,uint8_t val){
  return Wire.endTransmission()==0;
 }
 void stop(){
+ probe101=false;
 #ifdef ARDUINO
  if(auto90){wait90=millis()+1250;auto90=false;}
 #endif
@@ -74,22 +76,62 @@ bool mute90(int x,int y){
  if(!(on||config90.enabled)||abs(x-233)>57||abs(y-55)>30)return false;
  disable90();repaint=true;screen.fillScreen(0);return true;
 }
+unsigned countdown101(){
+ if(!on||!Control85::active||!Control85::engine||Control85::engine->target<0)return 0;
+ uint32_t elapsed=millis()-started;
+ return elapsed>=3000?0:3-elapsed/1000;
+}
+void accept101(){
+ using namespace Control85;
+ if(!active||!engine||engine->target<0)return;
+ cal87.quality=cal87.grade();
+ if(cal87.quality>=3||busy()||!on){result=-5;stop();return;}
+ engine->gap=13;
+ int id=engine->feed(frame,false,millis());
+ result=id==-2?(save86()?-2:-4):-5;
+ stop();
+}
 void badge90(){
  if(!on&&!config90.enabled)return;
  bool armed=on&&Control85::active&&Control85::engine&&Control85::engine->armed;
  uint16_t color=on?UI::mint:UI::muted;
  panel.fillRoundRect(183,34,100,42,18,UI::bg);
+ if(on&&Control85::active&&!auto90&&Control85::engine&&Control85::engine->target>=0){
+  static unsigned char wave[15]={};
+  static uint32_t prev=0,session=0;
+  if(session!=started){memset(wave,0,sizeof wave);session=started;}
+  if(millis()-prev>=65){
+   prev=millis();memmove(wave,wave+1,14);
+   unsigned h=unsigned(sqrtf(float(meter.level))*0.7f);
+   wave[14]=h>32?32:h;
+  }
+  for(int j=0;j<15;j++){
+   int h=wave[j]+2;panel.fillRoundRect(189+j*6,55-h/2,4,h,1,color);
+  }
+  unsigned cd=countdown101();
+  UI::label(cd?(cd==3?"3":cd==2?"2":"1"):!Control85::cal87.ready()?(englishVoice?"Quiet":"Ruhe"):(englishVoice?"Speak now":"Jetzt sprechen"),233,97,20,color,240);
+  return;
+ }
  panel.fillRoundRect(201,43,10,16,5,color);
  panel.drawFastHLine(198,61,16,color);panel.drawFastVLine(206,62,5,color);
  UI::label(on?(armed?"OK":"MIC"):"Zzz",246,55,20,color,62);
 }
+bool water92(){
+ return page==91&&UI::CareUI::active==0&&UI::CareUI::book.cfg[8]&&!UI::CareUI::failed;
+}
 void service90(){
+ bool visible92=water92()&&on&&auto90;
+ bool armed92=visible92&&Control85::engine&&Control85::engine->armed;
+ if(UI::CareUI::mic92!=visible92||UI::CareUI::again92!=armed92){
+  UI::CareUI::mic92=visible92;UI::CareUI::again92=armed92;
+  if(page==91)repaint=true;
+ }
  if(!loaded90&&storageOK){
   loaded90=true;config90.decode(prefs.getUInt("listen90",0));
  }
  if(!config90.enabled)return;
  uint32_t now=millis();
- if(!touchOK||page||Net::ota||quiet90()||speech.load()>=0||greetingPending||
+ if(!touchOK||(page&&!water92())||Net::ota||quiet90()||speech.load()>=0||greetingPending||
     (Control85::ask89&&Control85::pending88.current(now))){
   if(auto90)stop();
   wait90=now+800;return;
@@ -133,6 +175,7 @@ void tick(){
    auto &cal=Control85::cal87;
    auto &stats=Control85::stats87;
    auto &e=*Control85::engine;
+   if(e.target>=0&&now-started<2200u){memset(frame,0,sizeof frame);continue;}
    if(!cal.ready()){
     cal.calibrate(meter.level);
     memset(frame,0,sizeof frame);
@@ -148,7 +191,26 @@ void tick(){
     if(cal.quality>=3){Control85::result=-5;stop();return;}
    }
    e.installed=Control85::skills89();
+#ifdef NK_HYDRATION92
+   bool second92=e.armed&&now-e.since<6000;
+#endif
    int id=e.feed(frame,loud,now);
+#ifdef ARDUINO
+   if(probe101){
+    if(id==0)Control85::result=0;
+    if(id>0||id==-6){Control85::result=id>0?id:-7;stop();return;}
+    if(done)cal.next();
+    continue;
+   }
+#endif
+#ifdef NK_HYDRATION92
+   if(auto90&&water92()&&id!=-1){
+    if(done)cal.next();
+    if(id==0&&second92){stop();UI::CareUI::act(2);return;}
+    if(id!=0)e.reset(-1);
+    continue;
+   }
+#endif
    if(done){if(!learning)stats.record(id);cal.next();}
    if(id!=-1)Control85::result=(id==-2&&!Control85::save86())?-4:id;
    if(id==-6){

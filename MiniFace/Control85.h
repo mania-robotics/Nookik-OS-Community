@@ -15,14 +15,14 @@ unsigned toast88=0;
 bool ask89=false,speak89=false;
 inline unsigned skills89(){
 #ifdef ARDUINO
- return MiniSkills::pack.mask&511u;
+ return (MiniSkills::pack.mask&511u)|512u;
 #else
  return 0;
 #endif
 }
 inline unsigned extra89(){
  unsigned val=0;
- if(engine)for(int i=9;i<18;i++)val|=unsigned(engine->ref[i].count)<<((i-9)*2);
+ if(engine)for(int i=9;i<19;i++)val|=unsigned(engine->ref[i].count)<<((i-9)*2);
  return val;
 }
 inline bool persist88(Voice88::Learning);
@@ -61,7 +61,7 @@ inline bool load86(){
  }
  engine->sensitivity=prefs.getUChar("sense86",1);
  if(engine->sensitivity>2)engine->sensitivity=1;
- for(int i=0;i<18;i++){
+ for(int i=0;i<19;i++){
   char k[12];key86(i,k);
   auto &b=engine->ref[i];
   if(prefs.isKey(k)&&prefs.getBytesLength(k)==sizeof b&&prefs.getBytes(k,&b,sizeof b)==sizeof b&&b.valid()&&b.count)engine->mask|=1u<<i;
@@ -84,7 +84,7 @@ inline bool erase86(int id){
   if(!persist88(next))return false;
  }
  bool ok=true;
- for(int i=0;i<18;i++)if(id<0||id==i){
+ for(int i=0;i<19;i++)if(id<0||id==i){
   char k[12];key86(i,k);
   if(prefs.isKey(k)&&!prefs.remove(k))ok=false;
  }
@@ -98,9 +98,16 @@ inline unsigned counts86(){
 }
 void cancel(){active=false;if(engine)engine->reset(-1);}
 void run(int id){
- if(Net::ota||UI::nightNow52()||page||id<1||id>17||(id>=9&&!(skills89()&(1u<<(id-9))))||(nap&&id!=6)){result=-3;return;}
+ if(Net::ota||UI::nightNow52()||page||id<1||id>18||(id>=9&&!(skills89()&(1u<<(id-9))))||(nap&&id!=6)){result=-3;return;}
  UI::activity=millis();showTime=false;
 #ifdef ARDUINO
+#ifdef NK_SAFE98
+ if(id==18){
+  ask89=false;toast88=0;pending88.id=0;
+  if(UI::Help98::voice)UI::Help98::open(1);else result=-3;
+  return;
+ }
+#endif
  if(id>=9){page=22;UI::Store20::act(100+id-9);if(page!=23){page=0;result=-3;return;}}
 #endif
  switch(id){

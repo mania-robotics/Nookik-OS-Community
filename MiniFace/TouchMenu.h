@@ -245,6 +245,11 @@ void paint(){
   panel.fillScreen(bg);
   for(int y=0;y<180;y++) panel.drawFastHLine(0,y,466,mix(bg,0x124b,(180-y)/12));
   if(page==49){if(Bond52::opened)Bond52::draw();else RhythmUI::draw();}else if(page==47)Duo::draw();else if(page==35)Bulletin36::draw();else if(page==34)News35::draw();else if(page==33)familyDraw33();
+  else if(page==98)Help98::draw();
+  else if(page==95)Emotional95::draw();
+  else if(page==94)Family94::draw();
+  else if(page==93)Medication::draw93();
+  else if(page==91)CareUI::draw();
   else if(page>=27&&page<=32){if(plan31.contrast)panel.fillScreen(0);dayDraw31();}
   else if(page==22||page==23)Store20::draw();
   else if((page>=24&&page<=26)||page==1||page==19||page==20||page==21)skillScreen();
@@ -412,6 +417,12 @@ void action(int id){
   if(page==35){Bulletin36::act(id);return;}
   if(page==34){News35::act(id);return;}if(page==19&&id==98){page=34;News35::open();return;}
   if(page==33){familyAct33(id);return;}
+  if(page==1&&id==198){Help98::open(0);return;}
+  if(page==98){Help98::act(id);return;}
+  if(page==95){Emotional95::act(id);return;}
+  if(page==94){Family94::act(id);return;}
+  if(page==93){Medication::act93(id);return;}
+  if(page==91){CareUI::act(id);return;}
   if(page>=27&&page<=32){dayAct31(id);return;}
   if(page==19&&id==99){page=22;return;}
   if(page==22||page==23){Store20::act(id);return;}
@@ -587,7 +598,7 @@ void menuLoop(uint32_t now){
     else if(now-last>100)consumed=false;
     return;
   }
-  if(touching&&!held&&!page&&Mic84::mute90(x,y)){
+  if(touching&&!held&&(!page||page==91)&&Mic84::mute90(x,y)){
     last=activity=now;consumed=true;twice=false;focus=-1;return;
   }
   if(touching&&!held&&InitiativeUI54::tap54(x,y,now)){

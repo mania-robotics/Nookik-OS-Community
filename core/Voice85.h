@@ -53,7 +53,7 @@ struct Bank {
  }
 };
 struct Engine {
- Bank ref[18];
+ Bank ref[19];
  unsigned installed;int suggestion;bool wakeOnly;
  Pattern sample,work;
  int sensitivity;
@@ -85,10 +85,10 @@ struct Engine {
   if(!sample.n||++gap<14)return -1;
   int result=-1;
   if(!overflow&&sample.n>=12){
-   if(target>=0&&target<18){ref[target].add(sample);mask|=1u<<target;result=-2;}
+   if(target>=0&&target<19){ref[target].add(sample);mask|=1u<<target;result=-2;}
    else {
     int best=9999,next=9999,id=-1;
-    for(int i=0;i<(wakeOnly&&!armed?1:18);i++){
+    for(int i=0;i<(wakeOnly&&!armed?1:19);i++){
      if(i>=9&&!(installed&(1u<<(i-9))))continue;
      int score=9999;
      for(int slot=0;slot<ref[i].count;slot++){

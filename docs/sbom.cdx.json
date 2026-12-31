@@ -6,7 +6,7 @@
     "component": {
       "type": "firmware",
       "name": "Nookik OS",
-      "version": "9.0.0-dev",
+      "version": "10.0.1-rc1",
       "bom-ref": "nookik-os"
     }
   },
@@ -1021,6 +1021,44 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:MiniFace/CareTick91.h",
+      "name": "MiniFace/CareTick91.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "913093d916a525307fb03f28c62a99a24b96be6e0a850e9e0d3c4014e7cdf754"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/CareUI91.h",
+      "name": "MiniFace/CareUI91.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "82c12b5af4d3121e3a7a02e11f855157a61cc116c61d2adccb4c0612568453a1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:MiniFace/Clips31.h",
       "name": "MiniFace/Clips31.h",
       "description": "Repository file",
@@ -1065,7 +1103,26 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "95c70d5164ae38a5e767ca740af9380e35d4cea7620ef1d17d56b164a85181d4"
+          "content": "7a9fbfdad0df9c6e964c68c460b328572d6e0c2f132414e5dc58d28cbc71af8e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/ConnectUI97.h",
+      "name": "MiniFace/ConnectUI97.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8b0135f3f6bff5e0610b46be2933076c274968384e843e492d1f3830f1423b6a"
         }
       ],
       "licenses": [
@@ -1084,7 +1141,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2a3ed74d04ca855eb2254e51075957bb7524e99c0ab5d2b0dae0b25a07b642fb"
+          "content": "440cb5a94837d788a0f56e7e3e8bc26d13c8a77c7b1e8482d10e184940dae56b"
         }
       ],
       "licenses": [
@@ -1103,7 +1160,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "dbd3c62fe88bd12e87daa909f044ff29f2bb7413cc880158af6200caf0f18147"
+          "content": "3d8d256572d26348e394027845bb3345ab069d424a9cf73d4350d65ec5446574"
         }
       ],
       "licenses": [
@@ -1192,6 +1249,44 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:MiniFace/EmotionalTick95.h",
+      "name": "MiniFace/EmotionalTick95.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47e0d87ee8e43cf54fc1986869b6116dba923c93b964109af2210377ab10d7cf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/EmotionalUI95.h",
+      "name": "MiniFace/EmotionalUI95.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3769a217b0e103dcbe8ca3641f12f06e1be62633b03167337d94716c6c8e97cb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:MiniFace/EnvironmentM02.h",
       "name": "MiniFace/EnvironmentM02.h",
       "description": "Repository file",
@@ -1218,6 +1313,44 @@
         {
           "alg": "SHA-256",
           "content": "71085873a3c7e9fa2c85183846f259f13769341fdbef23b22ba65b3bc019d4df"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/FamilyCareUI94.h",
+      "name": "MiniFace/FamilyCareUI94.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9389c49a2ab73f26be888db0912d3de42062769246886f793fc29c912baaa4d3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/FamilyTick94.h",
+      "name": "MiniFace/FamilyTick94.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "65b95db5d8fab228059d3cdbe39e929a4c7031bd06e65d6ab90e90b8f260631d"
         }
       ],
       "licenses": [
@@ -1363,6 +1496,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:MiniFace/MedicationUI93.h",
+      "name": "MiniFace/MedicationUI93.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c245c54f36a3164fed43d359b653fc8c491e726359bdaa9472d18fde46c9af05"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:MiniFace/MenuFont.h",
       "name": "MiniFace/MenuFont.h",
       "description": "Repository file",
@@ -1381,7 +1533,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "af6dd73250a3167eded18e0ad752bea4d2a3b4b627d2a6055fcf4926e6ad3d15"
+          "content": "e0fb8bbe9ddfb45e2f99c32a1638a9135a8df90b2d5660b77cbbcf76bbd271af"
         }
       ],
       "licenses": [
@@ -1419,7 +1571,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8c54e53adf1c6231b11b47df75b32ea8a1adcdad1ac7a8291e8e9b8e4d43b410"
+          "content": "001308a8151361747021e40e6597921574a4e5d85a9bbf219e1a0887876a96d7"
         }
       ],
       "licenses": [
@@ -1647,7 +1799,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "94e4b653d6b6156921bf26c9e4987f23ad13815f19a13f1057894147a5586c1f"
+          "content": "7a37fb31a684ede9396536afec8eb5853fd86e9dc65c53700baf19c60248c0f3"
         }
       ],
       "licenses": [
@@ -1686,6 +1838,25 @@
         {
           "alg": "SHA-256",
           "content": "0a2fe7586ba88e6dcc6cce9933b7257815c9b4e54de9de7a93e0ca1406a9b285"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/SafetyUI98.h",
+      "name": "MiniFace/SafetyUI98.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a594204427337dd2954ce0a38a2abc5c03b7e4fa8c5be9d40a46e78d7a26ca7e"
         }
       ],
       "licenses": [
@@ -1742,7 +1913,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "50b413051bf77c837a2403d328735fbc93f1e840b02c4e744918330c83497ad2"
+          "content": "87a0d41fee38f2eb17a31260357c3281c4b23705d10f7eade6f0e9f03e4ccead"
         }
       ],
       "licenses": [
@@ -1837,7 +2008,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "de0d5c56a089d0d9567e1012bc06f2aefd92fcc98a847b07944c29f7dbee5c0f"
+          "content": "76ab8d72818f0f809c64ad0d468e69e3e878237458f73b210502a88945e1c5c3"
         }
       ],
       "licenses": [
@@ -2042,7 +2213,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4ed9ea6d3d9b72961a28cf7dadd6d8a58565dcc20012765d3b2c8673b3a993ca"
+          "content": "7a04ed1fbf1705a0d08fcb1b105c40cd232e895a7cb32d1cd76701af18a8b246"
         }
       ]
     },
@@ -2219,6 +2390,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Care91.h",
+      "name": "core/Care91.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c3613f42831b8bcdee103d90c1c7450c7383b638554c1f4300169b55cb63d13b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/Companion30.h",
       "name": "core/Companion30.h",
       "description": "Repository file",
@@ -2245,6 +2435,25 @@
         {
           "alg": "SHA-256",
           "content": "50f8165644e5505496c49ce010ba0a962d66439460a6100acb299b2bc2a091a8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Connect97.h",
+      "name": "core/Connect97.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0c3afd6c123208507e2df74d757b6c1469581338d44b860e9ac207e3658597a"
         }
       ],
       "licenses": [
@@ -2390,6 +2599,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Emotional95.h",
+      "name": "core/Emotional95.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "80c6940ef3faf51119bd110e71a434cb5df0cb2c04794225df1e21dea29a3707"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/Environment56.h",
       "name": "core/Environment56.h",
       "description": "Repository file",
@@ -2454,6 +2682,25 @@
         {
           "alg": "SHA-256",
           "content": "2a7ca680ea5620fa9dd09b15bc7321fcc5a509f747247945a6b4ed28daa93dba"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/FamilyCare94.h",
+      "name": "core/FamilyCare94.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "01cbd8cff6d934751fa0cd0955d143dfe04080047002073d084c78ec1d353fa3"
         }
       ],
       "licenses": [
@@ -2542,6 +2789,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Hydration92.h",
+      "name": "core/Hydration92.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f203de03142ed9e245fabe361d38c947fb5bada31ff160091538c0e15276f7bc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/Initiative54.h",
       "name": "core/Initiative54.h",
       "description": "Repository file",
@@ -2618,6 +2884,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Medication93.h",
+      "name": "core/Medication93.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "66d43be2ab4ad1979e8a12cf9084ff15adc99c87c74962132c8d87866eb19793"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/Memory76.h",
       "name": "core/Memory76.h",
       "description": "Repository file",
@@ -2643,7 +2928,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "23dba05c9d24a7599da026d66ad338793910c01c24d6b4331ce0a0834e59aff7"
+          "content": "2e87105f1461281d5401d51a524fc32314fc850554668ae52237b859701746b9"
         }
       ],
       "licenses": [
@@ -2808,6 +3093,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Proactive96.h",
+      "name": "core/Proactive96.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "75ba077bf45913f209ec4bb880399991b78b956d9eeb32589660cf9c6ca1a442"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/Profiles61.h",
       "name": "core/Profiles61.h",
       "description": "Repository file",
@@ -2960,6 +3264,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Safety98.h",
+      "name": "core/Safety98.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb2f9649959144904a6fe8069225a9b57b6abb30b6256b81cbe66d69ecd0e8fa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/SkillRuntime.h",
       "name": "core/SkillRuntime.h",
       "description": "Repository file",
@@ -3042,7 +3365,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "330ec508432cad70056a871c2fd74d2e163dda7db01391e3cd91ec569140394b"
+          "content": "f580079f2ef29d2de3eef9cb7071b30134f0402f4e648eb47868720d080c5bcb"
         }
       ],
       "licenses": [
@@ -4118,7 +4441,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "cbaf966f0c6c6923349e952b983ed547d2e52c3aef33adee94430070ab827806"
+          "content": "1fb8c72780ae34174e4cb3ec0fffa5737c0c662d7fe88267dc09073e2d523ed1"
         }
       ],
       "licenses": [
@@ -4525,7 +4848,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "bfb1d4c18be964df488a25670a10d42a5240842b4c2e3696ff781ae818131d86"
+          "content": "a794d0c7d7130517d2d892ad15d9bd1e34076ddf034cb56bc06e5b1b4665202a"
         }
       ],
       "licenses": [

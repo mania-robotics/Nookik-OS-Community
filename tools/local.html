@@ -248,7 +248,7 @@ function render(s){
  if(!$('#voiceLang').disabled)$('#voiceLang').value=s.voiceEN===2?'pack':s.voiceEN?'en':'de'
  if(!editing)for(let id of ['light','volume']){let el=$('#'+id);el.value=s[id];slider(el)}
  $('#say span').textContent=s.talk?'Wiedergabe stoppen':'Begrüßung abspielen';
- note(s.busy?'Bitte zuerst das Menü auf Nookik schließen.':'')
+ if(!s.busy)note('')
 }
 async function request(c){
  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),7000);

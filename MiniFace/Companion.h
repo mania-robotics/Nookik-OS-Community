@@ -94,21 +94,32 @@ int run(const Request& q,char* out){
   }
   if(!strncmp(c,"robot1:",7))return request64(c+7,q.auth,out);
   if(!token[0]||strlen(q.auth)!=32||memcmp(token,q.auth,32))return 401;
+  if(!strncmp(c,"sf98:",5))return UI::Help98::request(c+5,out);
+  if(!strncmp(c,"cc97:",5))return UI::Connect97::request(c+5,out);
+  if(!strncmp(c,"pc96:",5))return UI::Emotional95::request96(c+5,out);
+  if(!strncmp(c,"ec95:",5))return UI::Emotional95::request(c+5,out);
+  if(!strncmp(c,"fc94:",5))return UI::Family94::request(c+5,out);
+  if(!strncmp(c,"med93:",6))return UI::Medication::request93(c+6,out);
+  if(!strncmp(c,"care91:",7))return UI::CareUI::request(c+7,out);
   if(!strncmp(c,"vc85:",5)){
     using namespace Control85;
     const char* op=c+5;
-    if(!load86())return 409;
+    auto fail901=[&](unsigned reason){snprintf(out,80,"{\"voiceError\":%u}",reason);return 200;};
+    if(!load86())return fail901(6);
     auto index89=[](const char* s)->int{
       if(*s<'0'||*s>'9')return -2;
       if(!s[1])return s[0]-'0';
-      return s[0]=='1'&&s[1]>='0'&&s[1]<='7'&&!s[2]?10+s[1]-'0':-2;
+      return s[0]=='1'&&s[1]>='0'&&s[1]<='8'&&!s[2]?10+s[1]-'0':-2;
     };
     if(!strcmp(op,"off90")){
       Mic84::disable90();result=-1;
       if(Mic84::error==4)return 409;
     }else if(!strncmp(op,"auto90",6)){
-      if(Mic84::on||!touchOK||!Mic84::available||!(engine->mask&1)||
-        !(engine->mask&(510u|(skills89()<<9))))return 409;
+      if(Mic84::on&&!Mic84::auto90)return fail901(1);
+      if(!touchOK)return fail901(2);
+      if(!Mic84::available)return fail901(3);
+      if(!(engine->mask&1))return fail901(4);
+      if(!(engine->mask&(510u|(skills89()<<9))))return fail901(5);
       Listening90::Settings next;
       if(strlen(op)!=15)return 400;
       for(int i=6;i<15;i++)if(op[i]<'0'||op[i]>'9')return 400;
@@ -116,7 +127,7 @@ int run(const Request& q,char* out){
       if(sscanf(op+6,"%1u%4u%4u",&enabled,&a,&b)!=3||enabled>1)return 400;
       next.enabled=true;next.quiet={int(a),int(b),bool(enabled)};
       if(!next.quiet.valid())return 400;
-      if(!Mic84::store90(next))return 409;
+      if(!Mic84::store90(next))return fail901(6);
       Mic84::wait90=0;
     }else if(!strcmp(op,"say0")||!strcmp(op,"say1")){
       if(Mic84::on||!prefs.putUChar("say89",op[3]-'0'))return 409;
@@ -142,21 +153,36 @@ int run(const Request& q,char* out){
     }else if(!strncmp(op,"sense",5)&&strlen(op)==6&&op[5]>='0'&&op[5]<='2'){
       if(Mic84::on||!prefs.putUChar("sense86",op[5]-'0'))return 409;
       engine->sensitivity=op[5]-'0';result=-1;
+    }else if(!strcmp(op,"accept")){
+      if(Control85::active&&engine&&engine->target>=0)Mic84::accept101();
     }else if(!strcmp(op,"stop")||!strcmp(op,"erase")||(!strncmp(op,"drop",4)&&index89(op+4)>=0)){
       Mic84::disable90();result=-1;
       if(strcmp(op,"stop")&&!erase86(op[0]=='d'?index89(op+4):-1))return 409;
     }else if(!strcmp(op,"read"))ping=millis();
     else {
-      int id=!strcmp(op,"listen")?-1:index89(op);
+      bool test101=!strcmp(op,"probe");
+      int id=(!strcmp(op,"listen")||test101)?-1:index89(op);
       if(id==-2||(id>=9&&!(skills89()&(1u<<(id-9)))))return 400;
-      if(page||Mic84::on||Mic84::config90.enabled)return 409;
-      if(id>=0&&engine->ref[id].count>=3)return 409;
+
+      if(Mic84::config90.enabled)return fail901(8);
+      if(Mic84::on)return fail901(1);
+      if(Mic84::quiet90())return fail901(9);
+      if(Mic84::busy())return fail901(10);
+      if(id>=0&&engine->ref[id].count>=3)return fail901(11);
       if(!engine||(id<0&&(!(engine->mask&1)||engine->mask<3)))return 409;
-      Mic84::start();if(!Mic84::on)return 409;
+      if(page){
+        if(page==18&&UI::Play::automatic)UI::Play::close(false);
+        else if(page==1||page==2||page==3||page==11||page==16||page==17||page==19||page==21||page==22||(page>=24&&page<=26)||(page==23&&MiniSkills::passive)||(page==34&&UI::News35::passive))page=0;
+        else return fail901(7);
+        repaint=false;screen.fillScreen(0);
+      }
+      UI::activity=millis();Control85::showTime=false;
+      Mic84::start();if(!Mic84::on)return fail901(3);
+      Mic84::probe101=test101;
       ask89=false;pending88.id=0;cal87={};engine->wakeOnly=false;engine->reset(id);Control85::active=true;ping=millis();result=-1;
     }
     const unsigned pendingId88=pending88.current(millis());
-    snprintf(out,400,"{\"vc85\":[%u,%u,%d,%u,%u,%u,%d,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u]}",engine?engine->mask:0,unsigned(Control85::active),Control85::result,unsigned(Control85::active&&engine->armed),unsigned(cal87.ready()),counts86(),engine?engine->sensitivity:1,cal87.noise,cal87.threshold,cal87.quality,stats87.wakes,stats87.commands,stats87.rejected,stats87.expired,pendingId88,pending88.token,skills89(),extra89(),unsigned(ask89&&pendingId88),unsigned(speak89),unsigned(Mic84::config90.enabled),unsigned(Mic84::auto90),unsigned(Mic84::config90.quiet.enabled),unsigned(Mic84::config90.quiet.from),unsigned(Mic84::config90.quiet.to),unsigned(Mic84::quiet90()));return 200;
+    snprintf(out,400,"{\"vc85\":[%u,%u,%d,%u,%u,%u,%d,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u]}",engine?engine->mask:0,unsigned(Control85::active),Control85::result,unsigned(Control85::active&&engine->armed),unsigned(cal87.ready()),counts86(),engine?engine->sensitivity:1,cal87.noise,cal87.threshold,cal87.quality,stats87.wakes,stats87.commands,stats87.rejected,stats87.expired,pendingId88,pending88.token,skills89(),extra89(),unsigned(ask89&&pendingId88),unsigned(speak89),unsigned(Mic84::config90.enabled),unsigned(Mic84::auto90),unsigned(Mic84::config90.quiet.enabled),unsigned(Mic84::config90.quiet.from),unsigned(Mic84::config90.quiet.to),unsigned(Mic84::quiet90()),unsigned(ClockFace::valid),unsigned(page),Mic84::error,unsigned(Mic84::meter.level),unsigned(Mic84::meter.peak),unsigned(engine&&engine->sample.n),Mic84::countdown101());return 200;
   }
   if(!strncmp(c,"mic84:",6))return Mic84::request(c+6,out);
   if(!strncmp(c,"access64:",9))return owner64(c+9,out);

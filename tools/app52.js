@@ -28,7 +28,7 @@
   pages.push(groups[i].map(x=>$(x)).filter(Boolean))
  }
  host.insertBefore($('#lifePanel'),$('#learn13'))
- $('#caption').textContent='Companion Intelligence · 9.0.0'
+ $('#caption').textContent='Companion Intelligence · 10.0.1-rc1'
  const play=el('button',$('#lifePanel'),t('Mimik ansehen · 14 s','Preview motion · 14 s'),'cta')
  const hint=el('p',$('#lifePanel'))
  hint.setAttribute('role','status')
@@ -61,12 +61,524 @@
   const response=await send('rotation:launch61'+k)
   status.textContent=response?.opened?t('Weiter auf dem Mini','Continue on Mini'):t('Bitte Menü schließen und Schlafzeit prüfen.','Close the menu and check night hours.')
  }
- const box85=card(4,'Voice · 9.0',t('Am Mini auf dem Startbildschirm jede gewünschte Phrase einzeln anlernen. Erst nach „Jetzt sprechen“ reden. Pro Satz bis zu drei Aufnahmen. Das Gerät speichert Klangmuster dauerhaft bis zum Löschen, keine Tondateien. Danach Zuhören starten, Aktivierungswort sagen, kurz pausieren und innerhalb von 6 Sekunden einen Befehl sprechen.','Teach each German phrase on the Mini home screen after the prompt. Up to three samples per phrase. Patterns persist until erased. No audio files. Start listening, say your wake phrase, pause and speak within 6 seconds.'))
- const phrases85=[t('Aktivierungswort','Wake phrase'),'Wie spät ist es?','Starte das Quiz','Zeig mir die Nachrichten','Wie geht es dir?','Geh schlafen','Wach auf','Sei leiser','Sei lauter']
+function careForm91(root,t,exchange){
+ const names=t(['Trinken','Medikamente','Bewegung','Mahlzeit'],['Water','Medication','Movement','Meal'])
+ const events=t(['Fällig','Bestätigt','Verschoben','Übersprungen','Ohne Antwort'],['Due','Confirmed','Snoozed','Skipped','No response'])
+ function add(tag,p,text=''){const e=document.createElement(tag);e.textContent=text;p.append(e);return e}
+ add('p',root,t('Täglich · leere Zeiten bleiben aus. Nachtzeiten gelten. Bereits geplante Erinnerungen in Mein Tag separat prüfen. Keine Einnahmekontrolle oder Notfallfunktion.','Daily · blank times are off. Night hours apply. Check existing My Day reminders separately. No intake monitoring or emergency service.'))
+ const fields=add('fieldset',root)
+ function field(label,type){
+  const line=add('label',fields,label+' ');line.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px'
+  const e=add('input',line);e.type=type;e.style.width=type==='time'?'8em':'24px';return e
+ }
+ const on=field(t('Care aktiv','Enable Care'),'checkbox'),voice=field(t('Sprachhinweis','Voice cue'),'checkbox')
+ const times=names.map(n=>field(n,'time'))
+ add('h3',fields,t('Weitere Trinkzeiten','More water reminders'))
+ const extra=Array.from({length:5},(_,i)=>field(names[0]+' '+(i+2),'time'))
+ const goal=field(t('Tagesziel in ml · 0 = aus','Goal in ml · 0 = off'),'number')
+ const glass=field(t('Glas in ml','Glass in ml'),'number')
+ const interval=field(t('Bewegung alle … Min.','Move every … min'),'number')
+ for(const e of [goal,glass,interval])e.style.width='6em'
+ add('small',fields,t('Ab der Bewegungszeit bis Tagesende. 0 = einmal, sonst ab 30 Minuten.','From the movement time until midnight. 0 = once, otherwise at least 30 minutes.'))
+ const hands=field(t('Trinken per Stimme bestätigen','Voice confirmation for water'),'checkbox')
+ add('p',fields,t('Nur im Dauerbetrieb bei sichtbarer Trink-Erinnerung das Aktivierungswort zweimal in 6 Sekunden sagen. Ein Glas pro Bestätigung.','With always listening, say the wake phrase twice in 6 seconds during a water prompt. One glass per confirmation.'))
+ const style=add('select',add('label',fields,t('Ansprache ','Tone ')))
+ t(['Ruhig','Freundlich','Motivierend'],['Calm','Friendly','Upbeat']).forEach((v,i)=>add('option',style,v).value=i)
+ const today=add('h3',root),bar=add('div',root),fill=add('div',bar)
+ bar.style.cssText='height:12px;background:#8194aa44;overflow:hidden;border-radius:12px'
+ fill.style.cssText='height:100%;width:0;background:#14afa8;transition:width .6s'
+ const week=add('details',root);add('summary',week,t('7 Tage · Wasser und Bewegung','7 days · water and movement'))
+ const rows=add('div',week)
+ function showHealth(h){
+  extra.forEach((e,i)=>e.value=fmt(h[i]))
+  goal.value=h[5];glass.value=h[6];interval.value=h[7];hands.checked=!!h[8];style.value=h[9]
+  today.textContent=t('Heute · ','Today · ')+h[10]+(h[5]?' / '+h[5]:'')+' ml'
+  bar.hidden=!h[5];fill.style.width=Math.min(100,h[10]*100/(h[5]||1))+'%'
+  rows.replaceChildren()
+  for(let i=0;i<7;i++){
+   const d=new Date();d.setDate(d.getDate()-i)
+   add('p',rows,d.toLocaleDateString()+' · '+h[10+i*2]+' ml · '+names[2]+' × '+h[11+i*2])
+  }
+ }
+ function fmt(m){return m<0?'':[Math.floor(m/60),m%60].map(v=>String(v).padStart(2,'0')).join(':')}
+ function save92(){
+  const all=[...times,...extra].map(e=>e.value?Number(e.value.slice(0,2))*60+Number(e.value.slice(3,5)):-1)
+  let prev=all[0]
+  for(const at of all.slice(4))if(at!==-1){
+   if(prev<0||at<=prev){note.textContent=t('Trinkzeiten ab der ersten Zeit aufsteigend eintragen.','Enter water times in increasing order starting with the first.');return}
+   prev=at
+  }
+  const numbers=[+goal.value,+glass.value,+interval.value]
+  if(!numbers.every(Number.isInteger)||numbers[0]<0||numbers[0]>10000||numbers[1]<1||numbers[1]>2000||numbers[2]>1440||(numbers[2]&&numbers[2]<30)){
+   note.textContent=t('Ziel 0–10000 ml, Glas 1–2000 ml, Intervall 0 oder 30–1440 Minuten.','Goal 0–10000 ml, glass 1–2000 ml, interval 0 or 30–1440 minutes.');return
+  }
+  return run([+on.checked,+voice.checked,...all,...numbers,+hands.checked,+style.value].join(','))
+ }
+ function button(text,cb,p=root){const b=add('button',p,text);b.type='button';b.onclick=cb;return b}
+ button(t('Speichern','Save'),save92,fields)
+ const note=add('p',root);note.setAttribute('role','status')
+ const log=add('details',root);add('summary',log,t('Lokales Protokoll · letzte 10 Ereignisse','Local log · last 10 events'))
+ const list=add('ol',log)
+ button(t('Aktualisieren','Refresh'),()=>run('read'))
+ const download=button(t('Privat exportieren','Export privately'),()=>{
+  if(!data)return
+  const link=document.createElement('a');link.download='Care.json'
+  link.href=URL.createObjectURL(new Blob([JSON.stringify({exported:new Date(),health,names,events,enabled:data[0],voice:data[1],minutes:data.slice(2,6),history:data.slice(6)},null,2)],{type:'application/json'}))
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ })
+ button(t('Care löschen','Delete Care'),()=>{if(confirm(t('Alle Care-Zeiten und das lokale Protokoll löschen?','Delete all Care times and local history?')))run('erase')})
+ let data,health,busy=false
+ fields.disabled=download.disabled=true
+ async function run(op){
+  if(busy)return
+  busy=true;fields.disabled=download.disabled=true;note.textContent='…'
+  try{
+   const result=await exchange(op);data=result.care;health=result.health;showHealth(health)
+   on.checked=!!data[0];voice.checked=!!data[1]
+   times.forEach((e,i)=>{const m=data[i+2];e.value=m<0?'':[Math.floor(m/60),m%60].map(v=>String(v).padStart(2,'0')).join(':')})
+   list.replaceChildren()
+   for(const [stamp,i,a] of data.slice(6))add('li',list,new Date(stamp*1000).toLocaleString()+' · '+names[i]+' · '+events[a])
+   note.textContent=(op==='read'?'':op==='erase'?t('Gelöscht. ','Deleted. '):t('Gespeichert. ','Saved. '))+(on.checked?t('Aktiv','Enabled'):t('Aus','Off'))
+   fields.disabled=download.disabled=false
+  }catch{note.textContent=t('Keine Bestätigung. Kopplung, Uhrzeit und Speicher prüfen.','Not confirmed. Check pairing, clock and storage.')}
+  finally{busy=false}
+ }
+ return ()=>run('read')
+}
+function medicationForm93(root,t,exchange){
+ const make=(tag,parent,text='')=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+ const fmt=m=>m<0?'':[Math.floor(m/60),m%60].map(v=>String(v).padStart(2,'0')).join(':')
+ const date=d=>d?String(d).replace(/(....)(..)(..)/,'$1-$2-$3'):''
+ const decode=x=>new TextDecoder().decode(Uint8Array.from(x.match(/../g)||[],v=>parseInt(v,16)))
+ const encode=x=>Array.from(new TextEncoder().encode(x.trim()),v=>v.toString(16).padStart(2,'0')).join('')
+ const button=(p,label,fn)=>{const e=make('button',p,label);e.type='button';e.onclick=fn;return e}
+ make('p',root,t('Lokale Erinnerungen, unabhängig vom Care-Schalter. Nur den eigenen Plan übertragen. Keine Dosierungsempfehlung oder Einnahmekontrolle. Angaben sind am Display sichtbar.','Local reminders independent of the Care switch. Copy your own plan. No dosing advice or intake verification. Details are visible on screen.'))
+ const select=make('select',make('label',root,t('Plan ','Plan ')))
+ for(let j=0;j<4;j++)make('option',select,'#'+(j+1)).value=j
+ const form=make('fieldset',root)
+ function field(label,type='text'){
+  const l=make('label',form,label+' ')
+  l.style.cssText='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:6px 0'
+  const e=make('input',l);e.type=type;e.autocomplete='off';e.style.width=type==='checkbox'?'24px':'10em';return e
+ }
+ const enabled=field(t('Plan aktiv','Enable plan'),'checkbox')
+ const names=[field(t('Name · 16','Name · 16')),field(t('Dosis laut Plan · 14','Dose as prescribed · 14')),field(t('Hinweis · 22','Note · 22'))]
+ const start=field(t('Von','From'),'date'),end=field(t('Bis','Until'),'date')
+ const week=make('div',form);week.style.cssText='display:flex;gap:8px;flex-wrap:wrap'
+ const days=t(['Mo','Di','Mi','Do','Fr','Sa','So'],['Mo','Tu','We','Th','Fr','Sa','Su']).map(d=>{
+  const e=make('input',make('label',week,d));e.type='checkbox';e.style.width='22px';return e})
+ const times=[1,2,3].map(i=>field(t('Uhrzeit ','Time ')+i,'time'))
+ make('small',form,t('Aufsteigend, mindestens 30 Minuten Abstand für getrennte Erinnerungsfenster. Leere Felder bleiben aus. Folgehinweis nach 10 Minuten, Ende nach 30 Minuten oder um Mitternacht.','Increasing times, separate reminder windows at least 30 minutes apart. Blanks are off. Follow-up after 10 minutes, ends after 30 minutes or at midnight.'))
+ const stock=field(t('Bestand · leer = aus','Stock · blank = off'),'number'),low=field(t('Warnschwelle','Low stock at'),'number'),units=field(t('Abzug pro Bestätigung','Subtract per confirmation'),'number')
+ make('small',form,t('Ganze Bestandseinheiten. 0 = manuell. Kein Abgleich mit der Dosis.','Whole inventory units. 0 = manual. Independent of dose.'))
+ const status=make('p',root);status.setAttribute('role','status')
+ const history=make('ol',root)
+ let rev=0,busy=false
+ form.disabled=true
+ async function task(fn){
+  if(busy)return
+  busy=true;select.disabled=form.disabled=true;status.textContent='…'
+  try{await fn();form.disabled=false}
+  catch(e){status.textContent=t('Nicht bestätigt. Neu laden und offene Erinnerung, Care-Zeit, Uhr und Verbindung prüfen.','Not confirmed. Reload and check pending reminder, Care time, clock and connection.')}
+  finally{busy=false;select.disabled=false}
+ }
+ function show(r,prefix=''){
+  rev=r.rev
+  const p=r.p
+  enabled.checked=!!p[0];start.value=date(p[1]);end.value=date(p[2])
+  days.forEach((e,i)=>e.checked=!!(p[3]&(1<<i)))
+  times.forEach((e,i)=>e.value=fmt(p[4+i]))
+  stock.value=p[7]<0?'':p[7];low.value=p[8];units.value=p[9]
+  names.forEach((e,i)=>e.value=decode(p[10+i]))
+  status.textContent=prefix+(p[0]?t('Aktiv','Active'):t('Aus','Off'))+(r.legacy?t(' · Erst die allgemeine Medikamentenzeit in Care entfernen.',' · Clear the general Care medication time first.'):'')+(p[7]>=0&&p[7]<=p[8]?t(' · Vorrat prüfen',' · Check stock'):'')
+ }
+ const read=()=>task(async()=>show(await exchange(select.value)))
+ select.onchange=read
+ button(form,t('Plan speichern','Save plan'),()=>{
+  const text=names.map(e=>encode(e.value))
+  const mask=days.reduce((a,e,i)=>a+(e.checked?1<<i:0),0)
+  const mins=times.map(e=>e.value?+e.value.slice(0,2)*60+Number(e.value.slice(3,5)):-1)
+  const nums=[stock.value===''?-1:+stock.value,+low.value,+units.value]
+  if(text.some((x,i)=>x.length>[32,28,44][i])){status.textContent=t('Text zu lang. Umlaute zählen doppelt.','Text too long. Accents use extra bytes.');return}
+  if((enabled.checked&&(!text[0]||mins[0]<0))||!mask||(start.value&&end.value&&start.value>end.value)||mins.some((m,i)=>i&&m>=0&&(mins[i-1]<0||m-mins[i-1]<30))){status.textContent=t('Name, Tage, Zeitraum und Uhrzeiten prüfen.','Check name, weekdays, dates and times.');return}
+  if(nums.some((x,i)=>!Number.isInteger(x)||x<(i===0?-1:0)||x>(i===2?99:9999))||(nums[0]<0&&nums[2])){status.textContent=t('Bestand und Abzug prüfen.','Check inventory and subtraction.');return}
+  const cmd=[select.value,rev,+enabled.checked,...[start,end].map(e=>Number(e.value.replaceAll('-',''))),mask,...mins,...nums,...text].join(',')
+  return task(async()=>show(await exchange(cmd),t('Gespeichert · ','Saved · ')))
+ })
+ button(root,t('Neu laden','Reload'),read)
+ button(root,t('Tagebuch anzeigen','View diary'),()=>task(async()=>{
+  history.replaceChildren()
+  const labels=t(['','Eingenommen','Verschoben','Übersprungen','Ohne Antwort'],['','Taken','Snoozed','Skipped','No response'])
+  for(let i=0;i<16;i+=2){
+   const result=await exchange('log'+i)
+   if(result.rev!==rev)throw Error('reload')
+   for(const [stamp,day,m,a,id,name,dose] of result.log)make('li',history,date(day)+' '+fmt(m)+' · #'+(id+1)+' '+decode(name)+' '+decode(dose)+' · '+labels[a]+' · '+new Date(stamp*1000).toLocaleString())
+   if(result.log.length<2)break
+  }
+  status.textContent=t('Letzte 16 Einträge','Last 16 entries')
+ }))
+ button(root,t('Alle Medikamentendaten löschen','Delete all medication data'),()=>{
+  if(confirm(t('Alle vier Pläne, Bestände und das Tagebuch löschen?','Erase all four plans, stock and diary?')))return task(async()=>{
+   await exchange('erase');history.replaceChildren();show(await exchange(select.value),t('Gelöscht · ','Deleted · '))
+  })
+ })
+ return read
+}
+ const fc94=card(2,'Family Care',t('In Nookik Social → Family Care einen Geräteschlüssel erstellen. Verbinden erlaubt den Abruf freigegebener Erinnerungen von nookik.com. Keine Übertragung von Care-Plänen.','Create a device key in Social → Family Care. Connecting enables approved reminders from nookik.com. No Care plan upload.'))
+ const key94=el('input',fc94);key94.type='password';key94.autocomplete='off';key94.maxLength=32;key94.placeholder=t('Geräteschlüssel','Device key')
+ const note94=el('p',fc94);note94.setAttribute('role','status')
+ async function link94(op){
+  if(op==='set'){
+   op=key94.value.trim().toLowerCase()
+   if(!/^[a-f0-9]{32}$/.test(op)){note94.textContent=t('32 Zeichen erforderlich','32 characters required');return}
+   key94.value=''
+  }
+  try{
+   const [enabled,state]=(await exchange62('fc94:'+op)).fc94
+   note94.textContent=enabled?t(['Gespeichert · Status prüfen','Verbinde …','Verbunden','Verbindung prüfen','Schlüssel widerrufen'],['Saved · check status','Connecting …','Connected','Check connection','Key revoked'])[state]:t('Getrennt','Disconnected')
+  }catch{note94.textContent=t('Keine Bestätigung vom Mini','Mini did not confirm')}
+ }
+ for(const [op,label] of [['set',t('Verbinden','Connect')],['read','Status'],['off',t('Lokal trennen','Disconnect locally')]]){
+  const button=el('button',fc94,label);button.type='button';button.onclick=()=>link94(op)
+ }
+{
+ const card98=card(2,'Everyday Safety',t('Alltagshilfe über Social. Kein Notruf. Ohne Verbindung ist der Versand ungewiss.','Social support. No emergency service. Delivery uncertain offline.'))
+ const hint=el('p',card98,'')
+ const at=el('input',card98,'');at.type='time'
+ const text=el('label',card98,t('Hilferuf aktivieren. In Voice „Ich brauche Hilfe“ auf Platz 18 trainieren. Alte Belegung von Platz 4 prüfen.','Enable help. Train “I need help” in slot 18. Check the old recording in slot 4.'))
+ const voice=el('input',text,'');voice.type='checkbox'
+ async function safety(cmd){
+  try{
+   const {safe:a}=await exchange62('sf98:'+cmd)
+   voice.checked=!!a[1];at.value=a[0]<0?'':[Math.floor(a[0]/60),a[0]%60].map(n=>String(n).padStart(2,'0')).join(':')
+   const state=t({a:'Person hat bestätigt',p:'In Social, noch offen',r:'Kette eingerichtet',w:'Verbinde – erneut laden',n:'Kein Kontakt',x:'Beendet','0':'Keine Anfrage'},{a:'Person replied',p:'In Social, pending',r:'Route configured',w:'Connecting – refresh',n:'No contact',x:'Ended','0':'No request'})
+   hint.textContent=(a[5]?'TEST · ':'')+(a[2]?state[a[3]]||t('Status unbekannt','Unknown'):t('Family Care koppeln','Link Family Care'))+(a[4]?t(' · Letztes OK ',' · Last OK ')+new Date((a[4]-719469)*86400000).toISOString().slice(0,10):'')
+  }catch{hint.textContent=t('Mini nicht bereit. Kopplung und Menü prüfen.','Mini unavailable. Check pairing and menu.')}
+ }
+ el('p',card98,t('Tagesfrage · leer für aus. Rückmeldung bleibt lokal. Nach sieben Tagen optionaler Test.','Daily check-in · blank for off. Replies stay local. Optional weekly test.'))
+ for(const [name,fn] of [[t('Laden','Load'),()=>safety('read')],[t('Speichern','Save'),()=>safety('cfg,'+(at.value?Number(at.value.slice(0,2))*60+Number(at.value.slice(3,5)):-1)+','+Number(voice.checked))],[t('Hilfe am Mini öffnen','Open help on Mini'),()=>safety('open')],[t('Verbindung prüfen','Check connection'),()=>safety('status')]]){
+  const b=el('button',card98,name);b.type='button';b.onclick=fn
+ }
+}
+
+function form97(root,t,exchange){
+ const names=t(['Schritte heute','Schlaf (min)','Raum (°C)','Luftfeuchte (%)'],['Steps today','Sleep (min)','Room (°C)','Humidity (%)'])
+ const keys=['steps','sleep_min','temp_c','humidity']
+ const sources=['wearable','pedometer','sensor','manual']
+ const labels=t(['Wearable','Schrittzähler','Sensor','Manuell'],['Wearable','Pedometer','Sensor','Manual'])
+ function el(tag,parent,text=''){const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
+ function btn(p,name,fn){const x=el('button',p,name);x.type='button';x.onclick=fn;return x}
+ el('p',root,t('Pro Bereich bleibt der letzte Wert lokal gespeichert. Abwählen und speichern löscht ihn. Keine automatische Weitergabe.','Latest value per category stored locally. Uncheck and save to delete. No automatic sharing.'))
+ const msg=el('p',root);msg.setAttribute('role','status')
+ const body=el('div',root);body.hidden=true
+ const rows=names.map(name=>{
+  const l=el('label',body);l.style.display='block'
+  const c=el('input',l);c.type='checkbox';el('span',l,' '+name)
+  return [c,el('p',body)]
+ })
+ const mask=()=>rows.reduce((v,[x],i)=>v+(x.checked?1<<i:0),0)
+ btn(body,t('Freigaben speichern','Save permissions'),()=>run('cfg,'+mask()))
+ const details=el('details',body);el('summary',details,t('Messwert hinzufügen','Add reading'))
+ function select(options){const x=el('select',details);options.forEach((v,i)=>el('option',x,v).value=i);return x}
+ const kind=select(names),value=el('input',details);value.type='number';value.step='any';value.placeholder=t('Messwert','Reading')
+ const source=select(labels);source.value='3'
+ const stamp=el('input',details);stamp.type='datetime-local';stamp.step='1'
+ el('p',details,t('Uhrzeit leer lassen für jetzt. Alternativ eine CSV-Datei mit einer Messung auswählen.','Leave time blank for now. Or select a single-reading CSV.'))
+ const file=el('input',details);file.type='file';file.accept='.csv,text/csv'
+ el('pre',details,'metric,value,timestamp,source').style.whiteSpace='pre-wrap'
+ const preview=el('p',details)
+ let pending=null,busy=false
+ function reset(){pending=null;preview.textContent='';save.disabled=true}
+ function stage(i,v,at,s){
+  reset()
+  const n=Number(v)*(i===2?10:1)
+  if(i<0||i>3||s<0||s>3||!/^[-]?\d+(\.\d+)?$/.test(v)||!Number.isInteger(n)||n<(i===2?-500:0)||n>[200000,1440,800,100][i]||!Number.isInteger(at)||at<1704067200||at>4294967295)throw Error()
+  pending=['put',i,n,at,s+1].join(',')
+  preview.textContent=[names[i],v,new Date(at*1000).toLocaleString(),labels[s]].join(' · ')
+  save.disabled=false
+ }
+ btn(details,t('Vorschau','Preview'),async()=>{
+  try{
+   const f=file.files?.[0]
+   if(f){
+    if(f.size>1024)throw Error()
+    const lines=(await f.text()).trim().split(/\r?\n/)
+    if(lines.length!==2||lines[0]!=='metric,value,timestamp,source')throw Error()
+    const row=lines[1].split(',')
+    if(row.length!==4||!/^\d{10}$/.test(row[2]))throw Error()
+    stage(keys.indexOf(row[0]),row[1],+row[2],sources.indexOf(row[3]))
+   }else stage(+kind.value,value.value,Math.floor((stamp.value?Date.parse(stamp.value):Date.now())/1000),+source.value)
+  }catch{reset();preview.textContent=t('Format oder Wert prüfen.','Check format or reading.')}
+ })
+ const save=btn(details,t('Messwert übernehmen','Import reading'),()=>pending&&run(pending));save.disabled=true
+ for(const x of [kind,value,source,stamp,file])x.onchange=reset
+ btn(body,t('Care Connect löschen','Erase Care Connect'),()=>confirm(t('Alle Messwerte und Freigaben löschen?','Erase readings and permissions?'))&&run('erase'))
+ const open=btn(root,t('Care Connect öffnen','Open Care Connect'),()=>run('read'))
+ async function run(cmd){
+  if(busy)return
+  busy=true
+  try{
+   const {cc}=await exchange(cmd)
+   body.hidden=false;open.textContent=t('Aktualisieren','Refresh')
+   rows.forEach(([c,p],i)=>{
+    c.checked=!!(cc[0]&(1<<i))
+    const [v,at,s,ok]=cc[i+1]
+    p.textContent=!at?'–':(ok?String(i===2?v/10:v):t('Nicht aktuell','Out of date'))+' · '+labels[s-1]+' · '+new Date(at*1000).toLocaleString()
+   })
+   msg.textContent=cmd==='read'?'':t('Gespeichert','Saved')
+   if(cmd!=='read'){reset();file.value=value.value=stamp.value=''}
+   return cc
+  }catch{msg.textContent=t('Freigabe, Verbindung und Zeit prüfen. Nur neuere, aktuelle Werte sind zulässig.','Check permissions, connection and time. Only fresh, newer readings are accepted.')}
+  finally{busy=false}
+ }
+ return run
+}
+ form97(card(2,'Care Connect',''),t,op=>exchange62('cc97:'+op))
+function form96(root,t,exchange,family=''){
+ const el=(p,k,v='')=>{const a=document.createElement(k);a.textContent=v;p.append(a);return a}
+ const btn=(p,label,fn)=>{const a=el(p,'button',label);a.type='button';a.onclick=fn;return a}
+ const hm=m=>m<0?'':[Math.floor(m/60),m%60].map(x=>String(x).padStart(2,'0')).join(':')
+ const minutes=x=>x.value?Number(x.value.slice(0,2))*60+Number(x.value.slice(3,5)):-1
+ el(root,'p',t('Nur lokal. Vorschläge betreffen deine Pausen. Medikamentenzeiten bleiben unverändert.','Local only. Suggestions apply to your breaks. Medication times stay unchanged.'))
+ const msg=el(root,'p');msg.setAttribute('role','status')
+ const body=el(root,'div');body.hidden=true
+ const morning=el(body,'h3'),overview=el(body,'p')
+ const actions=el(body,'div')
+ t(['Schlecht geschlafen','Schlaf okay','Gut geschlafen','Pause gemacht'],['Slept poorly','Sleep okay','Slept well','Took a break']).forEach((v,i)=>btn(actions,v,()=>run(String(i+1))))
+ const idea=btn(body,'',()=>run('5'))
+ const hint=el(body,'p')
+ btn(body,t('Heute keine Impulse','Pause prompts today'),()=>run('7'))
+ const social=el(body,'details')
+ el(social,'summary',t('Zeit für einen Gruß?','Time for a greeting?'))
+ el(social,'p',t('Wähle in Social eine vertraute Person und bestätige den Versand dort.','Pick a trusted person in Social and confirm sending there.'))
+ if(family){const a=el(social,'a',t('Familie · Foto, Album und Sprache','Family · Photos, album and voice'));a.href=family}
+ btn(social,t('Kontakt erfolgt','Contact made'),()=>run('6'))
+ const week=el(body,'details');el(week,'summary',t('Mein Wochenrückblick','My week'))
+ const list=el(week,'ul')
+ const opts=el(body,'details');el(opts,'summary',t('Care-Persönlichkeit','Care personality'))
+ function input(label,type){
+  const l=el(opts,'label',label+' ');l.style.display='block';const a=el(l,'input');a.type=type;return a
+ }
+ const profile=input(t('Begleitung','Support'),'range');profile.min=0;profile.max=3;profile.step=1
+ const explain=el(opts,'p')
+ profile.oninput=()=>explain.textContent=t(['Zurückhaltend · nur auf Anfrage','Freundschaftlich · Morgenfrage','Aufmerksam · zusätzlich vereinbarte Pause','Fürsorglich · zusätzlich optionale Kontaktidee'],['Reserved · on demand','Friendly · morning','Attentive · adds agreed break','Caring · adds optional contact suggestion'])[profile.value]
+ const at=input(t('Morgenfrage','Morning'),'time');at.max='11:59'
+ const pause=input(t('Pause · leer für aus','Break · blank for off'),'time')
+ const contact=input(t('Kontaktideen erlauben','Allow social prompts'),'checkbox')
+ const sound=input(t('Morgengruß sprechen','Speak morning greeting'),'checkbox')
+ btn(opts,t('Speichern','Save'),()=>run(['cfg',profile.value,minutes(at),minutes(pause),+contact.checked,+sound.checked].join(',')))
+ btn(opts,t('Proactive Care löschen','Erase Proactive Care'),()=>confirm(t('Nur Proactive Care zurücksetzen?','Reset only Proactive Care?'))&&run('erase'))
+ const open=btn(root,t('Begleitung öffnen','Open support'),()=>run('read'))
+ let pending=false
+ async function run(cmd){
+  if(pending)return
+  pending=true
+  try{
+   const {pc:a}=await exchange(cmd)
+   body.hidden=false;open.textContent=t('Aktualisieren','Refresh')
+   profile.value=a[0];profile.oninput();at.value=hm(a[1]);pause.value=hm(a[2]);contact.checked=!!a[3];sound.checked=!!a[4]
+   morning.textContent=t('Wie war dein Schlaf?','How did you sleep?')+' '+t(['','Schlecht','Okay','Gut'],['','Poor','Okay','Good'])[a[6]]
+   overview.textContent=t('Heute · Pause ','Today · break ')+(a[7]>=0?hm(a[7])+' ✓':a[0]>=2&&a[2]>=0?hm(a[2]):'–')
+   idea.hidden=a[5]<0;idea.textContent=t('Nach drei Pausen übernehmen · ','Use time from three breaks · ')+hm(a[5])
+   hint.textContent=a[15]>=2?t('Du hast dich zweimal weniger gut gefühlt. Möchtest du darüber sprechen?','Two lower ratings. Would you like to talk?'):a[16]>=2?t('Zwei unruhige Nächte. Heute lieber mehr Ruhe?','Two poor nights. Want some quiet today?'):a[17]>=2?t('Pausen blieben offen. Passt eine andere Uhrzeit?','Breaks went unanswered. Would another time suit you?'):''
+   list.replaceChildren()
+   t(['Trinken (ml)','Bewegungspausen','Merkspiele','Kontakttage','Pausentage','Tagesnotizen','Tage mit Befinden'],['Drinks (ml)','Movement breaks','Memory games','Contact days','Break days','Diary entries','Check-in days']).forEach((v,i)=>el(list,'li',v+' · '+(a[i+8]??'–')))
+   msg.textContent=cmd==='read'?'':t('Gespeichert','Saved')
+   return a
+  }catch{msg.textContent=t('Nicht gespeichert. Eingaben, Uhrzeit und Verbindung prüfen.','Not saved. Check input, clock and connection.')}
+  finally{pending=false}
+ }
+ return run
+}
+ form96(card(2,'Proactive Care',''),t,op=>exchange62('pc96:'+op))
+function emotionalForm95(root,t,exchange,react=()=>{}){
+ const el=(p,tag,text='')=>{const x=document.createElement(tag);x.textContent=text;p.append(x);return x}
+ const button=(p,label,fn)=>{const x=el(p,'button',label);x.type='button';x.onclick=fn;return x}
+ const enc=v=>Array.from(new TextEncoder().encode(v),x=>x.toString(16).padStart(2,'0')).join('')
+ const dec=x=>new TextDecoder().decode(Uint8Array.from(x.match(/../g)||[],s=>parseInt(s,16)))
+ const labels=t(['Sehr schlecht','Schlecht','Okay','Gut','Sehr gut'],['Very bad','Bad','Okay','Good','Very good'])
+ const prompts=t(['Was würde dir gerade guttun?','Möchtest du einen ruhigen Moment oder jemandem erzählen, wie es dir geht?','Was ist dir heute aufgefallen?','Welchen Augenblick möchtest du behalten?','Mit wem würdest du deine Freude gern teilen?'],['What would feel helpful right now?','Would you like a quiet moment or to talk to someone?','What did you notice today?','Which moment would you like to keep?','Who might enjoy hearing your good news?'])
+ const memory=t(['Ein Ort, an den du gern zurückdenkst','Ein Mensch, der dich geprägt hat','Ein schöner gemeinsamer Moment'],['A place you remember fondly','Someone who shaped your life','A happy moment together'])
+ el(root,'p',t('Freiwillig und lokal. Ein Eintrag pro Tag, 14 Tage im Überblick. Keine automatische Weitergabe.','Optional and local. One entry per day for 14 days. No automatic sharing.'))
+ const status=el(root,'p');status.setAttribute('role','status')
+ let current=null,busy=false,entry=0,loaded=-1,loadedDay=0,seq='',timer=0
+ const box=el(root,'fieldset');box.disabled=true;box.style.cssText='min-width:0;margin:0;padding:0;border:0'
+ const today=el(box,'h3')
+ const choices=el(box,'div');choices.style.cssText='display:flex;flex-wrap:wrap;gap:6px'
+ labels.forEach((v,i)=>button(choices,(i+1)+' · '+v,()=>rate(i+1)))
+ button(choices,t('Heute auslassen','Skip today'),()=>rate(0))
+ const question=el(box,'p')
+ const graph=el(box,'div');graph.style.cssText='display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:12px 0;text-align:center'
+ graph.setAttribute('aria-label',t('Letzte sieben Tage','Last seven days'))
+ const diary=el(box,'details');el(diary,'summary',t('Tagebuch und Erinnerungen','Diary and memories'))
+ const selector=el(diary,'select');selector.style.maxWidth='100%'
+ const caption=el(diary,'p'),text=el(diary,'textarea');text.rows=3;text.maxLength=60;text.style.width='100%'
+ text.placeholder=t('Bis 60 UTF-8-Bytes','Up to 60 UTF-8 bytes')
+ const save=button(diary,t('Eintrag speichern','Save entry'),async()=>{
+  const x=enc(text.value.trim().replace(/[\x00-\x1f\x7f]+/g,' '))
+  if(x.length>120){status.textContent=t('Bitte kürzen. Umlaute zählen doppelt.','Please shorten. Accents use extra bytes.');return}
+  if(loaded!==entry||loadedDay!==current[3])return
+  const r=await run('entry,'+entry+','+loadedDay+','+x)
+  if(r)status.textContent=t('Lokal gespeichert','Saved locally')
+ })
+ save.disabled=text.disabled=true
+ async function readEntry(){
+  entry=Number(selector.value);loaded=-1;text.value='';save.disabled=text.disabled=true
+  const i=entry,r=await run('entry,'+i)
+  if(!r||i!==entry)return
+  loaded=i;loadedDay=r.ec[3];text.value=dec(r.text);save.disabled=text.disabled=false
+  caption.textContent=i>=14?memory[i-14]:prompts[r.ec[5+i]-1]||t('Was möchtest du festhalten?','What would you like to remember?')
+ }
+ selector.onchange=readEntry
+ button(diary,t('Eintrag öffnen','Open entry'),readEntry)
+ const training=el(box,'details');el(training,'summary',t('Mein Merkspiel','Memory practice'))
+ const challenge=el(training,'p'),answer=el(training,'input');answer.inputMode='numeric';answer.autocomplete='off';answer.disabled=true
+ const check=button(training,t('Prüfen','Check'),async()=>{
+  if(!seq||answer.disabled||!/^[1-3]+$/.test(answer.value))return
+  const ok=seq===answer.value;seq='';answer.disabled=check.disabled=true
+  if(await run('train,'+Number(ok)))challenge.textContent=ok?t('Gut gemerkt!','Well remembered!'):t('Noch eine Runde in Ruhe?','Try another round at your pace?')
+ })
+ check.disabled=true
+ button(training,t('Neue Runde','New round'),()=>{
+  clearTimeout(timer);answer.disabled=check.disabled=true;answer.value=''
+  seq=Array.from({length:current[2]},()=>1+Math.floor(Math.random()*3)).join('')
+  challenge.textContent=seq.split('').join('  ·  ')
+  timer=setTimeout(()=>{challenge.textContent=t('Welche Reihenfolge?','Which order?');answer.disabled=check.disabled=false;answer.focus()},1200+650*seq.length)
+ })
+ const opts=el(box,'details');el(opts,'summary',t('Tägliche Frage und Stimme','Daily check-in and voice'))
+ const at=el(el(opts,'label',t('Uhrzeit · leer = aus ','Time · blank = off ')),'input');at.type='time'
+ const sound=el(el(opts,'label',t('Stimme ','Voice ')),'input');sound.type='checkbox'
+ button(opts,t('Einstellungen speichern','Save settings'),async()=>{
+  const m=at.value?Number(at.value.slice(0,2))*60+Number(at.value.slice(3,5)):-1
+  if(await run('config,'+m+','+Number(sound.checked)))status.textContent=t('Gespeichert','Saved')
+ })
+ const op=button(root,t('Befinden öffnen','Open check-in'),()=>run('read'))
+ button(root,t('Emotional Care löschen','Erase Emotional Care'),async()=>{
+  if(!confirm(t('Befinden, Notizen, Erinnerungen und Einstellungen hier löschen?','Erase local ratings, entries, memories and settings?')))return
+  if(await run('erase')){
+   clearTimeout(timer);seq='';answer.value=text.value=caption.textContent=question.textContent=challenge.textContent='';loaded=-1
+   check.disabled=answer.disabled=text.disabled=save.disabled=true
+   status.textContent=t('Gelöscht','Deleted')
+  }
+ })
+ function display(x){
+  const first=!current||current[3]!==x[3];current=x
+  box.disabled=false;op.textContent=t('Aktualisieren','Refresh')
+  today.textContent=t('Heute · ','Today · ')+(labels[x[5]-1]||t('Wie geht es dir?','How are you?'))
+  const date=i=>new Date((x[3]-719468-i)*86400000).toLocaleDateString(t('de-DE','en-GB'),{day:'2-digit',month:'2-digit',timeZone:'UTC'})
+  graph.replaceChildren();selector.replaceChildren()
+  for(let i=6;i>=0;i--){
+   const c=el(graph,'div'),n=x[i+5]
+   const b=el(c,'div');b.style.cssText='height:62px;display:flex;align-items:end;justify-content:center'
+   const bar=el(b,'div');bar.style.cssText='background:#179b97;border-radius:4px;width:55%;height:'+n*12+'px'
+   el(c,'small',date(i));el(c,'div',n?String(n):'–')
+  }
+  for(let i=0;i<17;i++)el(selector,'option',i<14?date(i)+' · '+(labels[x[i+5]-1]||'–'):memory[i-14]).value=i
+  selector.value=String(entry)
+  if(first){text.value=question.textContent=caption.textContent='';save.disabled=text.disabled=true;loaded=-1}
+  at.value=x[0]<0?'':[Math.floor(x[0]/60),x[0]%60].map(v=>String(v).padStart(2,'0')).join(':')
+  sound.checked=!!x[1]
+ }
+ async function run(cmd){
+  if(busy)return
+  busy=true;status.textContent='…'
+  try{const r=await exchange(cmd);display(r.ec);status.textContent='';return r}
+  catch{status.textContent=t('Nicht bestätigt. Uhrzeit, Verbindung und Speicher prüfen.','Not confirmed. Check time, connection and storage.')}
+  finally{busy=false}
+ }
+ async function rate(n){
+  const r=await run('rate,'+n)
+  if(!r)return
+  question.textContent=n?prompts[n-1]:t('Heute keine weitere Frage.','No further question today.')
+  if(n)react(n,!!r.ec[1])
+ }
+ return {run,rate}
+}
+ emotionalForm95(card(2,t('Mein Befinden','My well-being'),''),t,op=>exchange62('ec95:'+op))
+ const readMed93=medicationForm93(card(2,t('Medikamente','Medication'),''),t,op=>exchange62('med93:'+op))
+ const readCare91=careForm91(card(2,'Care',''),t,op=>exchange62('care91:'+op))
+ const box85=card(4,'Voice Wizard · 10.0.1',t('1 · Aktivierungswort wählen. 2 · Nach dem Countdown zum Mini sprechen und pausieren. 3 · Einen Befehl lernen und testen. Gespeichert werden nur Klangmuster.','1 · Choose a wake phrase. 2 · After the countdown speak to the Mini and pause. 3 · Teach a command and test it. Only patterns are saved.'))
+ const phrases85=[t('Hey Nookik · Aktivierungswort','Hey Nookik · Wake phrase'),'Wie spät ist es?','Starte das Quiz','Zeig mir die Nachrichten','Wie geht es dir?','Geh schlafen','Wach auf','Sei leiser','Sei lauter']
  const status85=el('p',box85,t('Mikrofon aus','Microphone off'));status85.setAttribute('role','status')
- let gen85=0,live85=false
+function wave100(parent,t){
+ const box=document.createElement('div')
+ box.setAttribute('style','display:flex;align-items:center;gap:3px;height:84px;background:#08263a;border-radius:14px;padding:5px 12px;margin:9px 0;overflow:hidden')
+ box.setAttribute('role','meter');box.setAttribute('aria-label',t('Mikrofonpegel','Microphone level'));box.setAttribute('aria-valuemin','0');box.setAttribute('aria-valuemax','100')
+ const bars=Array.from({length:28},()=>{const b=document.createElement('span');box.append(b);return b})
+ const values=bars.map(()=>0)
+ parent.append(box)
+ function feed(level,threshold=400,clear=false){
+  if(clear)values.fill(0)
+  const n=Math.min(100,Math.round(100*Math.sqrt(Math.max(0,level)/Math.max(1200,threshold*4))))
+  values.shift();values.push(n);box.setAttribute('aria-valuenow',String(n))
+  bars.forEach((b,i)=>b.setAttribute('style','flex:1;min-width:1px;border-radius:5px;background:'+(values[i]>92?'#ffbf6a':values[i]>0?'#56e4d7':'#64869b')+';height:'+Math.max(3,values[i]*.74)+'px'))
+ }
+ feed(0)
+ return {box,feed}
+}
+
+ let gen85=0,live85=false,training100=-1,signal100=false
+ const dock100=el('div',box85),line100=el('p',dock100)
+ dock100.hidden=true;line100.setAttribute('role','status')
+ function wizard101(root,make,labels,choose,accept,discard,probe,offer){
+  root.setAttribute('style','display:block;flex:1 0 100%;box-sizing:border-box;width:100%;padding:14px;border:1px solid #359792;border-radius:20px;background:#10273b;color:white;margin:10px 0')
+  const grade=make('p',''),actions=make('div','')
+  actions.setAttribute('style','display:flex;gap:8px;flex-wrap:wrap')
+  function btn(de,en,fn){
+   const b=document.createElement('button');actions.append(b);b.type='button';b.textContent=t(de,en);b.onclick=fn
+   b.setAttribute('style','min-height:44px;white-space:normal;margin:0')
+   return b
+  }
+  const ok=btn('Übernehmen','Keep',accept),no=btn('Verwerfen','Discard',discard)
+  const next=btn('Weiter','Next',()=>choose(index)),test=btn('Erkennung testen','Test recognition',probe)
+  const more=btn('Dauerbetrieb einrichten','Set up always listening',offer)
+  let index=0
+  function state(active,valid=false,quality=0,counts=[],last=-1,testing=false){
+   ok.hidden=!active||testing;ok.disabled=!valid;no.hidden=!active
+   no.textContent=testing?t('Test beenden','End test'):t('Verwerfen','Discard')
+   const ready=!!counts[0]&&counts.slice(1).some(n=>n>0)
+   test.hidden=more.hidden=active||!ready
+   index=counts.findIndex((n,i)=>n===0&&i>last)
+   if(index<0)index=counts.findIndex(n=>n===0)
+   next.hidden=active||index<0
+   if(!next.hidden)next.textContent=t('Weiter mit ','Next · ')+labels[index]
+   grade.textContent=active?(testing?t('Nur Erkennung · keine Aktion','Recognition only · no action'):t('Nach der Sprechpause automatisch speichern oder „Übernehmen“ antippen.','Pause to save automatically or tap Keep.')):quality===1?t('🟢 Gute Aufnahme','🟢 Good sample'):quality===2?t('🟡 Brauchbare Aufnahme','🟡 Usable sample'):quality>=3?t('🔴 Bitte wiederholen','🔴 Try again'):''
+  }
+  state(false)
+  return state
+ }
+ let state101,counts101=[],testing101=false,base101=0
+ function finish101(op){
+  if(training100<0&&!testing101)return
+  return send85(op,++gen85)
+ }
+ function probe101(){
+  if(live85||always90)return
+  testing101=true;training100=-1
+  line100.textContent=t('Test startet …','Starting test …')
+  state101(true,false,0,[],-1,true)
+  return send85('probe',++gen85)
+ }
+ let waveUI100
+ function message100(text){
+  if(training100<0)return
+  line100.textContent=phrases85[training100]+' · '+text
+ }
+ function train100(i,row){
+  if((testing101||training100>=0)&&live85)return
+  training100=i;signal100=false;row.append(dock100);dock100.hidden=false
+  if(!waveUI100){
+   waveUI100=wave100(dock100,t)
+   state101=wizard101(dock100,(tag,v)=>el(tag,dock100,v),phrases85,i=>keys85[i].onclick(),()=>finish101('accept'),()=>finish101('stop'),probe101,()=>{begin90.scrollIntoView?.({block:'center'});begin90.focus?.()})
+  }
+  base101=counts101[i]||0;testing101=false;state101(true)
+  waveUI100.feed(0,400,true)
+  message100(t('Mini wird verbunden …','Connecting to Mini …'))
+  dock100.scrollIntoView?.({block:'nearest'})
+  return send85(String(i),++gen85)
+ }
  function button85(label,op){const b=el('button',box85,label);b.type='button';b.onclick=()=>send85(op,++gen85);return b}
- phrases85.push('Pomodoro','Würfel','Social Quiz',t('Eigener Skill','Custom skill'),'Magic Ball','Münzwurf','Memory','Reaktion','Glücksrad')
+ phrases85.push('Pomodoro','Würfel','Social Quiz',t('Eigener Skill','Custom skill'),'Magic Ball','Münzwurf','Memory','Reaktion','Glücksrad',t('Ich brauche Hilfe','I need help'))
  let always90=false,loaded90=false
  const box90=el('div',box85)
  el('h3',box90,t('Dauerhaft zuhören','Always listening'))
@@ -81,10 +593,28 @@
  begin90.type=end90.type='button'
  const info90=el('p',box90);info90.setAttribute('role','status')
  const fmt90=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')
+ const feedback901=[
+  '',t('Bitte zuerst den laufenden Mikrofontest oder Lernvorgang stoppen.','Stop the current microphone test or training first.'),
+  t('Touchscreen nicht bereit. Mini neu starten.','Touchscreen unavailable. Restart the Mini.'),
+  t('Mikrofoneingang nicht verfügbar. Mini neu starten.','Microphone unavailable. Restart the Mini.'),
+  t('Zuerst unten „Aktivierungswort“ antippen und z. B. „Hey Nuki“ einsprechen. Danach einen Befehl anlernen.','Tap Wake phrase below, record it, then train one command.'),
+  t('Noch ein Befehl fehlt. Unten z. B. „Wie spät ist es?“ antippen und einsprechen.','Train one command below, e.g. the time.'),
+  t('Speichern fehlgeschlagen. Gerätespeicher prüfen.','Could not save. Check device storage.'),
+  t('Bitte die offene Eingabe, Meldung oder das Spiel direkt am Mini beenden. Dann hier erneut tippen.','Close menus on the Mini and retry.'),
+  t('Zuerst Dauerbetrieb ausschalten.','Turn off always listening first.'),
+  t('Ruhezeit aktiv. Später versuchen.','Quiet hours active. Try later.'),
+  t('Audio belegt. Wiedergabe abwarten.','Audio busy. Wait for playback to finish.'),
+  t('Drei Muster gespeichert. Vor neuer Aufnahme eines löschen.','Three samples saved. Clear the slot before training again.')]
+ function minute901(input){
+  const m=/^([01]\d|2[0-3]):([0-5]\d)(?::00)?$/.exec(input.value)
+  return m?60*Number(m[1])+Number(m[2]):-1
+ }
  begin90.onclick=()=>{
-  const vals=[from90,to90].map(n=>n.valueAsNumber/60000)
-  if(vals.some(v=>!Number.isInteger(v)||v<0||v>=1440)||vals[0]===vals[1]){info90.textContent=t('Zeiten prüfen','Check time range');return}
-  send85('auto90'+Number(quiet90.checked)+vals.map(v=>String(v).padStart(4,'0')).join(''),++gen85)
+  const vals=quiet90.checked?[from90,to90].map(minute901):[1320,360]
+  if(vals.includes(-1)||vals[0]===vals[1]){info90.textContent=t('Bitte zwei unterschiedliche Uhrzeiten wählen.','Choose two different times.');return}
+  begin90.disabled=true
+  info90.textContent=t('Dauerbetrieb wird aktiviert …','Enabling always listening …')
+  return send85('auto90'+Number(quiet90.checked)+vals.map(v=>String(v).padStart(4,'0')).join(''),++gen85)
  }
  end90.onclick=()=>send85('off90',++gen85)
  const progress89=el('p',box85)
@@ -95,7 +625,7 @@
  const keys85=phrases85.map((v,i)=>{
   const row=el('div',box85),b=button85(v,String(i)),del=button85('×','drop'+i)
   del.setAttribute('aria-label',t('Löschen ','Delete ')+v)
-  row.append(b,del);row.hidden=i>=9;return b
+  b.onclick=()=>train100(i,row);row.append(b,del);row.hidden=i>=9;return b
  })
  const label86=el('label',box85,t('Empfindlichkeit ','Sensitivity '))
  const sense86=el('select',label86)
@@ -129,15 +659,32 @@
  function stop85(){if(always90){++gen85;live85=false;return}if(live85)send85('stop',++gen85)}
  async function send85(op,g){
   if(g!==gen85)return
-  if(!/^(yes|bad|fix)/.test(op)&&!op.startsWith("drop")&&!['stop','erase','read','off90'].includes(op)&&live85)return send85('read',g)
+  if(!/^\d+$/.test(op)&&!/^(yes|bad|fix|auto90)/.test(op)&&!op.startsWith("drop")&&!['accept','probe','stop','erase','read','off90'].includes(op)&&live85)return send85('read',g)
   live85=true
   try{
-   const [mask,on,id,armed,ready,counts,sense,noise,threshold,quality,wakes,commands,rejected,expired,pending,nonce,installed,extra,query,spoken,enabled90,listening90,q90,a90,b90,quietNow90]=(await exchange62('vc85:'+op)).vc85
+   const answer901=await exchange62('vc85:'+op)
+   if(g!==gen85)return
+   if(answer901.voiceError){
+    live85=false;begin90.disabled=false
+    info90.textContent=status85.textContent=feedback901[answer901.voiceError]||t('Gerät prüfen','Check device')
+    if(testing101)line100.textContent=status85.textContent
+    message100(status85.textContent);training100=-1;testing101=false;state101?.(false)
+    return
+   }
+   const [mask,on,id,armed,ready,counts,sense,noise,threshold,quality,wakes,commands,rejected,expired,pending,nonce,installed,extra,query,spoken,enabled90,listening90,q90,a90,b90,quietNow90,clock901,page901,err901,level100,peak100,sample100,countdown101]=answer901.vc85
    if(g!==gen85)return
    live85=!!on;always90=!!enabled90
    if(!loaded90||enabled90){loaded90=true;from90.value=fmt90(a90);to90.value=fmt90(b90);quiet90.checked=!!q90}
    begin90.disabled=!!on||always90;from90.disabled=to90.disabled=quiet90.disabled=always90
-   info90.textContent=!always90?t('Dauerbetrieb aus','Always listening off'):listening90?t('Mikrofon aktiv · lokal','Microphone active · local'):quietNow90?t('Pause · Ruhezeit oder Uhrzeit fehlt','Paused · quiet hours or clock unavailable'):t('Pause · warte auf Startbildschirm oder Audioende','Paused · waiting for home screen or audio')
+   const missing901=!(mask&1)?4:!(mask&(510|(installed<<9)))?5:0
+   info90.textContent=!always90?(on?feedback901[1]:missing901?feedback901[missing901]:t('Bereit. Dauerbetrieb aktivieren.','Ready to enable.')):
+    listening90?t('✓ Dauerbetrieb aktiv · Mikrofon hört lokal zu','✓ Enabled · listening locally'):
+    !clock901?t('Gespeichert · warte auf Uhrzeit. WLAN und Zeitsynchronisation prüfen.','Saved · waiting for time sync. Check Wi-Fi.'):
+    quietNow90?t('Gespeichert · Pause während der Ruhezeit.','Saved · paused during quiet hours.'):
+    page901?t('Gespeichert · am Mini zum Startbildschirm zurückkehren.','Saved · return to the Mini home screen.'):
+    query?t('Gespeichert · bitte die Rückfrage beantworten.','Saved · answer the pending question.'):
+    err901&&err901!==2?t('Gespeichert · Mikrofoneingang prüfen.','Saved · check microphone.'):
+    t('Gespeichert · Mikrofon startet nach der Audioausgabe.','Saved · waiting for audio to finish.')
    toggle84.disabled=always90
    reset87.disabled=clear88.disabled=!!on
    query89=!!query
@@ -150,7 +697,7 @@
     ask88.textContent=(query?t('Meinst du ','Did you mean '):t('Richtig erkannt? ','Recognized correctly? '))+phrases85[pending]+' '
     if(nonce!==token88){
      fix89.replaceChildren();el('option',fix89,t('Gemeint war …','I meant …')).value=''
-     phrases85.forEach((v,i)=>{if(i&&i!==pending&&(i<9||(installed&(1<<(i-9)))))el('option',fix89,v).value=i})
+     phrases85.forEach((v,i)=>{if(i&&i!==18&&i!==pending&&(i<9||(installed&(1<<(i-9)))))el('option',fix89,v).value=i})
      token88=nonce;clearTimeout(hide88);note88.textContent=''
      hide88=setTimeout(()=>{feedback88.hidden=true},30000)
     }
@@ -162,18 +709,38 @@
    quality87.textContent=(ready?t('Umgebungspegel ','Noise level ')+noise+t(' · Schwelle ',' · Threshold ')+threshold:'')+(quality?t(' · Aufnahme · ',' · Sample · ')+grades[quality]:'')
    summary87.textContent=t('Seit Neustart oder Reset · Aktivierungen ','Since boot or reset · Wakes ')+wakes+t(' · Befehle erkannt ',' · Commands recognized ')+commands+t(' · Verworfen ',' · Rejected ')+rejected+t(' · Zeitfenster abgelaufen ',' · Expired ')+expired
    sense86.value=String(sense);sense86.disabled=!!on
-   let trained89=0,total89=0,examples89=0
+   counts101=[];let trained89=0,total89=0,examples89=0
    keys85.forEach((b,i)=>{
     const present=i<9||!!(installed&(1<<(i-9)))
     b.parentElement.hidden=!present
-    const n=((i<9?counts:extra)>>(2*(i%9)))&3
-    if(present){total89++;examples89+=n;if(n)trained89++}
+    const n=((i<9?counts:extra)>>(2*(i<9?i:i-9)))&3
+    counts101[i]=present?n:-1;if(present){total89++;examples89+=n;if(n)trained89++}
     b.disabled=always90||!!on||n>=3;b.textContent=phrases85[i]+' · '+n+'/3'})
    progress89.textContent=trained89+' / '+total89+t(' angelernt · ',' trained · ')+examples89+t(' Beispiele',' samples')
    status85.textContent=on?(!ready?t('Kalibriere · kurz still bleiben…','Quiet please…'):armed?t('Befehl sagen','Say command'):t('Jetzt sprechen','Speak now')):id===-5?t('Nicht gespeichert · erneut versuchen','Not saved · retry'):id===-4?t('Speicher voll oder Schreibfehler','Storage full or write failed'):id===-2?t('Gelernt · Mikrofon aus','Learned · Mic off'):id>0?phrases85[id]+' ✓':t('Mikrofon aus','Mic off')
    if(always90&&!on)status85.textContent=t('Mikrofon pausiert','Microphone paused')
-   if((on||always90)&&!document.hidden)setTimeout(()=>send85('read',g),always90?1200:500)
-  }catch{if(g===gen85){live85=false;status85.textContent=t('Startbildschirm, Verbindung und Lernmuster prüfen.','Check home screen, connection and patterns.')}}
+   if(testing101){
+    if(on)waveUI100.feed(level100||0,threshold)
+    line100.textContent=on?(!ready?t('Kurz still bleiben …','Quiet please …'):armed?t('✓ Jetzt Befehl sagen','✓ Say command now'):t('Aktivierungswort sagen','Say wake phrase')):id>0?'✓ '+phrases85[id]+t(' erkannt',' recognized'):op==='stop'?t('Test beendet','Test ended'):t('Nicht erkannt · Test wiederholen','Not recognized · retry')
+    if(!on){testing101=false;state101(false,false,0,counts101)}
+   }
+   if(training100>=0){
+    if(on&&typeof level100==='number')waveUI100.feed(level100,threshold)
+    signal100=signal100||!!sample100
+    const text=on?(countdown101?t("Ruhe · ","Quiet · ")+countdown101:ready&&sample100?t('Signal erkannt · danach kurz still bleiben','Signal detected · pause after speaking'):status85.textContent):op==='stop'&&counts101[training100]<=base101?t('Verworfen · kein neues Muster','Discarded · no new sample'):id===-2||counts101[training100]>base101?t('✓ Muster gespeichert','✓ Pattern saved'):id===-5?grades[quality]||status85.textContent:id===-4?status85.textContent:err901?t('Mikrofon unterbrochen. Mikrofontest starten.','Microphone interrupted. Run the microphone test.'):signal100?t('Nicht gespeichert. Bitte erneut versuchen.','Not saved. Please retry.'):t('Keine Sprache erkannt. Mikrofontest starten.','No speech detected. Run the microphone test.')
+    message100(text)
+    state101(!!on,!!ready&&sample100>=12,on||op==='stop'?0:quality,counts101,id===-2?training100:-1)
+    if(!on)waveUI100.feed(0,400,true)
+    if(!on)training100=-1
+   }
+   if((on||always90)&&!document.hidden)setTimeout(()=>send85('read',g),always90?1200:training100>=0||testing101?130:500)
+  }catch(error){if(g===gen85){
+   live85=false;begin90.disabled=false
+   info90.textContent=status85.textContent=error.message==='pair'?t('Bitte den Mini zuerst koppeln.','Pair your Mini first.'):t('Keine Bestätigung. Kopplung, Verbindung und Startbildschirm am Mini prüfen.','No confirmation. Check pairing, connection and Mini home screen.')
+   if(testing101)line100.textContent=status85.textContent
+    message100(status85.textContent);training100=-1;testing101=false;state101?.(false)
+   keys85.forEach(b=>b.disabled=false)
+  }}
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop85();else if(box90.getClientRects().length)refresh86()})
  window.addEventListener('pagehide',stop85)
@@ -206,7 +773,7 @@
  toggle84.onclick=()=>{if(active84)return close84();active84=true;toggle84.textContent=t('Mikrofon stoppen','Stop microphone');poll84('start',++session84)}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)close84()})
  window.addEventListener('pagehide',close84)
- const diag=card(4,t('Health Monitor · 9.0.0','Health Monitor · 9.0.0'),t('Lokale Messwerte seit dem Start. Die letzte Phase ist ein Hinweis auf den Zeitpunkt, keine Fehlerursache.','Local readings since startup. The last phase indicates timing only.'))
+ const diag=card(4,t('Health Monitor · 10.0.1-rc1','Health Monitor · 10.0.1-rc1'),t('Lokale Messwerte seit dem Start. Die letzte Phase ist ein Hinweis auf den Zeitpunkt, keine Fehlerursache.','Local readings since startup. The last phase indicates timing only.'))
  const badge82=el('strong',diag,t('Noch keine Messung','Awaiting data'))
  badge82.style.cssText='display:block;margin:12px 0;font-size:18px'
  const progress82=el('progress',diag)
@@ -273,7 +840,7 @@
    const resetName=n=>n===4?t('Programmabsturz','Panic'):n===9?t('Spannungseinbruch','Brownout'):[5,6,7].includes(n)?t('Zeitüberschreitung','Watchdog'):String(n)
    metric(t('Fehlerstarts seit RTC-Reset','Fault boots since RTC reset'),count)
    if(count)metric(t('Letzter Fehler','Last fault'),resetName(reason)+' · '+phases[stage]+' · '+seconds+' s')
-   snapshot82={version:'9.0.0',source:'M02',uptimeSeconds:a[0],freeBytes:a[6],minFreeBytes:a[7],largestBlock:a[8],psramFreeBytes:a[10],lowPS,windows,elapsedSeconds:elapsed,flags,verdict,faults:count,lastFault:{reason,stage,seconds},touchResets:a[15],wifiDrops:a[16],maxLoopMs:a[19]}
+   snapshot82={version:'10.0.1-rc1',source:'M02',uptimeSeconds:a[0],freeBytes:a[6],minFreeBytes:a[7],largestBlock:a[8],psramFreeBytes:a[10],lowPS,windows,elapsedSeconds:elapsed,flags,verdict,faults:count,lastFault:{reason,stage,seconds},touchResets:a[15],wifiDrops:a[16],maxLoopMs:a[19]}
    save82.disabled=false
   }catch{stop82();save82.disabled=true;badge82.textContent=t('⚪ Keine aktuellen Daten','⚪ No current data');result.textContent=t('Abruf fehlgeschlagen. Verbindung und Kopplung prüfen.','Read failed. Check connection and pairing.')}
   finally{refresh.disabled=false}
@@ -319,8 +886,8 @@
  const path62={profile:'profile61',night:'night',activities:'hobby',traits:'traits63'}
  async function exchange62(c){
   if(!key)throw Error('pair')
-  const response=await fetch('/v1',{method:'POST',headers:{'X-Nookik':c,'X-Device-Key':key},signal:AbortSignal.timeout(15000)})
-  if(!response.ok)throw Error('device')
+  const response=await fetch('/v1',{method:'POST',headers:{'X-Nookik':c,'X-Device-Key':key},signal:globalThis.AbortSignal?.timeout?.(15000)})
+  if(!response.ok)throw Error(response.status===401?'pair':'device')
   return response.json()
  }
  NCP62.receiver(ncpPanel,t,{
@@ -541,7 +1108,7 @@
    nodes.forEach(x=>x.classList.toggle('off52',n!==i))
    tabs[n].setAttribute('aria-current',n===i?'page':'false')
   })
-  if(read){if(i===4)reload61();window.scrollTo(0,0);if(i===2)nightSync(false);if(i===1||i===2)sync();if(i===1){evolution75.run();readBond();diary();initiative();environment();hobbies()}}
+  if(read){if(i===4)reload61();window.scrollTo(0,0);if(i===2){nightSync(false);readCare91().finally(readMed93)}if(i===1||i===2)sync();if(i===1){evolution75.run();readBond();diary();initiative();environment();hobbies()}}
  }
  let seen43=false
  const watch=new MutationObserver(()=>{
