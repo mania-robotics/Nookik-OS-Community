@@ -13,6 +13,7 @@ void open(){
   deadline=millis()+120000; tries=5;
 }
 bool revoke(){
+  Mic84::disable90();
   if(!storageOK||(prefs.isKey("phone44")&&!prefs.remove("phone44")))return false;
   memset(token,0,sizeof token);pin[0]=0;tries=0;
   free(Pack42::stage);Pack42::stage=nullptr;Pack42::used=0;

@@ -30,6 +30,6 @@ void draw(uint32_t now){
   MiniDisplay::Frame frame{panel.getFramebuffer(),int(face.turns),nullptr,0,-1};
   frame.clockFace(t.tm_hour,t.tm_min,t.tm_sec,int(4*bob),int(7*bob),date,valid,Net::online,Inbox::icon);
   if(Inbox::icon)Inbox::envelope();
-  panel.flush();
+  Mic84::badge90();panel.flush();
 }
 }

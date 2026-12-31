@@ -28,7 +28,7 @@
   pages.push(groups[i].map(x=>$(x)).filter(Boolean))
  }
  host.insertBefore($('#lifePanel'),$('#learn13'))
- $('#caption').textContent='Companion Intelligence · 8.9.0'
+ $('#caption').textContent='Companion Intelligence · 9.0.0'
  const play=el('button',$('#lifePanel'),t('Mimik ansehen · 14 s','Preview motion · 14 s'),'cta')
  const hint=el('p',$('#lifePanel'))
  hint.setAttribute('role','status')
@@ -61,14 +61,34 @@
   const response=await send('rotation:launch61'+k)
   status.textContent=response?.opened?t('Weiter auf dem Mini','Continue on Mini'):t('Bitte Menü schließen und Schlafzeit prüfen.','Close the menu and check night hours.')
  }
- const box85=card(4,'Hey Nookik · Beta',t('Am Mini auf dem Startbildschirm jede gewünschte Phrase einzeln anlernen. Erst nach „Jetzt sprechen“ reden. Pro Satz bis zu drei Aufnahmen. Das Gerät speichert Klangmuster dauerhaft bis zum Löschen, keine Tondateien. Danach Zuhören starten, „Hey Nookik“ sagen, kurz pausieren und innerhalb von 6 Sekunden einen Befehl sprechen.','Teach each German phrase on the Mini home screen after the prompt. Up to three samples per phrase. Patterns persist until erased. No audio files. Start listening, say Hey Nookik, pause and speak within 6 seconds.'))
- const phrases85=['Hey Nookik','Wie spät ist es?','Starte das Quiz','Zeig mir die Nachrichten','Wie geht es dir?','Geh schlafen','Wach auf','Sei leiser','Sei lauter']
+ const box85=card(4,'Voice · 9.0',t('Am Mini auf dem Startbildschirm jede gewünschte Phrase einzeln anlernen. Erst nach „Jetzt sprechen“ reden. Pro Satz bis zu drei Aufnahmen. Das Gerät speichert Klangmuster dauerhaft bis zum Löschen, keine Tondateien. Danach Zuhören starten, Aktivierungswort sagen, kurz pausieren und innerhalb von 6 Sekunden einen Befehl sprechen.','Teach each German phrase on the Mini home screen after the prompt. Up to three samples per phrase. Patterns persist until erased. No audio files. Start listening, say your wake phrase, pause and speak within 6 seconds.'))
+ const phrases85=[t('Aktivierungswort','Wake phrase'),'Wie spät ist es?','Starte das Quiz','Zeig mir die Nachrichten','Wie geht es dir?','Geh schlafen','Wach auf','Sei leiser','Sei lauter']
  const status85=el('p',box85,t('Mikrofon aus','Microphone off'));status85.setAttribute('role','status')
  let gen85=0,live85=false
  function button85(label,op){const b=el('button',box85,label);b.type='button';b.onclick=()=>send85(op,++gen85);return b}
  phrases85.push('Pomodoro','Würfel','Social Quiz',t('Eigener Skill','Custom skill'),'Magic Ball','Münzwurf','Memory','Reaktion','Glücksrad')
+ let always90=false,loaded90=false
+ const box90=el('div',box85)
+ el('h3',box90,t('Dauerhaft zuhören','Always listening'))
+ el('p',box90,t('Lokal auf dem Mini, auch nach Neustart und ohne offene App. Nur auf dem Startbildschirm. Zum Abschalten oben auf MIC oder Zzz tippen. Nachtzeiten gelten zusätzlich.','Local on the Mini, even after reboot and without the app. Home screen only. Tap MIC or Zzz to turn off. Night hours also apply.'))
+ const quiet90=el('input',el('label',box90,t(' Zusätzliche Ruhezeit',' Extra quiet hours')));quiet90.type='checkbox'
+ function hour90(label,value){
+  const n=el('input',el('label',box90,label));n.type='time';n.value=value;return n
+ }
+ const from90=hour90(t('Von','From'),'22:00'),to90=hour90(t('Bis','To'),'06:00')
+ const begin90=el('button',box90,t('Dauerbetrieb aktivieren','Enable always listening'))
+ const end90=el('button',box90,t('Mikrofon ausschalten','Turn microphone off'))
+ begin90.type=end90.type='button'
+ const info90=el('p',box90);info90.setAttribute('role','status')
+ const fmt90=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')
+ begin90.onclick=()=>{
+  const vals=[from90,to90].map(n=>n.valueAsNumber/60000)
+  if(vals.some(v=>!Number.isInteger(v)||v<0||v>=1440)||vals[0]===vals[1]){info90.textContent=t('Zeiten prüfen','Check time range');return}
+  send85('auto90'+Number(quiet90.checked)+vals.map(v=>String(v).padStart(4,'0')).join(''),++gen85)
+ }
+ end90.onclick=()=>send85('off90',++gen85)
  const progress89=el('p',box85)
- el('p',box85,t('Pro Aktion bis zu drei eigene Formulierungen einsprechen, z. B. „Uhrzeit“ und „Wie spät ist es?“. Der Aktivierungssatz bleibt Hey Nookik.','Teach up to three spoken alternatives per action. Keep the wake phrase Hey Nookik.'))
+ el('p',box85,t('Pro Aktion bis zu drei eigene Formulierungen einsprechen, z. B. „Uhrzeit“ und „Wie spät ist es?“. Für ein eigenes Aktivierungswort die erste Reihe löschen und z. B. „Hey Nuki“ neu einsprechen.','Teach up to three spoken alternatives per action. Clear the first row and train a custom wake phrase.'))
  const say89=el('input',box85);say89.type='checkbox'
  const sayLabel89=el('label',box85,t(' Gesprochenes Okay · außer beim Einschlafen',' Spoken OK · except when falling asleep'));sayLabel89.prepend(say89)
  say89.onchange=()=>send85(say89.checked?'say1':'say0',++gen85)
@@ -106,15 +126,19 @@
  const quality87=el('p',box85),summary87=el('p',box85)
  quality87.setAttribute('role','status')
  const reset87=button85(t('Statistik zurücksetzen','Reset statistics'),'reset87')
- function stop85(){if(live85)send85('stop',++gen85)}
+ function stop85(){if(always90){++gen85;live85=false;return}if(live85)send85('stop',++gen85)}
  async function send85(op,g){
   if(g!==gen85)return
-  if(!/^(yes|bad|fix)/.test(op)&&!op.startsWith("drop")&&!['stop','erase','read'].includes(op)&&live85)return send85('read',g)
+  if(!/^(yes|bad|fix)/.test(op)&&!op.startsWith("drop")&&!['stop','erase','read','off90'].includes(op)&&live85)return send85('read',g)
   live85=true
   try{
-   const [mask,on,id,armed,ready,counts,sense,noise,threshold,quality,wakes,commands,rejected,expired,pending,nonce,installed,extra,query,spoken]=(await exchange62('vc85:'+op)).vc85
+   const [mask,on,id,armed,ready,counts,sense,noise,threshold,quality,wakes,commands,rejected,expired,pending,nonce,installed,extra,query,spoken,enabled90,listening90,q90,a90,b90,quietNow90]=(await exchange62('vc85:'+op)).vc85
    if(g!==gen85)return
-   live85=!!on
+   live85=!!on;always90=!!enabled90
+   if(!loaded90||enabled90){loaded90=true;from90.value=fmt90(a90);to90.value=fmt90(b90);quiet90.checked=!!q90}
+   begin90.disabled=!!on||always90;from90.disabled=to90.disabled=quiet90.disabled=always90
+   info90.textContent=!always90?t('Dauerbetrieb aus','Always listening off'):listening90?t('Mikrofon aktiv · lokal','Microphone active · local'):quietNow90?t('Pause · Ruhezeit oder Uhrzeit fehlt','Paused · quiet hours or clock unavailable'):t('Pause · warte auf Startbildschirm oder Audioende','Paused · waiting for home screen or audio')
+   toggle84.disabled=always90
    reset87.disabled=clear88.disabled=!!on
    query89=!!query
    say89.checked=!!spoken;say89.disabled=!!on
@@ -144,13 +168,14 @@
     b.parentElement.hidden=!present
     const n=((i<9?counts:extra)>>(2*(i%9)))&3
     if(present){total89++;examples89+=n;if(n)trained89++}
-    b.disabled=!!on||n>=3;b.textContent=phrases85[i]+' · '+n+'/3'})
+    b.disabled=always90||!!on||n>=3;b.textContent=phrases85[i]+' · '+n+'/3'})
    progress89.textContent=trained89+' / '+total89+t(' angelernt · ',' trained · ')+examples89+t(' Beispiele',' samples')
    status85.textContent=on?(!ready?t('Kalibriere · kurz still bleiben…','Quiet please…'):armed?t('Befehl sagen','Say command'):t('Jetzt sprechen','Speak now')):id===-5?t('Nicht gespeichert · erneut versuchen','Not saved · retry'):id===-4?t('Speicher voll oder Schreibfehler','Storage full or write failed'):id===-2?t('Gelernt · Mikrofon aus','Learned · Mic off'):id>0?phrases85[id]+' ✓':t('Mikrofon aus','Mic off')
-   if(on)setTimeout(()=>send85('read',g),500)
+   if(always90&&!on)status85.textContent=t('Mikrofon pausiert','Microphone paused')
+   if((on||always90)&&!document.hidden)setTimeout(()=>send85('read',g),always90?1200:500)
   }catch{if(g===gen85){live85=false;status85.textContent=t('Startbildschirm, Verbindung und Lernmuster prüfen.','Check home screen, connection and patterns.')}}
  }
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop85()})
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop85();else if(box90.getClientRects().length)refresh86()})
  window.addEventListener('pagehide',stop85)
  const voice84=card(4,t('Mikrofon testen','Microphone test'),t('20 Sekunden · Zuerst 2 Sekunden ruhig bleiben, dann sprechen. Keine Speicherung. Wiedergabe beendet den Test.','20 seconds · Stay quiet for two seconds, then speak. No storage. Playback ends the test.'))
  const meter84=el('progress',voice84);meter84.max=100;meter84.value=0;meter84.style.width='100%';meter84.setAttribute('aria-label',t('Pegel','Level'))
@@ -181,7 +206,7 @@
  toggle84.onclick=()=>{if(active84)return close84();active84=true;toggle84.textContent=t('Mikrofon stoppen','Stop microphone');poll84('start',++session84)}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)close84()})
  window.addEventListener('pagehide',close84)
- const diag=card(4,t('Health Monitor · 8.9.0','Health Monitor · 8.9.0'),t('Lokale Messwerte seit dem Start. Die letzte Phase ist ein Hinweis auf den Zeitpunkt, keine Fehlerursache.','Local readings since startup. The last phase indicates timing only.'))
+ const diag=card(4,t('Health Monitor · 9.0.0','Health Monitor · 9.0.0'),t('Lokale Messwerte seit dem Start. Die letzte Phase ist ein Hinweis auf den Zeitpunkt, keine Fehlerursache.','Local readings since startup. The last phase indicates timing only.'))
  const badge82=el('strong',diag,t('Noch keine Messung','Awaiting data'))
  badge82.style.cssText='display:block;margin:12px 0;font-size:18px'
  const progress82=el('progress',diag)
@@ -248,7 +273,7 @@
    const resetName=n=>n===4?t('Programmabsturz','Panic'):n===9?t('Spannungseinbruch','Brownout'):[5,6,7].includes(n)?t('Zeitüberschreitung','Watchdog'):String(n)
    metric(t('Fehlerstarts seit RTC-Reset','Fault boots since RTC reset'),count)
    if(count)metric(t('Letzter Fehler','Last fault'),resetName(reason)+' · '+phases[stage]+' · '+seconds+' s')
-   snapshot82={version:'8.9.0',source:'M02',uptimeSeconds:a[0],freeBytes:a[6],minFreeBytes:a[7],largestBlock:a[8],psramFreeBytes:a[10],lowPS,windows,elapsedSeconds:elapsed,flags,verdict,faults:count,lastFault:{reason,stage,seconds},touchResets:a[15],wifiDrops:a[16],maxLoopMs:a[19]}
+   snapshot82={version:'9.0.0',source:'M02',uptimeSeconds:a[0],freeBytes:a[6],minFreeBytes:a[7],largestBlock:a[8],psramFreeBytes:a[10],lowPS,windows,elapsedSeconds:elapsed,flags,verdict,faults:count,lastFault:{reason,stage,seconds},touchResets:a[15],wifiDrops:a[16],maxLoopMs:a[19]}
    save82.disabled=false
   }catch{stop82();save82.disabled=true;badge82.textContent=t('⚪ Keine aktuellen Daten','⚪ No current data');result.textContent=t('Abruf fehlgeschlagen. Verbindung und Kopplung prüfen.','Read failed. Check connection and pairing.')}
   finally{refresh.disabled=false}

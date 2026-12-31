@@ -6,7 +6,7 @@
     "component": {
       "type": "firmware",
       "name": "Nookik OS",
-      "version": "8.9.0-dev",
+      "version": "9.0.0-dev",
       "bom-ref": "nookik-os"
     }
   },
@@ -1046,7 +1046,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "abe9a550a02e6874715f3b6370ec251c3cdbfb054d1039cdb113477afdca3d5d"
+          "content": "0b6062245f7fa776105c6ee0eff5fdef66b7ad26b9f30cc1e08495a3cdd6a8be"
         }
       ],
       "licenses": [
@@ -1065,7 +1065,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3c2895cfe18785e9567eb3ccdaf2a5a3b26c87c11912e462cc861bd2609a9c82"
+          "content": "95c70d5164ae38a5e767ca740af9380e35d4cea7620ef1d17d56b164a85181d4"
         }
       ],
       "licenses": [
@@ -1381,7 +1381,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d1f40b1fe12093f46b11e1d825fab5e760f597f6eda017bd0dd3ff376cd8e886"
+          "content": "af6dd73250a3167eded18e0ad752bea4d2a3b4b627d2a6055fcf4926e6ad3d15"
         }
       ],
       "licenses": [
@@ -1419,7 +1419,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "77aa196e18f70c0981e059c8555244b91f1acaaa48cc17a94f411f1006e408ba"
+          "content": "8c54e53adf1c6231b11b47df75b32ea8a1adcdad1ac7a8291e8e9b8e4d43b410"
         }
       ],
       "licenses": [
@@ -1552,7 +1552,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5b8cbfb5de816f5c8b31e343d96bb96daef2e54ec957eff27b39b0a8b1cac7ac"
+          "content": "2f343ec2f410f9f286b2841d73e29b3b3ad78aa8918215b1a8db1edd7279514a"
         }
       ],
       "licenses": [
@@ -1647,7 +1647,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e7ca985507a6c69d8701839b23f3a7f6cee54752271406c3a96017bebdf4c390"
+          "content": "94e4b653d6b6156921bf26c9e4987f23ad13815f19a13f1057894147a5586c1f"
         }
       ],
       "licenses": [
@@ -1837,7 +1837,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3887822e77b53e3acaee8ea5700ddf8b9dc8c644db12d6cd64433b988f4d7c18"
+          "content": "de0d5c56a089d0d9567e1012bc06f2aefd92fcc98a847b07944c29f7dbee5c0f"
         }
       ],
       "licenses": [
@@ -2042,7 +2042,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "20762493e14bd894d0dcddd2b51fd853a427549578984c81099c4f50abd3984c"
+          "content": "4ed9ea6d3d9b72961a28cf7dadd6d8a58565dcc20012765d3b2c8673b3a993ca"
         }
       ]
     },
@@ -2580,6 +2580,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Listening90.h",
+      "name": "core/Listening90.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94fb458149bdf8b630eaa2e1b33a8bd70d54aaba89b4c16b480eb3d9c564a8ad"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/Living51.h",
       "name": "core/Living51.h",
       "description": "Repository file",
@@ -3023,7 +3042,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2a9f045e810daa849772a4b3f89a0c9ba6ef9749572b844d0e26fdeae3ffa830"
+          "content": "330ec508432cad70056a871c2fd74d2e163dda7db01391e3cd91ec569140394b"
         }
       ],
       "licenses": [
@@ -4099,7 +4118,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1c7845ce998218f90d9959e3d61d67ed9060252c3236269154c7511e3cd196cd"
+          "content": "cbaf966f0c6c6923349e952b983ed547d2e52c3aef33adee94430070ab827806"
         }
       ],
       "licenses": [

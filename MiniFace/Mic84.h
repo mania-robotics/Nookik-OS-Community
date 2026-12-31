@@ -1,17 +1,30 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 #include "Voice84.h"
+#include "Listening90.h"
 namespace Mic84 {
 static Voice84::Meter meter;
 static bool on=false,available=false;
 static unsigned error=0,runs=0;
 static uint32_t started=0,last=0;
+#ifdef ARDUINO
+Listening90::Settings config90;
+bool auto90=false,loaded90=false;
+uint32_t wait90=0;
+bool quiet90(){
+ uint32_t day=0;
+ return config90.blocked(UI::time31(time(nullptr),day),UI::nightNow52());
+}
+#endif
 static int16_t frame[640];
 bool reg(uint8_t addr,uint8_t val){
  Wire.beginTransmission(0x40);Wire.write(addr);Wire.write(val);
  return Wire.endTransmission()==0;
 }
 void stop(){
+#ifdef ARDUINO
+ if(auto90){wait90=millis()+1250;auto90=false;}
+#endif
 #ifdef NK_CONTROL85
  Control85::cancel();
 #endif
@@ -22,7 +35,14 @@ void stop(){
  if(!ok)error=4;
  memset(frame,0,sizeof frame);meter=Voice84::Meter{};
 }
-bool busy(){return speech.load()>=0||greetingPending||!speaker||UI::nightNow52()||Net::ota||!Net::online;}
+bool busy(){
+#ifdef ARDUINO
+ if(quiet90()||(!auto90&&!Net::online))return true;
+#else
+ if(UI::nightNow52()||!Net::online)return true;
+#endif
+ return speech.load()>=0||greetingPending||!speaker||Net::ota;
+}
 void start(){
  if(on)return;
  error=0;
@@ -38,17 +58,70 @@ void start(){
  if(i2s_channel_enable(sound.rxChan())!=ESP_OK){stop();error=1;return;}
  runs=audioRuns.load();last=started=millis();
 }
+#ifdef ARDUINO
+bool store90(Listening90::Settings next){
+ if(!storageOK||prefs.putUInt("listen90",next.encode())!=4)return false;
+ config90=next;loaded90=true;return true;
+}
+void disable90(){
+ stop();Control85::pending88.id=0;Control85::ask89=false;
+ if(config90.enabled){
+  config90.enabled=false;
+  if(!store90(config90)){if(!prefs.remove("listen90"))error=4;}
+ }
+}
+bool mute90(int x,int y){
+ if(!(on||config90.enabled)||abs(x-233)>57||abs(y-55)>30)return false;
+ disable90();repaint=true;screen.fillScreen(0);return true;
+}
+void badge90(){
+ if(!on&&!config90.enabled)return;
+ bool armed=on&&Control85::active&&Control85::engine&&Control85::engine->armed;
+ uint16_t color=on?UI::mint:UI::muted;
+ panel.fillRoundRect(183,34,100,42,18,UI::bg);
+ panel.fillRoundRect(201,43,10,16,5,color);
+ panel.drawFastHLine(198,61,16,color);panel.drawFastVLine(206,62,5,color);
+ UI::label(on?(armed?"OK":"MIC"):"Zzz",246,55,20,color,62);
+}
+void service90(){
+ if(!loaded90&&storageOK){
+  loaded90=true;config90.decode(prefs.getUInt("listen90",0));
+ }
+ if(!config90.enabled)return;
+ uint32_t now=millis();
+ if(!touchOK||page||Net::ota||quiet90()||speech.load()>=0||greetingPending||
+    (Control85::ask89&&Control85::pending88.current(now))){
+  if(auto90)stop();
+  wait90=now+800;return;
+ }
+ if(on||(wait90&&int32_t(now-wait90)<0))return;
+ wait90=now+5000;
+ if(!Control85::load86())return;
+ auto &e=*Control85::engine;
+ if(!(e.mask&1)||!(e.mask&(254u|256u|(Control85::skills89()<<9))))return;
+ auto90=true;start();
+ if(!on){auto90=false;return;}
+ Control85::cal87={};e.reset(-1);e.wakeOnly=true;
+ Control85::active=true;Control85::result=-1;
+}
+#endif
 void tick(){
  if(!on)return;
  uint32_t now=millis();
  uint32_t limit=20000;
 #ifdef NK_CONTROL85
   if(Control85::active){
+#ifdef ARDUINO
+   if(auto90)limit=0;
+   else
+#endif
+   {
    if(now-Control85::ping>4000){stop();return;}
    if(Control85::engine->target<0)limit=300000;
+   }
   }
 #endif
- if(now-started>=limit||busy()||runs!=audioRuns.load()){stop();return;}
+ if((limit&&now-started>=limit)||busy()||runs!=audioRuns.load()){stop();return;}
  if(now-last>1200){stop();error=3;return;}
  for(unsigned i=0;i<5;i++){
   size_t got=0;
@@ -92,6 +165,9 @@ void tick(){
  }
 }
 int request(const char* cmd,char* out){
+ #ifdef ARDUINO
+ if(config90.enabled&&strcmp(cmd,"read"))return 409;
+#endif
  if(!strcmp(cmd,"start"))start();
  else if(!strcmp(cmd,"stop"))stop();
  else if(strcmp(cmd,"read"))return 400;

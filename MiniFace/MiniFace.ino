@@ -39,6 +39,7 @@ std::atomic<bool> englishVoice{false};
 #include "Privacy44.h"
 #include "Profiles61.h"
 #include "Diagnostics802.h"
+namespace Mic84 {bool mute90(int,int);void badge90();void disable90();}
 #include "TouchMenu.h"
 #include "FeelingTiles39.h"
 #include "EnvironmentM02.h"
@@ -303,6 +304,7 @@ void loop() {
   Diag802::rtc.stage=5;
   menuLoop(millis());
   Diag802::rtc.stage=6;
+  Mic84::service90();
   Mic84::tick();
   Companion::tick();
   Diag802::rtc.stage=7;
@@ -412,7 +414,7 @@ void loop() {
         panel.setRotation(face.turns);panel.fillScreen(0);
         UI::label("OK",233,180,28,UI::mint);
         UI::label(Control85::toast88>=9?UI::Store20::name(Control85::toast88-9):(englishVoice?en:de)[Control85::toast88],233,245,30,UI::white,380);
-        panel.flush();
+        Mic84::badge90();panel.flush();
       }
       delay(1);return;
     }
@@ -427,7 +429,7 @@ void loop() {
         UI::feelingTiles39();
         if(!Inbox::icon)UI::heart(213,397);
       }else UI::weatherView(now,true);
-      if(Mic84::on)UI::label(Control85::active&&Control85::engine->armed?"OK":"MIC",233,64,20,UI::mint);
+      Mic84::badge90();
     if(Inbox::icon)Inbox::envelope();
       panel.flush();
       lastDraw=now;
@@ -530,7 +532,7 @@ void loop() {
     }else UI::label("erhalten",233,401,20,UI::white);
     UI::label(SocialMood::family32?"Sonst: OK":"Antippen",233,429,20,UI::mint,175);
     panel.flush();
-  }else if(Mic84::on||preview60||Inbox::icon||bubble||I54::kind||Life58::active>=0){
+  }else if(Mic84::config90.enabled||Mic84::on||preview60||Inbox::icon||bubble||I54::kind||Life58::active>=0){
     unsigned turns=face.turns;
     face.turns=0;
     face.frame(now,level<0?-1:level*.001f,currentPose);
@@ -538,7 +540,7 @@ void loop() {
     panel.setRotation(turns);
     panel.fillScreen(0);
     panel.draw16bitRGBBitmap(33,50,face.buf,400,300);
-    if(Mic84::on)UI::label(Control85::active&&Control85::engine->armed?"OK":"MIC",233,64,20,UI::mint);
+    Mic84::badge90();
     if(Inbox::icon)Inbox::envelope();
     if(preview60){
       const char* de[]={"","Nicken","Anschmiegen","Lachen","Winken","Zuhören","Strecken"};

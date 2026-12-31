@@ -587,6 +587,9 @@ void menuLoop(uint32_t now){
     else if(now-last>100)consumed=false;
     return;
   }
+  if(touching&&!held&&!page&&Mic84::mute90(x,y)){
+    last=activity=now;consumed=true;twice=false;focus=-1;return;
+  }
   if(touching&&!held&&InitiativeUI54::tap54(x,y,now)){
     last=activity=now;consumed=true;twice=false;focus=-1;return;
   }

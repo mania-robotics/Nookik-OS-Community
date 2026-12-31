@@ -54,7 +54,7 @@ struct Bank {
 };
 struct Engine {
  Bank ref[18];
- unsigned installed;int suggestion;
+ unsigned installed;int suggestion;bool wakeOnly;
  Pattern sample,work;
  int sensitivity;
  Voice88::Learning learning;
@@ -88,7 +88,7 @@ struct Engine {
    if(target>=0&&target<18){ref[target].add(sample);mask|=1u<<target;result=-2;}
    else {
     int best=9999,next=9999,id=-1;
-    for(int i=0;i<18;i++){
+    for(int i=0;i<(wakeOnly&&!armed?1:18);i++){
      if(i>=9&&!(installed&(1u<<(i-9))))continue;
      int score=9999;
      for(int slot=0;slot<ref[i].count;slot++){
