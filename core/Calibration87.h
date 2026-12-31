@@ -31,7 +31,7 @@ struct Calibration {
  }
  bool complete()const{return count&&gap>=14;}
  unsigned grade()const{
-  if(count<12)return 3;
+  if(count<6)return 3;
   if(count>125)return 4;
   if(clipped*10>=count)return 5;
   if(sum/count<threshold+threshold/3)return 6;

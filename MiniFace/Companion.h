@@ -94,6 +94,8 @@ int run(const Request& q,char* out){
   }
   if(!strncmp(c,"robot1:",7))return request64(c+7,q.auth,out);
   if(!token[0]||strlen(q.auth)!=32||memcmp(token,q.auth,32))return 401;
+  if(!strncmp(c,"studio:",7))return LocalStudio111::request(c+7,out);
+  if(!strncmp(c,"nss:",4))return NssM02::status(c+4,out);
   if(!strncmp(c,"sf98:",5))return UI::Help98::request(c+5,out);
   if(!strncmp(c,"cc97:",5))return UI::Connect97::request(c+5,out);
   if(!strncmp(c,"pc96:",5))return UI::Emotional95::request96(c+5,out);

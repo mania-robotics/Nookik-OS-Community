@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 #include "Voice85.h"
+#include "Nss.h"
 #include "Calibration87.h"
 namespace Control85 {
 Voice85::Engine* engine=nullptr;
@@ -108,6 +109,10 @@ void run(int id){
   return;
  }
 #endif
+ if(id>=9&&id<18){
+  const nss::Profile templates{nss::m02Caps,0,uint16_t(skills89())};
+  if(!templates.allows(7+id-9,nss::Voice)){result=-3;return;}
+ }
  if(id>=9){page=22;UI::Store20::act(100+id-9);if(page!=23){page=0;result=-3;return;}}
 #endif
  switch(id){

@@ -1,4 +1,63 @@
 // SPDX-License-Identifier: MPL-2.0
+globalThis.Studio111 = function(root,t,install){
+ function add(parent,tag,text){
+  const n=document.createElement(tag);parent.append(n);n.textContent=text||'';return n
+ }
+ const box=add(root,'details');add(box,'summary',t('Eigenen Skill erstellen','Create skill'))
+ box.style.cssText='padding:14px;border:1px solid #47858a;border-radius:16px;margin:12px 0'
+ const fields={}
+ function field(key,label,value,options){
+  const row=add(box,'label',label+' ');row.style.cssText='display:block;margin:10px 0'
+  const f=fields[key]=add(row,options?'select':'input')
+  if(options)for(const [v,s] of options)add(f,'option',s).value=v
+  f.value=value;f.style.cssText='display:block;width:100%;box-sizing:border-box;padding:10px;border-radius:10px;color:#efffff;background:#142b40;border:1px solid #527888'
+  return row
+ }
+ field('type',t('Vorlage','Template'),'timer',[['timer','Timer'],['social-quiz','Quiz'],['wheel',t('Glücksrad','Wheel')]])
+ field('name',t('Titel','Title'),'Studio')
+ field('id','ID','org.example.studio')
+ field('author',t('Autor','Author'),'')
+ field('license',t('Lizenz','License'),'MPL-2.0')
+ field('version','Version','1.0.0')
+ const rows=[field('minutes',t('Minuten','Minutes'),'5'),field('q',t('Frage','Question'),''),...['A','B','C'].map(x=>field(x,x,'')),field('correct',t('Richtig','Correct'),'1',[['1','A'],['2','B'],['3','C']]),field('wheel',t('Sechs Felder, mit Komma trennen','Six comma-separated values'),'1,2,3,4,5,6')]
+ add(box,'strong',t('Benötigte Fähigkeiten','Required capabilities'))
+ const caps=['display','touch','arm_motion','microphone'].map(x=>{
+  const l=add(box,'label');l.style.cssText='display:inline-flex;padding:8px;gap:6px'
+  const c=add(l,'input');c.type='checkbox';c.value=x;l.append(x);return c
+ })
+ const status=add(box,'p'),msg=add(box,'p');msg.setAttribute('role','status')
+ const save=add(box,'button',t('Manifest laden','Download manifest')),run=add(box,'button',t('Lokal installieren','Install locally'))
+ save.type=run.type='button'
+ let last='',draft,busy=false
+ function check(){
+  const v=Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.value.trim()]))
+  const quiz=v.type==='social-quiz',timer=v.type==='timer',bit=quiz?4:timer?8:256
+  rows.forEach((r,i)=>r.style.display=(i===0?timer:i===5?bit===256:quiz)?'block':'none')
+  if(last!==v.type){last=v.type;caps[0].checked=true;caps[1].checked=quiz}
+  const requires=caps.filter(c=>c.checked).map(c=>c.value)
+  const valid=caps[0].checked&&caps[1].checked===quiz&&!caps[2].checked&&!caps[3].checked
+  status.textContent=['Mini','Dot*','Virtual'].map(x=>x+(valid?' ✓':' ×')).join('   ·   ')+t('   * Modellprofil ohne Motoren','   * Model profile without motors')
+  const good=(s,n)=>/^[\x20-\x7e\xa1-\xff]+$/.test(s)&&!/[|\xad]/.test(s)&&new TextEncoder().encode(s).length<=n
+  const wheel=v.wheel.split(',').map(s=>s.trim()),answers=[v.A,v.B,v.C]
+  const err=!valid?t('Nur Display, beim Quiz zusätzlich Touch wählen.','Select display only, plus touch for quiz.'):
+   !good(v.author,60)||!good(v.name,17)||!/^([a-z][a-z0-9-]*\.){2,}[a-z][a-z0-9-]*$/.test(v.id)||v.id.startsWith('org.nookik.')||v.id.length>64||!/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(v.version)||!/^[-A-Za-z0-9.]{1,32}$/.test(v.license)?t('Autor, ID, Version, Lizenz und Titel prüfen (Titel max. 17 Bytes).','Check author, ID, version, license and title (17 bytes).'):
+   (timer?!/^([1-9]|[1-9]\d|1[01]\d|120)$/.test(v.minutes):quiz?!good(v.q,27)||!answers.every(x=>good(x,17))||new Set(answers).size!==3:wheel.length!==6||!wheel.every(x=>good(x,12)))?t('1–120 Minuten, Frage bis 27, Antworten bis 17, Felder bis 12 Bytes.','1–120 minutes, question 27, answers 17, wheel fields 12 bytes max.'):''
+  msg.textContent=err||t('Nur Anzeige und Bedienung. Kein Zugriff auf Mikrofon oder private Daten.','Display and controls only. No microphone or private data.')
+  save.disabled=run.disabled=busy||!!err
+  draft=err?null:{manifest:{specVersion:'1.0',id:v.id,version:v.version,name:v.name,author:v.author,license:v.license,category:timer?'utility':'game',languages:['de','en'],requires,optional:[],permissions:[],triggers:['touch','voice','random'],template:v.type,interfaces:[],safety:'display-only',legacyBit:bit},body:bit+':'+(timer?v.minutes:0)+':'+(quiz?v.correct:0)+':'+(bit===256?wheel.join('|')+'|':'')+(timer?v.name:'-')+'|'+(quiz?[v.q,...answers].join('|'):'-|-|-|-')+'|'}
+ }
+ box.oninput=check;check()
+ save.onclick=()=>{if(!draft)return;const a=document.createElement('a');a.download='skill.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(draft.manifest,null,2)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ run.onclick=async()=>{
+  if(!draft||busy||!confirm(draft.manifest.name+' · '+msg.textContent+t(' Lokalen Studio-Platz ersetzen?',' Replace local Studio slot?')))return
+  busy=true;run.disabled=true
+  try{await install(draft);msg.textContent=t('Lokal installiert','Installed locally')}
+  catch(e){msg.textContent=t('Installation fehlgeschlagen. Kopplung, Social-Verbindung, Version und laufendes Spiel prüfen.','Install failed. Check pairing, Social connection, version and active game.')}
+  finally{busy=false;run.disabled=!draft}
+ }
+}
+;
+// SPDX-License-Identifier: MPL-2.0
 ;(()=>{
  const en=document.documentElement.lang==='en',t=(de,eng)=>en?eng:de
  const host=$('#controls'),pages=[],tabs=[],cfg=[]
@@ -28,7 +87,7 @@
   pages.push(groups[i].map(x=>$(x)).filter(Boolean))
  }
  host.insertBefore($('#lifePanel'),$('#learn13'))
- $('#caption').textContent='Companion Intelligence · 10.0.1-rc1'
+ $('#caption').textContent='Companion Intelligence · 11.1.0-rc1'
  const play=el('button',$('#lifePanel'),t('Mimik ansehen · 14 s','Preview motion · 14 s'),'cta')
  const hint=el('p',$('#lifePanel'))
  hint.setAttribute('role','status')
@@ -497,7 +556,7 @@ function emotionalForm95(root,t,exchange,react=()=>{}){
  emotionalForm95(card(2,t('Mein Befinden','My well-being'),''),t,op=>exchange62('ec95:'+op))
  const readMed93=medicationForm93(card(2,t('Medikamente','Medication'),''),t,op=>exchange62('med93:'+op))
  const readCare91=careForm91(card(2,'Care',''),t,op=>exchange62('care91:'+op))
- const box85=card(4,'Voice Wizard · 10.0.1',t('1 · Aktivierungswort wählen. 2 · Nach dem Countdown zum Mini sprechen und pausieren. 3 · Einen Befehl lernen und testen. Gespeichert werden nur Klangmuster.','1 · Choose a wake phrase. 2 · After the countdown speak to the Mini and pause. 3 · Teach a command and test it. Only patterns are saved.'))
+ const box85=card(4,'Voice Wizard · 11.1.0',t('1 · Aktivierungswort wählen. 2 · Nach dem Countdown zum Mini sprechen und „Fertig & speichern“ antippen. 3 · Einen Befehl lernen und testen. Gespeichert werden nur Klangmuster.','1 · Choose a wake phrase. 2 · After the countdown speak to the Mini and tap Finish & save. 3 · Teach a command and test it. Only patterns are saved.'))
  const phrases85=[t('Hey Nookik · Aktivierungswort','Hey Nookik · Wake phrase'),'Wie spät ist es?','Starte das Quiz','Zeig mir die Nachrichten','Wie geht es dir?','Geh schlafen','Wach auf','Sei leiser','Sei lauter']
  const status85=el('p',box85,t('Mikrofon aus','Microphone off'));status85.setAttribute('role','status')
 function wave100(parent,t){
@@ -529,12 +588,13 @@ function wave100(parent,t){
    b.setAttribute('style','min-height:44px;white-space:normal;margin:0')
    return b
   }
-  const ok=btn('Übernehmen','Keep',accept),no=btn('Verwerfen','Discard',discard)
+  const ok=btn('Fertig & speichern','Finish & save',accept),no=btn('Verwerfen','Discard',discard)
   const next=btn('Weiter','Next',()=>choose(index)),test=btn('Erkennung testen','Test recognition',probe)
   const more=btn('Dauerbetrieb einrichten','Set up always listening',offer)
   let index=0
   function state(active,valid=false,quality=0,counts=[],last=-1,testing=false){
-   ok.hidden=!active||testing;ok.disabled=!valid;no.hidden=!active
+   ok.hidden=!active||testing;ok.disabled=!valid;
+   ok.setAttribute('style','width:100%;min-height:52px;font-weight:700;border-radius:16px;background:'+(valid?'#63e4cd':'#506475')+';color:'+(valid?'#082638':'white'));no.hidden=!active
    no.textContent=testing?t('Test beenden','End test'):t('Verwerfen','Discard')
    const ready=!!counts[0]&&counts.slice(1).some(n=>n>0)
    test.hidden=more.hidden=active||!ready
@@ -542,7 +602,7 @@ function wave100(parent,t){
    if(index<0)index=counts.findIndex(n=>n===0)
    next.hidden=active||index<0
    if(!next.hidden)next.textContent=t('Weiter mit ','Next · ')+labels[index]
-   grade.textContent=active?(testing?t('Nur Erkennung · keine Aktion','Recognition only · no action'):t('Nach der Sprechpause automatisch speichern oder „Übernehmen“ antippen.','Pause to save automatically or tap Keep.')):quality===1?t('🟢 Gute Aufnahme','🟢 Good sample'):quality===2?t('🟡 Brauchbare Aufnahme','🟡 Usable sample'):quality>=3?t('🔴 Bitte wiederholen','🔴 Try again'):''
+   grade.textContent=active?(testing?t('Nur Erkennung · keine Aktion','Recognition only · no action'):t('Sprich ganz normal. Auch bei einer Pause läuft die Aufnahme weiter. Innerhalb von 20 Sekunden speichern.','Speak naturally. Pauses are fine. Save within 20 seconds.')):quality===1?t('🟢 Gute Aufnahme','🟢 Good sample'):quality===2?t('🟡 Brauchbare Aufnahme','🟡 Usable sample'):quality>=3?t('🔴 Bitte wiederholen','🔴 Try again'):''
   }
   state(false)
   return state
@@ -705,7 +765,7 @@ function wave100(parent,t){
    if(/^(yes|bad|fix)/.test(op))note88.textContent=t('Danke, Rückmeldung gespeichert.','Thanks, feedback saved.')
    else if(op==='clear88')note88.textContent=t('Anpassungen zurückgesetzt.','Adaptations reset.')
    else if(op!=='read')note88.textContent=''
-   const grades=t(['','Gut','Brauchbar','Zu kurz · länger sprechen','Zu lang · kürzer sprechen','Übersteuert · Abstand erhöhen','Zu leise · näher sprechen'],['','Good','Usable','Too short · speak longer','Too long · shorten','Clipping · move away','Too quiet · move closer'])
+   const grades=t(['','Gut','Brauchbar','Zu wenig Signal · näher ans Mikrofon und erneut versuchen','Zu lang · kürzer sprechen','Übersteuert · Abstand erhöhen','Zu leise · näher sprechen'],['','Good','Usable','Not enough signal · move closer and retry','Too long · shorten','Clipping · move away','Too quiet · move closer'])
    quality87.textContent=(ready?t('Umgebungspegel ','Noise level ')+noise+t(' · Schwelle ',' · Threshold ')+threshold:'')+(quality?t(' · Aufnahme · ',' · Sample · ')+grades[quality]:'')
    summary87.textContent=t('Seit Neustart oder Reset · Aktivierungen ','Since boot or reset · Wakes ')+wakes+t(' · Befehle erkannt ',' · Commands recognized ')+commands+t(' · Verworfen ',' · Rejected ')+rejected+t(' · Zeitfenster abgelaufen ',' · Expired ')+expired
    sense86.value=String(sense);sense86.disabled=!!on
@@ -727,9 +787,9 @@ function wave100(parent,t){
    if(training100>=0){
     if(on&&typeof level100==='number')waveUI100.feed(level100,threshold)
     signal100=signal100||!!sample100
-    const text=on?(countdown101?t("Ruhe · ","Quiet · ")+countdown101:ready&&sample100?t('Signal erkannt · danach kurz still bleiben','Signal detected · pause after speaking'):status85.textContent):op==='stop'&&counts101[training100]<=base101?t('Verworfen · kein neues Muster','Discarded · no new sample'):id===-2||counts101[training100]>base101?t('✓ Muster gespeichert','✓ Pattern saved'):id===-5?grades[quality]||status85.textContent:id===-4?status85.textContent:err901?t('Mikrofon unterbrochen. Mikrofontest starten.','Microphone interrupted. Run the microphone test.'):signal100?t('Nicht gespeichert. Bitte erneut versuchen.','Not saved. Please retry.'):t('Keine Sprache erkannt. Mikrofontest starten.','No speech detected. Run the microphone test.')
+    const text=on?(countdown101?t("Ruhe · ","Quiet · ")+countdown101:ready&&sample100>=6?t('Signal erkannt · jetzt speichern','Signal detected · save now'):ready&&sample100?t('Ich höre dich · weiter sprechen','Listening · keep speaking'):status85.textContent):id===-8?t('Zeit abgelaufen · nicht gespeichert','Timed out · not saved'):op==='stop'&&counts101[training100]<=base101?t('Verworfen · kein neues Muster','Discarded · no new sample'):id===-2||counts101[training100]>base101?t('✓ Muster gespeichert','✓ Pattern saved'):id===-5?grades[quality]||status85.textContent:id===-4?status85.textContent:err901?t('Mikrofon unterbrochen. Mikrofontest starten.','Microphone interrupted. Run the microphone test.'):signal100?t('Nicht gespeichert. Bitte erneut versuchen.','Not saved. Please retry.'):t('Keine Sprache erkannt. Mikrofontest starten.','No speech detected. Run the microphone test.')
     message100(text)
-    state101(!!on,!!ready&&sample100>=12,on||op==='stop'?0:quality,counts101,id===-2?training100:-1)
+    state101(!!on,!!ready,on||op==='stop'?0:quality,counts101,id===-2?training100:-1)
     if(!on)waveUI100.feed(0,400,true)
     if(!on)training100=-1
    }
@@ -773,7 +833,7 @@ function wave100(parent,t){
  toggle84.onclick=()=>{if(active84)return close84();active84=true;toggle84.textContent=t('Mikrofon stoppen','Stop microphone');poll84('start',++session84)}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)close84()})
  window.addEventListener('pagehide',close84)
- const diag=card(4,t('Health Monitor · 10.0.1-rc1','Health Monitor · 10.0.1-rc1'),t('Lokale Messwerte seit dem Start. Die letzte Phase ist ein Hinweis auf den Zeitpunkt, keine Fehlerursache.','Local readings since startup. The last phase indicates timing only.'))
+ const diag=card(4,t('Health Monitor · 11.1.0-rc1','Health Monitor · 11.1.0-rc1'),t('Lokale Messwerte seit dem Start. Die letzte Phase ist ein Hinweis auf den Zeitpunkt, keine Fehlerursache.','Local readings since startup. The last phase indicates timing only.'))
  const badge82=el('strong',diag,t('Noch keine Messung','Awaiting data'))
  badge82.style.cssText='display:block;margin:12px 0;font-size:18px'
  const progress82=el('progress',diag)
@@ -840,7 +900,7 @@ function wave100(parent,t){
    const resetName=n=>n===4?t('Programmabsturz','Panic'):n===9?t('Spannungseinbruch','Brownout'):[5,6,7].includes(n)?t('Zeitüberschreitung','Watchdog'):String(n)
    metric(t('Fehlerstarts seit RTC-Reset','Fault boots since RTC reset'),count)
    if(count)metric(t('Letzter Fehler','Last fault'),resetName(reason)+' · '+phases[stage]+' · '+seconds+' s')
-   snapshot82={version:'10.0.1-rc1',source:'M02',uptimeSeconds:a[0],freeBytes:a[6],minFreeBytes:a[7],largestBlock:a[8],psramFreeBytes:a[10],lowPS,windows,elapsedSeconds:elapsed,flags,verdict,faults:count,lastFault:{reason,stage,seconds},touchResets:a[15],wifiDrops:a[16],maxLoopMs:a[19]}
+   snapshot82={version:'11.1.0-rc1',source:'M02',uptimeSeconds:a[0],freeBytes:a[6],minFreeBytes:a[7],largestBlock:a[8],psramFreeBytes:a[10],lowPS,windows,elapsedSeconds:elapsed,flags,verdict,faults:count,lastFault:{reason,stage,seconds},touchResets:a[15],wifiDrops:a[16],maxLoopMs:a[19]}
    save82.disabled=false
   }catch{stop82();save82.disabled=true;badge82.textContent=t('⚪ Keine aktuellen Daten','⚪ No current data');result.textContent=t('Abruf fehlgeschlagen. Verbindung und Kopplung prüfen.','Read failed. Check connection and pairing.')}
   finally{refresh.disabled=false}
@@ -884,6 +944,39 @@ function wave100(parent,t){
  }
  const cfg62={touch:3,invites:5,drink:10,break:11,quiz:12,call:13,appointment:14}
  const path62={profile:'profile61',night:'night',activities:'hobby',traits:'traits63'}
+ Studio111(card(3,'Skill Studio 2.0',t('Für Geräte ohne Social-Verbindung','For devices without a Social connection')),t,async d=>{
+  const s=await exchange62('studio:begin'),rev=s.version+1
+  const data=new TextEncoder().encode('S4:'+rev+':'+d.body)
+  const send=(i,b)=>exchange62('studio:'+s.nonce+':'+i+':'+b)
+  for(let i=0;i<data.length;i+=60){
+   const part=data.slice(i,i+60)
+   if((await send(i,Array.from(part,x=>x.toString(16).padStart(2,'0')).join(''))).offset!==i+part.length)throw Error()
+  }
+  if((await send(data.length,'commit')).version!==rev)throw Error()
+ })
+ const catalog11=card(3,'Nookik Skill Standard · 1.0',t('Am Mini registrierte Module. Der Status zeigt den letzten Stand beim Abruf.','Registered Mini modules. Status is a snapshot.'))
+ const load11=el('button',catalog11,t('Skill-Status abrufen','Read skill status'))
+ load11.type='button'
+ const result11=el('div',catalog11)
+ load11.onclick=async()=>{
+  if(load11.disabled)return
+  load11.disabled=true;result11.replaceChildren()
+  try{
+   const s=await exchange62('nss:status')
+   if(s.nss!=='1.0'||s.count!==19)throw Error()
+   const states=t(['Installiert','Bereit','Gestartet','Aktiv','Pausiert','Beendet','Abgebrochen','Fehler'],['Installed','Ready','Started','Active','Paused','Ended','Cancelled','Failed'])
+   for(let i=0;i<s.count;i++){
+    const m=await exchange62('nss:'+i)
+    const details=el('details',result11)
+    const state=m.bit&&!(m.bit&s.installed)?t('Nicht installiert','Not installed'):i===s.index?states[s.state]:t('Registriert','Registered')
+    el('summary',details,m.id.slice(11)+' · '+state)
+    el('p',details,m.id)
+    const names=['network.weather','network.news','location.postcode','audio.speak','audio.play','microphone.listen','emotions.read','emotions.write','motion.arm','motion.drive','memory.read','memory.write','social.send','care.read','personality.read','display.notify']
+    el('small',details,t('Modulrechte · ','Module permissions · ')+(names.filter((v,k)=>m.permissions&(1<<k)).join(', ')||t('keine','none')))
+   }
+  }catch{result11.textContent=t('Kopplung, Verbindung und Firmware 11 prüfen.','Check pairing, connection and firmware 11.')}
+  finally{load11.disabled=false}
+ }
  async function exchange62(c){
   if(!key)throw Error('pair')
   const response=await fetch('/v1',{method:'POST',headers:{'X-Nookik':c,'X-Device-Key':key},signal:globalThis.AbortSignal?.timeout?.(15000)})

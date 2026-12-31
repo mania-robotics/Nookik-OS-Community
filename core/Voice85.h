@@ -28,11 +28,11 @@ struct Bank {
  uint8_t count,frames[3],data[3][16][6];
  bool valid()const{
   if(count>3)return false;
-  for(int i=0;i<count;i++)if(frames[i]<12||frames[i]>125)return false;
+  for(int i=0;i<count;i++)if(frames[i]<6||frames[i]>125)return false;
   return true;
  }
  void add(const Pattern& s){
-  if(count>=3||s.n<12||s.n>125)return;
+  if(count>=3||s.n<6||s.n>125)return;
   frames[count]=s.n;
   for(int j=0;j<16;j++)for(int k=0;k<12;k++){
    int a=j*s.n/16,b=(j+1)*s.n/16;
@@ -84,7 +84,7 @@ struct Engine {
   if(loud){gap=0;if(sample.n<125)sample.f[sample.n++].extract(p);else overflow=true;return -1;}
   if(!sample.n||++gap<14)return -1;
   int result=-1;
-  if(!overflow&&sample.n>=12){
+  if(!overflow&&sample.n>=6){
    if(target>=0&&target<19){ref[target].add(sample);mask|=1u<<target;result=-2;}
    else {
     int best=9999,next=9999,id=-1;

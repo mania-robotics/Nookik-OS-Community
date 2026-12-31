@@ -1,0 +1,27 @@
+{
+  "specVersion": "1.0",
+  "id": "org.nookik.clock",
+  "version": "1.0.0",
+  "name": "Clock",
+  "author": "Mania Robotics",
+  "license": "MPL-2.0",
+  "category": "information",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "requires": [
+    "display",
+    "clock"
+  ],
+  "optional": [],
+  "permissions": [],
+  "triggers": [
+    "touch",
+    "voice",
+    "random"
+  ],
+  "template": "clock",
+  "interfaces": [],
+  "safety": "display-only"
+}

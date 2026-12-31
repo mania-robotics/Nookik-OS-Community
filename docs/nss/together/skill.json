@@ -1,0 +1,30 @@
+{
+  "specVersion": "1.0",
+  "id": "org.nookik.together",
+  "version": "1.0.0",
+  "name": "Together",
+  "author": "Mania Robotics",
+  "license": "MPL-2.0",
+  "category": "companion",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "requires": [
+    "display",
+    "touch"
+  ],
+  "optional": [],
+  "permissions": [],
+  "triggers": [
+    "touch"
+  ],
+  "template": "together",
+  "interfaces": [],
+  "safety": "display-only",
+  "components": [
+    "org.nookik.your-turn",
+    "org.nookik.team-quiz",
+    "org.nookik.greeting-card"
+  ]
+}

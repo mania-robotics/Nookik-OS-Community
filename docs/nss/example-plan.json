@@ -1,0 +1,8 @@
+{
+  "specVersion": "1.0",
+  "revision": 7,
+  "instances": [
+    {"template": "org.nookik.dice", "parameters": {}},
+    {"template": "org.nookik.timer", "parameters": {"title": "Teepause", "minutes": 5}}
+  ]
+}

@@ -64,6 +64,8 @@ namespace Mic84 {bool mute90(int,int);void badge90();void disable90();}
 #include "Control85.h"
 #define NK_CONTROL85
 #include "Mic84.h"
+#include "LocalStudio111.h"
+#include "NssM02.h"
 #include "Companion.h"
 #include "CareTick91.h"
 #include "FamilyTick94.h"
@@ -344,6 +346,7 @@ void loop() {
   Diag802::rtc.stage=5;
   menuLoop(millis());
   Diag802::rtc.stage=6;
+  LocalStudio111::sync();
   Mic84::service90();
   Mic84::tick();
   Companion::tick();
@@ -444,6 +447,7 @@ void loop() {
   if(mood||moment)clockNow=false;
   bool weatherNow=!page&&touchOK && !mood && !moment && displayCycle.weatherPhase();
   bool feelingsNow=!page&&touchOK && !mood && !moment && displayCycle.feelingsPhase();
+  NssM02::observe(clockNow,weatherNow,feelingsNow,mood||sleep52||page==35||page==91||page==93||page==94||page==98);
   if(clockNow||weatherNow||feelingsNow||page){simulatedArms59.stop();face.body.clear();}
   if(Control85::toast88){
     if(now-Control85::pending88.at<1050u&&!Net::ota){

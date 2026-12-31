@@ -85,7 +85,7 @@ void accept101(){
  using namespace Control85;
  if(!active||!engine||engine->target<0)return;
  cal87.quality=cal87.grade();
- if(cal87.quality>=3||busy()||!on){result=-5;stop();return;}
+ if(cal87.quality>=3||busy()||!on||!cal87.ready()||millis()-started>=20000u||runs!=audioRuns.load()){result=-5;stop();return;}
  engine->gap=13;
  int id=engine->feed(frame,false,millis());
  result=id==-2?(save86()?-2:-4):-5;
@@ -109,7 +109,7 @@ void badge90(){
    int h=wave[j]+2;panel.fillRoundRect(189+j*6,55-h/2,4,h,1,color);
   }
   unsigned cd=countdown101();
-  UI::label(cd?(cd==3?"3":cd==2?"2":"1"):!Control85::cal87.ready()?(englishVoice?"Quiet":"Ruhe"):(englishVoice?"Speak now":"Jetzt sprechen"),233,97,20,color,240);
+  UI::label(cd?(cd==3?"3":cd==2?"2":"1"):!Control85::cal87.ready()?(englishVoice?"Quiet":"Ruhe"):Control85::engine->sample.n>=6?(englishVoice?"Save in app":"In App speichern"):(englishVoice?"Speak now":"Jetzt sprechen"),233,97,20,color,240);
   return;
  }
  panel.fillRoundRect(201,43,10,16,5,color);
@@ -163,6 +163,9 @@ void tick(){
    }
   }
 #endif
+#ifdef NK_CONTROL85
+ if(limit&&now-started>=limit&&Control85::active&&Control85::engine&&Control85::engine->target>=0){Control85::result=-8;stop();return;}
+#endif
  if((limit&&now-started>=limit)||busy()||runs!=audioRuns.load()){stop();return;}
  if(now-last>1200){stop();error=3;return;}
  for(unsigned i=0;i<5;i++){
@@ -185,11 +188,13 @@ void tick(){
    bool clipped=false;
    for(auto x:frame)if(x>=32500||x<=-32500){clipped=true;break;}
    bool loud=cal.measure(meter.level,clipped);
-   bool done=cal.complete(),learning=e.target>=0;
-   if(done&&learning){
-    cal.quality=cal.grade();
-    if(cal.quality>=3){Control85::result=-5;stop();return;}
+   // Enrolment ends only on explicit acceptance. Keep both sides of a pause.
+   if(e.target>=0){
+    if(loud)e.feed(frame,true,now);
+    memset(frame,0,sizeof frame);
+    continue;
    }
+   bool done=cal.complete();
    e.installed=Control85::skills89();
 #ifdef NK_HYDRATION92
    bool second92=e.armed&&now-e.since<6000;
@@ -211,7 +216,7 @@ void tick(){
     continue;
    }
 #endif
-   if(done){if(!learning)stats.record(id);cal.next();}
+   if(done){stats.record(id);cal.next();}
    if(id!=-1)Control85::result=(id==-2&&!Control85::save86())?-4:id;
    if(id==-6){
     Control85::ask89=true;Control85::pending88.offer(e.suggestion,now);

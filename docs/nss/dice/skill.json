@@ -1,0 +1,27 @@
+{
+  "specVersion": "1.0",
+  "id": "org.nookik.dice",
+  "version": "1.0.0",
+  "name": "Dice",
+  "author": "Mania Robotics",
+  "license": "MPL-2.0",
+  "category": "game",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "requires": [
+    "display"
+  ],
+  "optional": [],
+  "permissions": [],
+  "triggers": [
+    "touch",
+    "voice",
+    "random"
+  ],
+  "template": "dice",
+  "interfaces": [],
+  "safety": "display-only",
+  "legacyBit": 2
+}

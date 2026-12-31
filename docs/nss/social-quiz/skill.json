@@ -1,0 +1,28 @@
+{
+  "specVersion": "1.0",
+  "id": "org.nookik.social-quiz",
+  "version": "1.0.0",
+  "name": "Social Quiz",
+  "author": "Mania Robotics",
+  "license": "MPL-2.0",
+  "category": "game",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "requires": [
+    "display",
+    "touch"
+  ],
+  "optional": [],
+  "permissions": [],
+  "triggers": [
+    "touch",
+    "voice",
+    "random"
+  ],
+  "template": "social-quiz",
+  "interfaces": [],
+  "safety": "display-only",
+  "legacyBit": 4
+}

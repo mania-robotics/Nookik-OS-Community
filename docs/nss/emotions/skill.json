@@ -1,0 +1,29 @@
+{
+  "specVersion": "1.0",
+  "id": "org.nookik.emotions",
+  "version": "1.0.0",
+  "name": "Emotions",
+  "author": "Mania Robotics",
+  "license": "MPL-2.0",
+  "category": "companion",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "requires": [
+    "display",
+    "emotions"
+  ],
+  "optional": [],
+  "permissions": [
+    "emotions.read"
+  ],
+  "triggers": [
+    "touch",
+    "voice",
+    "random"
+  ],
+  "template": "emotions",
+  "interfaces": [],
+  "safety": "host-mediated"
+}

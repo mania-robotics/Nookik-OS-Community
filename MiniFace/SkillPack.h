@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 #include <stdint.h>
+#include "Nss.h"
 #include <string.h>
 struct SkillPack {
  unsigned rev=0,mask=0,minutes=0,correct=0,count=1;
@@ -32,7 +33,7 @@ struct SkillPack {
   if(!p||strlen(p)>720||(strncmp(p,"S2:",3)&&strncmp(p,"S3:",3)&&strncmp(p,"S4:",3)))return false;
   utf=p[1]=='4';bool extended=utf||p[1]=='3';
   p+=3;count=1;
-  if(!number(p,rev,9,':')||!rev||!number(p,mask,3,':')||mask>(extended?511u:15u)||
+  if(!number(p,rev,9,':')||!rev||!number(p,mask,3,':')||mask>(extended?511u:15u)||!nss::compatible(mask)||
     !number(p,minutes,3,':')||minutes>120||!number(p,correct,1,':')||correct>3||
     bool(mask&8)!=bool(minutes)||bool(mask&4)!=bool(correct))return false;
   if(mask&256)for(int i=0;i<6;i++)if(!field(p,wheel[i],12))return false;

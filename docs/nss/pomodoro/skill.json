@@ -1,0 +1,27 @@
+{
+  "specVersion": "1.0",
+  "id": "org.nookik.pomodoro",
+  "version": "1.0.0",
+  "name": "Pomodoro",
+  "author": "Mania Robotics",
+  "license": "MPL-2.0",
+  "category": "utility",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "requires": [
+    "display"
+  ],
+  "optional": [],
+  "permissions": [],
+  "triggers": [
+    "touch",
+    "voice",
+    "random"
+  ],
+  "template": "pomodoro",
+  "interfaces": [],
+  "safety": "display-only",
+  "legacyBit": 1
+}

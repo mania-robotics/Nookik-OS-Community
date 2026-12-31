@@ -1,0 +1,27 @@
+{
+  "specVersion": "1.0",
+  "id": "org.nookik.wheel",
+  "version": "1.0.0",
+  "name": "Wheel",
+  "author": "Mania Robotics",
+  "license": "MPL-2.0",
+  "category": "game",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "requires": [
+    "display"
+  ],
+  "optional": [],
+  "permissions": [],
+  "triggers": [
+    "touch",
+    "voice",
+    "random"
+  ],
+  "template": "wheel",
+  "interfaces": [],
+  "safety": "display-only",
+  "legacyBit": 256
+}

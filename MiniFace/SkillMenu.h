@@ -81,7 +81,8 @@ void skillScreen(){
    button(99,"Social",233,310,106,52);
    button(98,"News",347,310,106,52);
   }
-  back(private81?377:333);
+  if(!private81)button(99,"Skill Studio",233,310,264,48);
+  back(377);
  }else if(page==20){
   label("Random",233,51,28);
   const char* names[]={"Pomodoro","Würfel","Social Quiz",MiniSkills::pack.text[0],"Magic Ball","Münzwurf","Memory","Reaktion","Glücksrad"};

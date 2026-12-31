@@ -2,6 +2,9 @@
 # SPDX-License-Identifier: MPL-2.0
 set -eu
 cd "$(dirname "$0")/.."
+python3 -B tools/nss/nss.py --check
+python3 -B tools/nss/test_nss.py
+python3 -B tools/nss/test_plan.py
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cp tools/face-data.h "$tmp/assets.h"

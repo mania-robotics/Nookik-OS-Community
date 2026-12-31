@@ -1,0 +1,27 @@
+{
+  "specVersion": "1.0",
+  "id": "org.nookik.magic-ball",
+  "version": "1.0.0",
+  "name": "Magic Ball",
+  "author": "Mania Robotics",
+  "license": "MPL-2.0",
+  "category": "game",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "requires": [
+    "display"
+  ],
+  "optional": [],
+  "permissions": [],
+  "triggers": [
+    "touch",
+    "voice",
+    "random"
+  ],
+  "template": "magic-ball",
+  "interfaces": [],
+  "safety": "display-only",
+  "legacyBit": 16
+}

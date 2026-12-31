@@ -1,3 +1,12 @@
+# 11.1.0-rc1 · Skill Studio 2.0 · 2026-12-31
+
+- Add local editor, staged owner imports, game checkpoints and ROS reference client. Device acceptance pending.
+
+# 11.0.0-rc1 · Nookik Skill Standard · 2026-12-31
+
+- Add 19 module descriptors, capability checks, a paired status view and S2–S4 migration tools.
+- Include optional ROS client sources. Hardware and live ROS interoperability remain unverified.
+
 # v4.4.4 · Binary release candidate · 2026-12-27
 
 - Align desktop labels and archive names with the firmware release. Verify VERSION in the bundled OS source archive.

@@ -67,11 +67,29 @@ void affect(int joy,int energy,int curiosity,int bond){
  s.curiosity=Emotion::limit(s.curiosity+curiosity);s.bond=Emotion::limit(s.bond+bond);
  LocalBehavior::persistFeelings();
 }
+struct Round111 {Quiz::Game game;uint32_t task;};
+unsigned quizKey111(){return 111000u+unsigned(englishVoice)+2*unsigned(Pack42::active);}
+void remember111(){
+ if(!storageOK||automatic||!g.total)return;
+ studio111::Record<Round111> r{};
+ r.state={g,task79};r.seal(quizKey111());
+ if(prefs.putBytes("round111",&r,sizeof r)!=sizeof r)R77::warning=true;
+}
+bool continue111(){
+ studio111::Record<Round111> r{};
+ if(!storageOK||prefs.getBytesLength("round111")!=sizeof r||prefs.getBytes("round111",&r,sizeof r)!=sizeof r||!r.accepts(quizKey111()))return false;
+ auto a=r.state.game;
+ if(a.total<1||a.total>5||a.step<0||a.step>=a.total||a.id!=a.order[a.step]||a.choice< -1||a.choice>2)return false;
+ for(int k=0;k<a.total;k++)if(a.order[k]<0||a.order[k]>=(Pack42::active?40:1000))return false;
+ a.version=g.version+1;g=a;task79=r.state.task;page=18;repaint=true;automatic=false;shown=millis();empty77=false;return true;
+}
 void close(bool menu){
+ remember111();
  empty77=false;task79=0;stop();g.start(0,0);automatic=false;page=menu?1:0;repaint=menu;
  if(!menu)screen.fillScreen(0);
 }
 void open(int total,bool passive=false,bool lesson=false){
+ if(!passive&&!total&&!lesson&&continue111())return;
  int seed=total==1&&!passive?daily():int(esp_random()%1000);
  if(seed<0)return;
  if((total==5||passive)&&seed==lastSeed)seed=(seed+17)%1000;
@@ -118,10 +136,10 @@ void act(int id){
   Learn78::record(g.id,right);
   Evo75::habit(6);
   affect(right?4:0,done&&g.total==5?-3:0,passive?5:0,done&&g.total==5?2:0);
-  stop();shown=millis();return;
+  remember111();stop();shown=millis();return;
  }
  if(id==46&&g.advance()){
-  stop();if(!g.total)close(false);else shown=millis();
+  stop();if(!g.total){if(storageOK)prefs.remove("round111");close(false);}else{remember111();shown=millis();}
  }
 }
 void tick(uint32_t now,bool touching){

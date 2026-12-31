@@ -70,13 +70,15 @@ void act(int id){
   passive=false;
   if(id==107&&page==22){due=0;SocialLink::due=0;synced=0;return;}
   if(id==114&&selected>=0){rotate^=1u<<selected;if(storageOK)prefs.putUShort("rotation22",rotate);return;}
-  if(id==1){page=page==22?19:22;return;}
+  if(id==1){if(page==23){save111();reset();}page=page==22?19:22;return;}
   if(page==22){
     bool viaRandom77=id>=120&&id<=128&&displayCycle.running;
     if(id==109){section22++;return;}
     if(id>=120&&id<=128)id-=20;
-    if(id<100||id>108||!(pack.mask&(1u<<(id-100))))return;
+    const nss::Profile templates{nss::m02Caps,0,uint16_t(pack.mask)};
+    if(id<100||id>108||!templates.allows(7+id-100,viaRandom77?nss::Random:nss::Touch))return;
     if(selected!=id-100||id==102){reset();selected=id-100;if(selected>=4)game.open(selected,esp_random());duration=(selected==3?pack.minutes:25)*60000u;}
+    if(!viaRandom77&&resume111()){page=23;return;}
     if(selected==2){
      while(question<pack.count&&!R77::history.available(R77::hash(pack.line(question,0)),R77::nowSec()))question++;
      if(question>=pack.count){if(viaRandom77){page=0;screen.fillScreen(0);return;}}
@@ -94,7 +96,7 @@ void act(int id){
   }
   if(selected==2&&id==113&&answer>=0){
     answer=-1;do{question++;}while(question<pack.count&&!R77::history.available(R77::hash(pack.line(question,0)),R77::nowSec()));
-    if(question>=pack.count){question=score=0;page=22;}
+    if(question>=pack.count){if(storageOK)prefs.remove("game111_2");reset();page=22;}
   }
   if(selected==1&&id==105&&!rolling){
     do{answer=SkillRuntime::roll(esp_random());}while(!answer);

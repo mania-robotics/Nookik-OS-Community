@@ -1,0 +1,27 @@
+{
+  "specVersion": "1.0",
+  "id": "org.nookik.timer",
+  "version": "1.0.0",
+  "name": "Timer",
+  "author": "Mania Robotics",
+  "license": "MPL-2.0",
+  "category": "utility",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "requires": [
+    "display"
+  ],
+  "optional": [],
+  "permissions": [],
+  "triggers": [
+    "touch",
+    "voice",
+    "random"
+  ],
+  "template": "timer",
+  "interfaces": [],
+  "safety": "display-only",
+  "legacyBit": 8
+}

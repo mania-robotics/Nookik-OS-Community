@@ -1,0 +1,28 @@
+{
+  "specVersion": "1.0",
+  "id": "org.nookik.memory",
+  "version": "1.0.0",
+  "name": "Memory",
+  "author": "Mania Robotics",
+  "license": "MPL-2.0",
+  "category": "game",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "requires": [
+    "display",
+    "touch"
+  ],
+  "optional": [],
+  "permissions": [],
+  "triggers": [
+    "touch",
+    "voice",
+    "random"
+  ],
+  "template": "memory",
+  "interfaces": [],
+  "safety": "display-only",
+  "legacyBit": 64
+}

@@ -1,0 +1,30 @@
+{
+  "specVersion": "1.0",
+  "id": "org.nookik.face",
+  "version": "1.0.0",
+  "name": "Face",
+  "author": "Mania Robotics",
+  "license": "MPL-2.0",
+  "category": "companion",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "requires": [
+    "display",
+    "emotions"
+  ],
+  "optional": [],
+  "permissions": [
+    "emotions.write"
+  ],
+  "triggers": [
+    "touch",
+    "random"
+  ],
+  "template": "face",
+  "interfaces": [
+    "set_expression"
+  ],
+  "safety": "host-mediated"
+}

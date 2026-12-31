@@ -1,0 +1,33 @@
+{
+  "specVersion": "1.0",
+  "id": "org.nookik.weather",
+  "version": "1.0.0",
+  "name": "Weather",
+  "author": "Mania Robotics",
+  "license": "MPL-2.0",
+  "category": "information",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "requires": [
+    "display",
+    "network"
+  ],
+  "optional": [
+    "speech",
+    "emotions",
+    "arm_motion"
+  ],
+  "permissions": [
+    "network.weather",
+    "location.postcode"
+  ],
+  "triggers": [
+    "touch",
+    "random"
+  ],
+  "template": "weather",
+  "interfaces": [],
+  "safety": "host-mediated"
+}

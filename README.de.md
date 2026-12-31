@@ -1,4 +1,6 @@
-# Nookik OS 4.4.4
+# Nookik OS 11.1.0-rc1
+
+[Skill-Standard und Migration](docs/nss/README.md) · NSS 1.0 RC
 
 Ein Begleiter für den ESP32-S3 Mini M02. Probiere Streicheln und Kitzeln im Desktop-Simulator aus.
 

@@ -6,7 +6,7 @@
     "component": {
       "type": "firmware",
       "name": "Nookik OS",
-      "version": "10.0.1-rc1",
+      "version": "11.1.0-rc1",
       "bom-ref": "nookik-os"
     }
   },
@@ -795,7 +795,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0c715afd9c62f82d7fdd174eaa9be95c557a937906e11337f36c8949d903c31d"
+          "content": "26dec3d4d4a840412df0d2d850af616d11472ea41e1f9dd574f620d583b9c665"
         }
       ]
     },
@@ -1103,7 +1103,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7a9fbfdad0df9c6e964c68c460b328572d6e0c2f132414e5dc58d28cbc71af8e"
+          "content": "e7a20daa005e94fc788a2920ded46baeb517a07be948587d4eca40e6c0eb3c41"
         }
       ],
       "licenses": [
@@ -1141,7 +1141,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "440cb5a94837d788a0f56e7e3e8bc26d13c8a77c7b1e8482d10e184940dae56b"
+          "content": "4f6e54eea0bad73c89b0de1cf47febe1056f84175309ef18361528bce58df523"
         }
       ],
       "licenses": [
@@ -1496,6 +1496,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:MiniFace/LocalStudio111.h",
+      "name": "MiniFace/LocalStudio111.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "af5da1612c0a5a82e5827d9725f77f53a965e08aeeeb9bb8fd5cab7c586fd564"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:MiniFace/MedicationUI93.h",
       "name": "MiniFace/MedicationUI93.h",
       "description": "Repository file",
@@ -1533,7 +1552,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e0fb8bbe9ddfb45e2f99c32a1638a9135a8df90b2d5660b77cbbcf76bbd271af"
+          "content": "8119a0af04919babf8da45f6e3800a5d9fe3df410ba38026a6a4bb9ffd9b4fa8"
         }
       ],
       "licenses": [
@@ -1571,7 +1590,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "001308a8151361747021e40e6597921574a4e5d85a9bbf219e1a0887876a96d7"
+          "content": "15d9b8aaa64e137e2a4070114b3903ffdcf16fc6ecd299cb9cdc84b3aef0c32b"
         }
       ],
       "licenses": [
@@ -1590,7 +1609,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "438482550e3fd99c0e0c3949f4d2f8543a703b645b388bd6aef24a46666d8232"
+          "content": "e2291603d8ca00d25112937f836f9f0f56596cd1fda0c8f57d46e7f7335ecbf7"
         }
       ],
       "licenses": [
@@ -1609,7 +1628,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "70dac453c21b7890ee309e20b30261387b14ba773ccda97ba90bf601936ad861"
+          "content": "f03bd9a44c443208c5cf6099a99034eb6b6177e7df66e61328ffc7101e76e1df"
         }
       ],
       "licenses": [
@@ -1667,6 +1686,25 @@
         {
           "alg": "SHA-256",
           "content": "a85f5e3bd8a1b2275b5c5d391ef03696cf8f2ed027cb622db90eb392d54a392d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:MiniFace/NssM02.h",
+      "name": "MiniFace/NssM02.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7f2dd2816d26dce88ac1737fbbe988b7bee7f7b3e18aaa92fa97f54ff3014ba1"
         }
       ],
       "licenses": [
@@ -1761,7 +1799,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "815a86e27b5f998d3adab9e520213714fae6af79163cec20562d3ef674ffdab4"
+          "content": "8c22247a6fb3ad0968bac8add4b67d6be9beda21859b1ec88a48d4a71a86cc8b"
         }
       ],
       "licenses": [
@@ -1799,7 +1837,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7a37fb31a684ede9396536afec8eb5853fd86e9dc65c53700baf19c60248c0f3"
+          "content": "4881828c251057fa98236f88402e98afd78f3f4e37e8125e0d6a5477eb01527d"
         }
       ],
       "licenses": [
@@ -1913,7 +1951,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "87a0d41fee38f2eb17a31260357c3281c4b23705d10f7eade6f0e9f03e4ccead"
+          "content": "6c64b4032438275b25b3ba3a130ea0ca41b5c0af32a9212ef43ce2fa7cec4bdc"
         }
       ],
       "licenses": [
@@ -1932,7 +1970,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "eb79e7145e40a295d7b3c366238733a20a010e01894c6c0c0410a518f292dc21"
+          "content": "50eb9dae9dd071438434844b045928cdfff1109edef2413f7afe46c75b71d77e"
         }
       ],
       "licenses": [
@@ -2153,7 +2191,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "69306b6abc33232cf73ffc2cd0d4f429d60449b3e16dfee5b8cb7d4310046390"
+          "content": "f7c71416230932279e709b291217339973ed4e80bab89eef950a8792813cae45"
         }
       ]
     },
@@ -2165,7 +2203,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "6bab8fdbad12af885c8ec113c5d32ec6e399cd2b3acbe69e909610bc62d72a92"
+          "content": "272e8d392b38d5697939cadceaa07157da6fca0b1eedbd94c3c67f7a46812599"
         }
       ]
     },
@@ -2213,7 +2251,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7a04ed1fbf1705a0d08fcb1b105c40cd232e895a7cb32d1cd76701af18a8b246"
+          "content": "50b162b032ce78f638ce75ef08218b9de68e036519c41821c76ffc2bd8271e05"
         }
       ]
     },
@@ -2377,7 +2415,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1d36576f350e2de529789389c12e266f13e76f79d5393844c93f484c362c9190"
+          "content": "25c2c0ef58bd099598f7910b73dc4e5e678c2663365526cba22e861e17fa8bdf"
         }
       ],
       "licenses": [
@@ -2998,6 +3036,44 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Nss.h",
+      "name": "core/Nss.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "87ad7627b48cf5650af9de54a7eaf1344b56e94c3f91491e052031a27f3cefe8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/NssCatalog.h",
+      "name": "core/NssCatalog.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e8b5ca40757993e555d3d444f9eaa138aaa5d72e6d80db694340a45f43e5f279"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/Okay89.h",
       "name": "core/Okay89.h",
       "description": "Repository file",
@@ -3302,6 +3378,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Studio111.h",
+      "name": "core/Studio111.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4530281d7368bb5d1c17a82bb9467997501f348fcac1781228bd490a9ffddeff"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/Together46.h",
       "name": "core/Together46.h",
       "description": "Repository file",
@@ -3365,7 +3460,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f580079f2ef29d2de3eef9cb7071b30134f0402f4e648eb47868720d080c5bcb"
+          "content": "1accde0bc49ae57fe8f76eac9527b7eb335407c451564ab434644702f3893d1f"
         }
       ],
       "licenses": [
@@ -3560,6 +3655,282 @@
         {
           "alg": "SHA-256",
           "content": "79100411f9799f81ceb6191ba7909142aed48c8cb3167c9330903cbfee20c03b"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/README.md",
+      "name": "docs/nss/README.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c02c4857fcd3b454c6a15baf652b2d3393628db43b9bf0eaed8ad9a948c5dbc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/bindings.json",
+      "name": "docs/nss/bindings.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "76b4ca2ea14cd4e6f721f0b8efe33b55caa7205c92e916557065ea0c137efd35"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/clock/skill.json",
+      "name": "docs/nss/clock/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "78b56ba59bd58c75409c2df029c2eb5f300fdd3a09cac5243dda82a30a7ed510"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/coin/skill.json",
+      "name": "docs/nss/coin/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fdf0c5378709cda93f65e0805ecb7569c737b4e16140efa71e8a167a8f1fad05"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/dice/skill.json",
+      "name": "docs/nss/dice/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aa373947a0297a283b7ec180e5b2cca920f48eb5992b8fb2eb738f5b29cababa"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/emotions/skill.json",
+      "name": "docs/nss/emotions/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bda090ac4eb339eeb08faa9ee94b43d1df4cf94d6e6ced581cfc1a9b406c4724"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/example-plan.json",
+      "name": "docs/nss/example-plan.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c4f7b35ae40f1edc3adbd4acb34d63583fd3651fce8e3c651c3f9beaa98f12ab"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/face/skill.json",
+      "name": "docs/nss/face/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0c9f3249707056a302babfe6b9ed1ba708747d9c4ced7e78bd01ee73558095f3"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/greeting-card/skill.json",
+      "name": "docs/nss/greeting-card/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b9891a2fe97a5df060765c373cf2db9653c1faedbee784d652e5d52a0031203e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/magic-ball/skill.json",
+      "name": "docs/nss/magic-ball/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b184b6f57d901e94cd59e2ac3d9211a7e19946ceba6fd901cc524151d10f3b85"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/memory/skill.json",
+      "name": "docs/nss/memory/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7304b4b0422cb663896ee9f8952a33afd4fcad4840dc3a234e84da0092b39be6"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/news/skill.json",
+      "name": "docs/nss/news/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c805b91711af8d62d31c56d8f7cc5348998c54d983c0bc1a48dfd3323c91b9f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/pomodoro/skill.json",
+      "name": "docs/nss/pomodoro/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a90910fd8ca40c73cdf4117861fe2c0a34b8d7e9b36ae9b25d37e8948d2d625b"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/quiz/skill.json",
+      "name": "docs/nss/quiz/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6871c336479284178be61d3bed4cc41a1ce093cfb12a3200f93f470f0d713aa3"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/reaction/skill.json",
+      "name": "docs/nss/reaction/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fb16bb97597909bf1afeecb821950b3cbead03c18a72850bfd22684eaecf59e8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/skill.schema.json",
+      "name": "docs/nss/skill.schema.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "668bb6d6db1dd0aa2e296e19c9b9f54036715da67636c51d0e666500f58f23a1"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/social-quiz/skill.json",
+      "name": "docs/nss/social-quiz/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ddf64abb0a63bb03743a81aa2e7218c5cbb9644b28d2eb7edd11acc7f8223c4f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/team-quiz/skill.json",
+      "name": "docs/nss/team-quiz/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "812930e43c9ae9e8ef0f024a369dd07cdb076e8edb125a4c77b37a0e042aac57"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/timer/skill.json",
+      "name": "docs/nss/timer/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "37003cb56004d15eaf7202445cf6651c35a70560277cb1eff312a0a209ad3891"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/together/skill.json",
+      "name": "docs/nss/together/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "02d1ac1f87f302a03e942124a3ae9c833ae66a34a3ee3bbf65416a6dca1d66c7"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/weather/skill.json",
+      "name": "docs/nss/weather/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c6a81566d4362b0962c0c24c3d821026e5489f63b57dc46bd685a5a9c6c701c0"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/wheel/skill.json",
+      "name": "docs/nss/wheel/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "40db884259670f62dcc91f17a32a8e06b7fdc2eeddcf87fd60af6d55f59e5bc9"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:docs/nss/your-turn/skill.json",
+      "name": "docs/nss/your-turn/skill.json",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "15c6f631fe179eb6d8e5cb059c61fee38c4438237ba3a18c52ee7296f6e7a294"
         }
       ]
     },
@@ -4002,6 +4373,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tests/nss.cpp",
+      "name": "tests/nss.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "83cd91a61bc462673da4017fee5191c342ef0f879baa3245d1c0e8fa30fe7512"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tests/persona74.cpp",
       "name": "tests/persona74.cpp",
       "description": "Repository file",
@@ -4280,6 +4670,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tests/studio111.cpp",
+      "name": "tests/studio111.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c6ddc89cee5e57c2c2b4031fc0fa49997f3ed00e43740c0ee6f5582fa03844a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tests/textures.py",
       "name": "tests/textures.py",
       "description": "Repository file",
@@ -4441,7 +4850,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1fb8c72780ae34174e4cb3ec0fffa5737c0c662d7fe88267dc09073e2d523ed1"
+          "content": "4bc3e44ac494939fdb62683200f68e290f1182d4c8a0bd3d6fe404c47c9e9e47"
         }
       ],
       "licenses": [
@@ -4517,7 +4926,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f488e0d76b6426489a7bd9ea0f7dc0b30f3212a1647ce7e8878f4b60bddc863f"
+          "content": "bf58c1f443d1b59c323bac9ae67de3d4b4df0d83d5c737203c0bf932737adab5"
         }
       ],
       "licenses": [
@@ -4925,6 +5334,139 @@
         {
           "alg": "SHA-256",
           "content": "42b6179b6afbdc57e49f8462e7fa3ef403577c11d8843fe225c9a1715af42553"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/nss/bridge.py",
+      "name": "tools/nss/bridge.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f7cff93de335d18c3b9c8b1fc01e2e233505096d665f82286bdf3e9040f392a9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/nss/compile_plan.py",
+      "name": "tools/nss/compile_plan.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "be9b6322b9cd2a8b5a8c4d4f86a4f7c082e3f30543e91b712be84892fb1a573f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/nss/migrate.py",
+      "name": "tools/nss/migrate.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "624cdd6dbad9b6b3751b9051b31b38907285fd31b589c9df0818d4a6a23704b5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/nss/nss.py",
+      "name": "tools/nss/nss.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d4ef69bb5c088e2e7b9cc7b31d0ce5b5901c36420b4470f8aa4152e04205a2dd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/nss/reference111.py",
+      "name": "tools/nss/reference111.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8505f9d8ee3f3c293c23d1ae5377357a064b1716a524b349649cbfea23c4aa1f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/nss/test_nss.py",
+      "name": "tools/nss/test_nss.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "10247c214b8196a3bf1d5ae7ab965dd62f898956ff8066a49f8f06b7a77ad045"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/nss/test_plan.py",
+      "name": "tools/nss/test_plan.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "18f5159e82b286aaa83f273d374678aa4c76f991c82f7838a93e7d2bb87ccc21"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
         }
       ]
     },
@@ -5447,6 +5989,44 @@
         {
           "alg": "SHA-256",
           "content": "36018808419c2d36a9886c214d0290d950fe6d85a009495ab3e2c2cb23ba0e36"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/studio111.js",
+      "name": "tools/studio111.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3b83511ebaac8372c4fe035ed84ec558710ae49b9648b842e826bf76620421fe"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/test_studio111.cjs",
+      "name": "tools/test_studio111.cjs",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "033abcda239a6ab45852410f05c2dd3ab84d226f3f6804dd3a4be3f7117b870d"
         }
       ],
       "licenses": [
