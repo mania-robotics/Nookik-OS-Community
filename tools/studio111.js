@@ -36,7 +36,11 @@ globalThis.Studio111 = function(root,t,install){
   if(last!==v.type){last=v.type;caps[0].checked=true;caps[1].checked=quiz}
   const requires=caps.filter(c=>c.checked).map(c=>c.value)
   const valid=caps[0].checked&&caps[1].checked===quiz&&!caps[2].checked&&!caps[3].checked
-  status.textContent=['Mini','Dot*','Virtual'].map(x=>x+(valid?' ✓':' ×')).join('   ·   ')+t('   * Modellprofil ohne Motoren','   * Model profile without motors')
+  const profiles={'Mini':['display','touch','microphone'],'Dot*':['display','touch'],'Virtual':['display','touch','arm_motion']}
+  status.textContent=Object.entries(profiles).map(([name,supported])=>{
+   const missing=requires.filter(x=>!supported.includes(x))
+   return name+(missing.length?' × '+missing.join(', '):valid?' ✓':t(' · Vorlage gesperrt',' · template blocked'))
+  }).join('   ·   ')+t('   * Modellprofil · Virtual simuliert Arme','   * Model profile · simulated arms in Virtual')
   const good=(s,n)=>/^[\x20-\x7e\xa1-\xff]+$/.test(s)&&!/[|\xad]/.test(s)&&new TextEncoder().encode(s).length<=n
   const wheel=v.wheel.split(',').map(s=>s.trim()),answers=[v.A,v.B,v.C]
   const err=!valid?t('Nur Display, beim Quiz zusätzlich Touch wählen.','Select display only, plus touch for quiz.'):

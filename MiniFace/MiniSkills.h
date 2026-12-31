@@ -23,12 +23,19 @@ struct Resume111 {
  unsigned question,score,remaining,age;
  int answer;
 };
+bool local111=false;
 inline unsigned binding111(){
- return studio111::stamp(&pack,sizeof(pack))^unsigned(selected+1);
+ // Include wire fields only. Padding differs between boot and live delivery.
+ uint32_t h=2166136261u;
+ auto mix=[&](uint32_t v){h=(h^v)*16777619u;};
+ mix(local111);mix(selected+1);mix(pack.rev);mix(pack.mask);mix(pack.minutes);mix(pack.correct);mix(pack.count);
+ mix(studio111::stamp(pack.text,sizeof pack.text));mix(studio111::stamp(pack.wheel,sizeof pack.wheel));
+ for(const auto &q:pack.extra){mix(studio111::stamp(q.line,sizeof q.line));mix(q.answer);}
+ return h;
 }
 void save111(){
  if(!storageOK||passive||selected<0||selected>8)return;
- char key[14];snprintf(key,sizeof key,"game111_%d",selected);
+ char key[14];snprintf(key,sizeof key,local111?"slot111_%d":"game111_%d",selected);
  studio111::Record<Resume111> record{};
  auto now=millis();
  record.state={game,question,score,running?SkillRuntime::remaining(duration,now-started):duration,now-game.at,answer};
@@ -37,19 +44,19 @@ void save111(){
 }
 bool resume111(){
  if(!storageOK||selected<0||selected>8)return false;
- char key[14];snprintf(key,sizeof key,"game111_%d",selected);
+ char key[14];snprintf(key,sizeof key,local111?"slot111_%d":"game111_%d",selected);
  studio111::Record<Resume111> record{};
  if(prefs.getBytesLength(key)!=sizeof record||prefs.getBytes(key,&record,sizeof record)!=sizeof record||!record.accepts(binding111()))return false;
  const auto &r=record.state;
- if(r.question>=pack.count||r.score>pack.count||r.remaining>7200000||r.answer< -1||r.answer>6||(selected>=4&&r.board.kind!=unsigned(selected)))return false;
+ if(r.question>=pack.count||r.score>pack.count||((selected==3||selected==0)&&r.remaining>(selected==3?pack.minutes:25u)*60000u)||r.answer< -1||r.answer>6||(selected==2&&r.answer>2)||(selected>=4&&r.board.kind!=unsigned(selected)))return false;
  game=r.board;game.at=millis()-r.age;question=r.question;score=r.score;duration=r.remaining;answer=r.answer;
  running=false;rolling=false;
  return true;
 }
 
 void clear(){
-  if(storageOK&&!prefs.isKey("studio111"))for(int i=0;i<9;i++){char k[14];snprintf(k,sizeof k,"game111_%d",i);if(prefs.isKey(k))prefs.remove(k);}
-  section22=announce=rotate=synced=0;
+  if(storageOK)for(int i=0;i<9;i++){char k[14];snprintf(k,sizeof k,"game111_%d",i);if(prefs.isKey(k))prefs.remove(k);}
+  local111=false;section22=announce=rotate=synced=0;
   if(storageOK&&prefs.isKey("rotation22"))prefs.remove("rotation22");pack=SkillPack{};reset();due=0;failed=false;
   if(storageOK&&prefs.isKey("skillRot"))prefs.remove("skillRot");
   if(storageOK){

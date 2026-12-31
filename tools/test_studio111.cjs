@@ -18,6 +18,17 @@ const f=all.filter(n=>['input','select'].includes(n.tag)),run=all.at(-1),check=a
  ;['Test?','A','B','C'].forEach((v,i)=>f[7+i].value=v);check();await run.onclick()
  assert.equal(result.body,'4:0:1:-|Test?|A|B|C|')
  f[0].value='wheel';check();await run.onclick();assert.equal(result.body,'256:0:0:1|2|3|4|5|6|-|-|-|-|-|')
- f.at(-1).checked=true;check();assert(run.disabled)
+ const status=all.filter(n=>n.tag==='p')[0]
+ for(const type of ['timer','social-quiz','wheel']){
+  f[0].value=type;check()
+  for(let mask=0;mask<16;mask++){
+   f.slice(-4).forEach((el,i)=>el.checked=!!(mask&(1<<i)))
+   check()
+   const allowed=mask===(type==='social-quiz'?3:1)
+   assert.equal(run.disabled,!allowed)
+   assert.equal((status.textContent.match(/✓/g)||[]).length,allowed?3:0)
+   if(mask===5)assert(status.textContent.includes('Dot* × arm_motion'))
+  }
+ }
  console.log('Studio 2.0: consent, template encoding and capability rejection OK')
 })()

@@ -1,3 +1,8 @@
+# 11.1.0-rc2 · Skill Studio · 2026-12-31
+
+- Separate local and paired checkpoints, use stable payload fingerprints and reject composite local uploads.
+- Exercise 48 capability combinations and six simulated ROS action scenarios. Hardware tests pending.
+
 # 11.1.0-rc1 · Skill Studio 2.0 · 2026-12-31
 
 - Add local editor, staged owner imports, game checkpoints and ROS reference client. Device acceptance pending.
