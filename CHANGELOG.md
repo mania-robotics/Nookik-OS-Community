@@ -1,3 +1,18 @@
+# 12.1.0 · Natural Voice · 2027-01-02
+
+Local Whisper, spoken replies and temporary Mini pairing. Device acceptance pending. See tools/brain/README.md.
+
+# 12.0.0 · AI Foundation · 2027-01-02
+
+Local Home Brain, optional cloud text chat, paired profile context and offline fallback. See tools/brain/README.md. No device endurance or live OpenAI test.
+
+# 11.1.1 · Long Running Stability · 2027-01-01
+
+- Keep face gestures available outside the inbox target. Cancel incomplete contacts after faults.
+- Request audio stop after four seconds without playback progress. Recheck a missing touch controller.
+- Open Device → Touch diagnostics in the paired local app. The counters cover this boot.
+- Time simulations cover 7, 30 and 60 days including the 32-bit millisecond wrap. Device soak testing is pending.
+
 # 11.1.0-rc2 · Skill Studio · 2026-12-31
 
 - Separate local and paired checkpoints, use stable payload fingerprints and reject composite local uploads.

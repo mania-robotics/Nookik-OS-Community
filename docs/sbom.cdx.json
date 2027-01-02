@@ -6,7 +6,7 @@
     "component": {
       "type": "firmware",
       "name": "Nookik OS",
-      "version": "11.1.0-rc2",
+      "version": "12.1.0",
       "bom-ref": "nookik-os"
     }
   },
@@ -795,7 +795,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "340c6fb8a70e637c65694a7029554a42020e21876ba5ae93fb8ded4b655a98be"
+          "content": "50261466c73c34f72973bf374d8c6917dac9cdd923e5071e3dea6cd930d9958e"
         }
       ]
     },
@@ -1103,7 +1103,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e7a20daa005e94fc788a2920ded46baeb517a07be948587d4eca40e6c0eb3c41"
+          "content": "f36446510fd9cee86343fe2950b20decc6b4c9eb960572d889b73e792700d95b"
         }
       ],
       "licenses": [
@@ -1552,7 +1552,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8119a0af04919babf8da45f6e3800a5d9fe3df410ba38026a6a4bb9ffd9b4fa8"
+          "content": "b6ed0588eac7e792940ac0604e7d7df2b4526dbec8bcc94fba82e367fe133e9a"
         }
       ],
       "licenses": [
@@ -1590,7 +1590,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "15d9b8aaa64e137e2a4070114b3903ffdcf16fc6ecd299cb9cdc84b3aef0c32b"
+          "content": "de02c3d7d89c5ce43e460b13618c82abca9030dad34307cc6ebddf2d2a19154a"
         }
       ],
       "licenses": [
@@ -1837,7 +1837,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5f1466285a05d5555da06d78a08a865f8580214dce56ccf372b8793adbd666eb"
+          "content": "975de06d06f863167a7ab57e1035f9395588820396963aefa62fe0c1bcfdd84f"
         }
       ],
       "licenses": [
@@ -1945,6 +1945,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:MiniFace/ShouldersM02.h",
+      "name": "MiniFace/ShouldersM02.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5d3973f42796f7ae6eaaaed480676313942753a5e9984c5ad774d681e78abb33"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:MiniFace/SkillMenu.h",
       "name": "MiniFace/SkillMenu.h",
       "description": "Repository file",
@@ -2021,6 +2040,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:MiniFace/Stream121.h",
+      "name": "MiniFace/Stream121.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d6126142d0a5c7ced42e343be28efc4ce105901c6182b35f17bea5e45827a4c7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:MiniFace/TogetherUI46.h",
       "name": "MiniFace/TogetherUI46.h",
       "description": "Repository file",
@@ -2046,7 +2084,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "76ab8d72818f0f809c64ad0d468e69e3e878237458f73b210502a88945e1c5c3"
+          "content": "b583a876da4b5eccdb13f2872b3f5779d5591ff073f6052ddb9aa4d9725a4913"
         }
       ],
       "licenses": [
@@ -2191,7 +2229,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "93938e129177073244b84962b5922a1c0c7a6b4cabd7143b9a45c20db641720d"
+          "content": "fcba09f9ff226dad97f0b4ed331ed7ddfaac6eac31d899a15aa050a573786bcb"
         }
       ]
     },
@@ -2203,7 +2241,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "83f74168e2454ad93faaabdb8227ab9fd240ad1bf74bc022c365c6b29e3587f7"
+          "content": "4eba63d216147010ac75046d64f54b3b52fcbfac109a73a1da0aa33f68b2157d"
         }
       ]
     },
@@ -2251,7 +2289,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d08671833f6e8ea39cf1c94301a5c2589f4dbad44b1c0f7a2cf8933d0a7252d6"
+          "content": "a712c758275b460d18fa77a26ed3589689bb3f69dcc1ea99b913e32db92a5cd2"
         }
       ]
     },
@@ -2998,6 +3036,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:core/Natural121.h",
+      "name": "core/Natural121.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e7f6f08bf281404d1774ca7f2bb2450f2d711d4feb2c31f48ed819a7349437a1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:core/Night52.h",
       "name": "core/Night52.h",
       "description": "Repository file",
@@ -3366,6 +3423,25 @@
         {
           "alg": "SHA-256",
           "content": "ad1e22c4b8e9978238cc77aa5089aac401dd7757fba681ff4e670c210f7b9306"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:core/Stability1111.h",
+      "name": "core/Stability1111.h",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8e362de663ba494d479aca51d8b133e1ab4723a398697b3c729d52af716182ca"
         }
       ],
       "licenses": [
@@ -4373,6 +4449,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tests/natural121.cpp",
+      "name": "tests/natural121.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2d0e20de4f9472135e545aabae8084e4301b033c66e0b2755acecf3bece0efd0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tests/nss.cpp",
       "name": "tests/nss.cpp",
       "description": "Repository file",
@@ -4689,6 +4784,25 @@
     },
     {
       "type": "file",
+      "bom-ref": "file:tests/stability1111.cpp",
+      "name": "tests/stability1111.cpp",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dde84fb4a13501213ab4898f2a031aaab8977e0e2b48108fed81e9fe53f62875"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
       "bom-ref": "file:tests/studio111.cpp",
       "name": "tests/studio111.cpp",
       "description": "Repository file",
@@ -4869,7 +4983,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1078a8ef16de9c48eba47891e1ec70a8cad2dc5827777e2b3979107faf702a30"
+          "content": "6833e30004c9058ff4935585a191a55eb0f04d53d37fa83faa7d05e33b97a857"
         }
       ],
       "licenses": [
@@ -4908,6 +5022,137 @@
         {
           "alg": "SHA-256",
           "content": "3966d8698d8c08733db7def14e1d34dde8618d4e9e7f48d7bcb12de029283bc3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/brain/README.md",
+      "name": "tools/brain/README.md",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d9551447ffe24f19add46cf3122da9b685381485a3c42611467cb720bb407afb"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/brain/Voice121.swift",
+      "name": "tools/brain/Voice121.swift",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "33061883531589696a9cefd852fb160897a5957447beed0437bc50dc2fea1f6e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/brain/client.js",
+      "name": "tools/brain/client.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8bd549de6df07cc5d6373ff2d1033da73a212e2b4b842362057a3baa6aa814a0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/brain/gateway.py",
+      "name": "tools/brain/gateway.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c9a6e04c03ceb470a4ae7d3b895ca925bc4a0d13f5aca5675be294fb52ac2c1f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/brain/index.html",
+      "name": "tools/brain/index.html",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2e9d94f7c10767d05607923f97bec1f9dc5d1cd1611626ab6cf31b3ef798bc32"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/brain/natural121.py",
+      "name": "tools/brain/natural121.py",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a2c0faf1245d8c605259871dd7eb20f22fd7785729dfd5756c8c7f664f4e493d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/brain/start.js",
+      "name": "tools/brain/start.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c28e7b9294dad536dede25e0593f589e50bdfafdd6155c53849ba77d0b6af729"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:tools/brain/voice121.js",
+      "name": "tools/brain/voice121.js",
+      "description": "Repository file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd2878bf93f1d9ea5d5a3f1ddb82b659b972c498c027c162036e90dd9a9d2335"
         }
       ],
       "licenses": [

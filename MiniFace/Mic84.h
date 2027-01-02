@@ -66,6 +66,9 @@ bool store90(Listening90::Settings next){
  config90=next;loaded90=true;return true;
 }
 void disable90(){
+#ifdef ARDUINO
+ {Stream121::Guard g;if(g.ok){Stream121::seen=0;Stream121::code[0]=0;Stream121::reset();}}
+#endif
  stop();Control85::pending88.id=0;Control85::ask89=false;
  if(config90.enabled){
   config90.enabled=false;
@@ -73,6 +76,13 @@ void disable90(){
  }
 }
 bool mute90(int x,int y){
+#ifdef ARDUINO
+ if(Stream121::stage&&abs(x-233)<136&&abs(y-380)<45){
+  if(Stream121::stage==Stream121::Record)Stream121::finish();
+  else{Stream121::Guard g;if(g.ok)Stream121::reset();}
+  stop();return true;
+ }
+#endif
  if(!(on||config90.enabled)||abs(x-233)>57||abs(y-55)>30)return false;
  disable90();repaint=true;screen.fillScreen(0);return true;
 }
@@ -119,7 +129,33 @@ void badge90(){
 bool water92(){
  return page==91&&UI::CareUI::active==0&&UI::CareUI::book.cfg[8]&&!UI::CareUI::failed;
 }
+void service121(){
+ using namespace Stream121;
+ if(!stage)return;
+ uint32_t now=millis();
+ if(!live(now)||!Net::online||Net::ota||page||quiet90()||!touchOK||Profiles61::current.paused()||Profiles61::current.id==1||now-Stream121::started>60000||(stage==Record&&!on)){
+  Guard g;if(g.ok)reset();if(auto90)stop();return;
+ }
+ if(stage!=Record&&on)stop();
+ if(stage==Ready&&speech.load()<0&&!greetingPending&&speaker){
+  stage=Speaking;stopVoice=false;audioError=false;clip31=121;speech=0;xTaskNotifyGive(speaker);
+ }else if(stage==Speaking&&speech.load()<0){Guard g;if(g.ok)reset();}
+}
+void draw121(uint32_t now){
+ int s=Stream121::stage.load();
+ if(s==Stream121::Record){
+  for(int j=-7;j<=7;++j){
+   int h=2+int(fminf(24,sqrtf(float(meter.level))*.6f)*fabsf(sinf(now*.011f+j*.52f)));
+   panel.drawFastVLine(233+j*10,320-h,2*h,UI::mint);
+  }
+ }else if(s!=Stream121::Speaking){
+  for(int j=-1;j<=1;++j)panel.fillCircle(233+j*26,320,4+((now/230)%3==unsigned(j+1)?5:0),UI::mint);
+ }
+ panel.fillRoundRect(107,352,252,54,24,UI::mint);
+ UI::label(s==Stream121::Record?(englishVoice?"Done speaking":"Fertig gesprochen"):(englishVoice?"Stop":"Stopp"),233,379,20,UI::bg,242);
+}
 void service90(){
+ if(Stream121::stage!=0)return;
  bool visible92=water92()&&on&&auto90;
  bool armed92=visible92&&Control85::engine&&Control85::engine->armed;
  if(UI::CareUI::mic92!=visible92||UI::CareUI::again92!=armed92){
@@ -188,6 +224,14 @@ void tick(){
    bool clipped=false;
    for(auto x:frame)if(x>=32500||x<=-32500){clipped=true;break;}
    bool loud=cal.measure(meter.level,clipped);
+#ifdef ARDUINO
+   if(Stream121::stage==Stream121::Record){
+    Stream121::feed(frame,loud);
+    memset(frame,0,sizeof frame);
+    if(Stream121::stage!=Stream121::Record){stop();return;}
+    continue;
+   }
+#endif
    // Enrolment ends only on explicit acceptance. Keep both sides of a pause.
    if(e.target>=0){
     if(loud)e.feed(frame,true,now);
@@ -201,6 +245,9 @@ void tick(){
 #endif
    int id=e.feed(frame,loud,now);
 #ifdef ARDUINO
+   if(id==0&&auto90&&!page&&!probe101&&!Profiles61::current.paused()&&Profiles61::current.id!=1&&Stream121::begin(now)){
+    cal.next();e.reset(-1);memset(frame,0,sizeof frame);continue;
+   }
    if(probe101){
     if(id==0)Control85::result=0;
     if(id>0||id==-6){Control85::result=id>0?id:-7;stop();return;}

@@ -563,7 +563,11 @@ static bool tracking45=false; static int gx45,gy45;
 void menuLoop(uint32_t now){
   tracking45=false;
   using namespace UI;
-  if(!touchOK)return;
+  static uint32_t retry1111=0;
+  if(!touchOK){
+    if(!Net::ota&&now-retry1111>=15000){retry1111=now;beginMenu();touch1111.cancel();}
+    return;
+  }
   static TouchReset803 reset803;
   const auto step803=reset803.advance(now);
   if(step803==TouchReset803::Raise)digitalWrite(TP_RESET,HIGH);
@@ -583,6 +587,17 @@ void menuLoop(uint32_t now){
   if(active!=busy) {busy=active;repaint=page!=0;}
   static bool consumed=false;
   bool touching=contact(x,y);
+  if(!Net::ota&&Stability1111::Touch::reset(now,resetTime,busFaults,held||consumed,held?start:last)){
+    held=drag=twice=consumed=recover=false;focus=-1;resetTime=now;touchResets++;busFaults=0;
+    touch1111.cancel();pinMode(TP_RESET,OUTPUT);digitalWrite(TP_RESET,LOW);
+    reset803.begin(now);repaint=page!=0;return;
+  }
+  if(touch1111.release){
+    if(!touching&&!busFaults)touch1111.release=false;
+    touching=false;
+  }
+  if(busFaults){held=drag=twice=consumed=false;focus=-1;touch1111.clear();touch1111.release=true;}
+  if(held&&downPage!=page){held=drag=twice=false;focus=-1;touch1111.cancel();touching=false;}
   Bulletin36::tick(now,touching||held||consumed||active||SocialMood::visible);
   Play::tick(now,touching||held);
   Duo::tick(now,touching||held||consumed||SocialMood::visible||Inbox::icon,active||greetingPending||Family33::playing.load());
@@ -615,15 +630,14 @@ void menuLoop(uint32_t now){
       LocalBehavior::signalLocal(Behavior::Touch);
   }
   static int extent45=0;
-  static uint32_t first45=0;
-  static unsigned taps45=0;
-  if(page||active||Inbox::icon||SocialMood::visible||busFaults)taps45=0;
+  unsigned &taps45=touch1111.taps;
+  if(page||(active&&!watch1111.stuck)||SocialMood::visible||busFaults)taps45=0;
   if(touching){
     if(!held)extent45=0;
     else if(abs(x-sx)>37||abs(y-sy)>37){extent45=1;taps45=0;twice=false;}
     last=activity=now;
     if(!held){
-      held=true;sx=x;sy=y;start=now;downPage=page;
+      ++touch1111.contacts;held=true;sx=x;sy=y;start=now;downPage=page;
       drag=page==20?(abs(y-330)<=22):MiniDisplay::slider(page,x,y);
       focus=page&&!drag?hit(x,y):-1;
       if(focus>=0)repaint=true;
@@ -657,19 +671,18 @@ void menuLoop(uint32_t now){
       brightnessError=savedBrightness!=brightnessPct;
     } else if(drag){
       if(storageOK && savedPct!=volumePct.load() && prefs.putUChar("volume",volumePct.load()))savedPct=volumePct.load();
-    } else if(!page&&!downPage&&!active&&!Inbox::icon&&!SocialMood::visible&&last-start>=360&&last-start<=2500&&
+    } else if(!page&&!downPage&&(!active||watch1111.stuck)&&!Stability1111::Touch::post(Inbox::icon,sx,sy)&&!SocialMood::visible&&last-start>=360&&last-start<=2500&&
               (abs(tx-sx)>=85||abs(ty-sy)>=85)){
-      twice=false;react31(9);Duo::pending=!InitiativeUI54::enabled()&&Duo::invitations&&!LocalBehavior::care.quiet;Duo::queued=now;
+      twice=false;++touch1111.strokes;react31(9);Duo::pending=!InitiativeUI54::enabled()&&Duo::invitations&&!LocalBehavior::care.quiet;Duo::queued=now;
     } else if(!extent45 && page==downPage && last-start<900 && abs(tx-sx)<38 && abs(ty-sy)<38){
       if(!page){
         if(ty>=120)taps45=0;
         if(Inbox::icon && Inbox::id.length() && abs(tx-233)<=55 && abs(ty-378)<=40){
           page=15;Inbox::note="";twice=false;
         }else if(displayCycle.feelingsPhase()&&!Inbox::icon&&abs(ty-397)<29&&abs(tx-233)<65){twice=false;page=21;}else if(ty<120){
-          if(active||last-start>300){taps45=0;return;}
+          if((active&&!watch1111.stuck)||last-start>300){taps45=0;return;}
           twice=false;
-          if(!taps45||now-first45>1100){first45=now;taps45=0;}
-          if(++taps45==3){taps45=0;react31(10);}
+          if(touch1111.tap(now))react31(10);
         }else if(PanelRules::doubleTap(twice,tap,now)){page=1;twice=false;}
         else{twice=true;tap=now;}
       } else if(focus>=0 && hit(tx,ty)==focus) action(focus);
@@ -677,8 +690,8 @@ void menuLoop(uint32_t now){
     focus=-1; repaint=page!=0;
     if(!page && downPage)screen.fillScreen(0);
   }
-  if((recover && !held && !active && now-activity>250) ||
-     ((busFaults>=6 || (held&&now-start>6000)) && now-resetTime>2500)){
+  if((recover && !held && !active && now-activity>250) && !Net::ota){
+    touch1111.cancel();drag=twice=consumed=false;
     recover=false;
     held=false;focus=-1;resetTime=now;touchResets++;busFaults=0;
     pinMode(TP_RESET,OUTPUT);digitalWrite(TP_RESET,LOW);

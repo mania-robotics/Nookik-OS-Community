@@ -1,4 +1,77 @@
 // SPDX-License-Identifier: MPL-2.0
+globalThis.brain120=function(root,t,context){
+ const base='http://127.0.0.1:18920',local=location.origin===base
+ const box=document.createElement('details');root.append(box)
+ box.style.cssText='padding:16px;border:1px solid #43858b;border-radius:20px;margin:12px 0;background:#112437;color:#e3fcff;text-align:left'
+ function add(tag,text,parent=box){
+  const n=document.createElement(tag);parent.append(n);n.textContent=text||''
+  n.style.cssText='display:block;width:100%;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere;box-sizing:border-box;font:inherit;line-height:1.45'
+  if(/^(button|textarea|input|select)$/.test(tag))n.style.cssText+=';padding:11px;border:1px solid #4d838e;border-radius:12px;background:#193b50;color:white'
+  return n
+ }
+ add('summary',t('KI · Mit Nookik sprechen (Text)','AI · Chat with Nookik'))
+ add('p',t('Textdialog auf dem Mac mit Home Brain. Keine Sprachaufnahme. Antworten können falsch sein.','Text chat on the Mac running Home Brain. No recording. Answers can be wrong.'))
+ const mode=add('select');mode.setAttribute('aria-label',t('Betriebsart','Mode'))
+ for(const [k,v] of [['off','Offline'],['local','Mac · Qwen3 4B'],['cloud','Cloud · OpenAI']]){let o=new Option(v,k);mode.add(o)}
+ const code=add('input');code.type='password';code.autocomplete='off';code.placeholder=t('Code vom Mac · 127.0.0.1:18920','Mac code · 127.0.0.1:18920')
+ if(local)code.remove()
+ function choice(label){
+  const row=add('label'),n=add('input','',row);n.type='checkbox';n.style.cssText='width:auto;margin-right:8px';row.append(label);return n
+ }
+ const share=choice(t('Stimmung und Persönlichkeit einbeziehen','Include mood and personality'))
+ const consent=choice(t('Diese Nachricht und Sitzungsverlauf an OpenAI senden','Send this message and session history to OpenAI'))
+ const status=add('p');status.setAttribute('role','status')
+ const log=add('div');log.setAttribute('role','log');log.style.maxHeight='290px';log.style.overflowY='auto'
+ const input=add('textarea');input.maxLength=700;input.placeholder=t('Was möchtest du wissen?','Ask me something')
+ const send=add('button',t('Senden','Send'));send.style.background='#006765'
+ const clear=add('button',t('Gespräch löschen','Clear conversation'))
+ let session=crypto.randomUUID(),controller
+ function reset(){
+  if(controller)controller.abort()
+  const old=session;session=crypto.randomUUID()
+  if(local||code.value)request('clear',{session:old}).catch(()=>{})
+  consent.parentNode.style.display=mode.value==='cloud'?'block':'none'
+  consent.checked=false;log.replaceChildren();input.value=''
+  status.textContent=mode.value==='off'?t('Offline · Uhrzeit und Hilfe','Offline · time and help'):t('Bereit · Verlauf maximal 15 Minuten im Arbeitsspeicher','Ready · 15 minutes of session memory')
+ }
+ async function request(op,data,signal){
+  const r=await fetch(base+'/'+op,{method:'POST',headers:{'Content-Type':'application/json','X-Brain':local?'local':code.value.trim()},body:JSON.stringify(data),signal,credentials:'omit',redirect:'error'})
+  if(!r.ok)throw Error(String(r.status))
+  return r.json()
+ }
+ function line(s){add('p',s,log);log.scrollTop=log.scrollHeight}
+ send.onclick=async()=>{
+  const text=input.value.trim(),id=session,provider=mode.value
+  if(!text||send.disabled)return
+  if(provider==='cloud'&&!consent.checked){status.textContent=t('Cloud bitte einzeln bestätigen.','Confirm this cloud request.');return}
+  if(provider!=='off'&&!local&&!code.value.trim()){status.textContent=t('Bitte zuerst den Mac-Code eingeben.','Enter the Mac code first.');return}
+  const allowed=consent.checked;consent.checked=false
+  controller=new AbortController();const signal=controller.signal
+  const timer=setTimeout(()=>controller.abort(),65000)
+  send.disabled=true;status.textContent=t('Nookik denkt nach …','Thinking …')
+  try{
+   let answer,info='Offline'
+   if(provider==='off')answer=/zeit|spät|time/i.test(text)?new Date().toLocaleTimeString():t('Offline. Frag nach der Uhrzeit oder verwende die lokalen Skills.','Offline. Ask the time or use local skills.')
+   else{
+    const state=await context()
+    if(id!==session)return
+    const r=await request('chat',{text,session:id,provider,consent:allowed,lang:t('de','en'),context:share.checked?state:null},signal)
+    answer=r.answer;info=r.model+' · '+r.ms+' ms · '+r.tokens+' Tokens · '+r.used+' / '+r.limit+' USD'
+   }
+   if(id!==session)return
+   line(t('Du · ','You · ')+text);line('Nookik · '+answer);status.textContent=info;input.value=''
+  }catch(e){
+   if(id!==session)return
+   mode.value='off';reset()
+   status.textContent=t('Offline · ','Offline · ')+({'401':'Mac-Code','403':t('Freigabe fehlt','Permission required'),'429':t('Limit erreicht','Limit reached'),'503':t('Modell oder API fehlt','Model or API unavailable')}[e.message]||t('Verbindung und Profil prüfen','Check connection and profile'))
+   input.value=text
+  }finally{clearTimeout(timer);controller=null;send.disabled=false}
+ }
+ mode.onchange=share.onchange=clear.onclick=reset
+ consent.parentNode.style.display='none'
+ status.textContent=t('Offline · Uhrzeit und Hilfe','Offline · time and help')
+}
+// SPDX-License-Identifier: MPL-2.0
 globalThis.Studio111 = function(root,t,install){
  function add(parent,tag,text){
   const n=document.createElement(tag);parent.append(n);n.textContent=text||'';return n
@@ -91,7 +164,7 @@ globalThis.Studio111 = function(root,t,install){
   pages.push(groups[i].map(x=>$(x)).filter(Boolean))
  }
  host.insertBefore($('#lifePanel'),$('#learn13'))
- $('#caption').textContent='Companion Intelligence · 11.1.0-rc1'
+ $('#caption').textContent='Companion Intelligence · 12.1.0'
  const play=el('button',$('#lifePanel'),t('Mimik ansehen · 14 s','Preview motion · 14 s'),'cta')
  const hint=el('p',$('#lifePanel'))
  hint.setAttribute('role','status')
@@ -560,7 +633,7 @@ function emotionalForm95(root,t,exchange,react=()=>{}){
  emotionalForm95(card(2,t('Mein Befinden','My well-being'),''),t,op=>exchange62('ec95:'+op))
  const readMed93=medicationForm93(card(2,t('Medikamente','Medication'),''),t,op=>exchange62('med93:'+op))
  const readCare91=careForm91(card(2,'Care',''),t,op=>exchange62('care91:'+op))
- const box85=card(4,'Voice Wizard · 11.1.0',t('1 · Aktivierungswort wählen. 2 · Nach dem Countdown zum Mini sprechen und „Fertig & speichern“ antippen. 3 · Einen Befehl lernen und testen. Gespeichert werden nur Klangmuster.','1 · Choose a wake phrase. 2 · After the countdown speak to the Mini and tap Finish & save. 3 · Teach a command and test it. Only patterns are saved.'))
+ const box85=card(4,'Voice Wizard · 12.1.0',t('1 · Aktivierungswort wählen. 2 · Nach dem Countdown zum Mini sprechen und „Fertig & speichern“ antippen. 3 · Einen Befehl lernen und testen. Gespeichert werden nur Klangmuster.','1 · Choose a wake phrase. 2 · After the countdown speak to the Mini and tap Finish & save. 3 · Teach a command and test it. Only patterns are saved.'))
  const phrases85=[t('Hey Nookik · Aktivierungswort','Hey Nookik · Wake phrase'),'Wie spät ist es?','Starte das Quiz','Zeig mir die Nachrichten','Wie geht es dir?','Geh schlafen','Wach auf','Sei leiser','Sei lauter']
  const status85=el('p',box85,t('Mikrofon aus','Microphone off'));status85.setAttribute('role','status')
 function wave100(parent,t){
@@ -837,7 +910,38 @@ function wave100(parent,t){
  toggle84.onclick=()=>{if(active84)return close84();active84=true;toggle84.textContent=t('Mikrofon stoppen','Stop microphone');poll84('start',++session84)}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)close84()})
  window.addEventListener('pagehide',close84)
- const diag=card(4,t('Health Monitor · 11.1.0-rc1','Health Monitor · 11.1.0-rc1'),t('Lokale Messwerte seit dem Start. Die letzte Phase ist ein Hinweis auf den Zeitpunkt, keine Fehlerursache.','Local readings since startup. The last phase indicates timing only.'))
+ globalThis.brain120(card(4,'Home Brain',t('KI-Einstellungen','AI settings')),t,async()=>{
+  const r=await exchange62('brain120')
+  if(!r.allowed)throw Error('403')
+  return {traits:r.traits,feelings:r.feelings}
+ })
+ const nv121=card(4,'Natural Voice · 12.1',t('Am Mac den Code eingeben. Für „Hey Nookik“ das Aktivierungswort anlernen und den Dauerbetrieb einschalten. Alternativ direkt aufnehmen.','Enter code on Mac. Train the wake word and enable listening or start manually.'))
+ const link121=el('code',nv121),msg121=el('p',nv121),wave121=el('meter',nv121)
+ link121.style.overflowWrap='anywhere';wave121.max=4000
+ let timer121
+ async function voice121(op){
+  try{
+   const r=await exchange62('voice121:'+op)
+   if(r.code){link121.textContent=r.code;return}
+   if(op==='off')link121.textContent=''
+   wave121.value=r.level||0
+   msg121.textContent=r.online?t(['Verbunden','Ich höre zu','Übertragen','Ich denke nach','Bereit','Ich spreche'],['Connected','Listening','Sending','Thinking','Ready','Speaking'])[r.stage]:t('Home Brain nicht verbunden','Home Brain disconnected')
+   if(r.stage)timer121=setTimeout(()=>voice121('state'),450)
+  }catch{msg121.textContent=t('Kopplung, Ruhezeit und Gesichtsanzeige prüfen','Check pairing, quiet hours and face mode')}
+ }
+ for(const [op,de,en] of [['link','Mac koppeln · 30 Minuten','Pair Mac · 30 min'],['state','Verbindung prüfen','Check connection'],['start','Jetzt sprechen','Speak now'],['finish','Fertig gesprochen','Done speaking'],['stop','Stopp','Stop'],['off','Trennen und Mikrofon aus','Disconnect and mute']]){
+  el('button',nv121,t(de,en)).onclick=()=>{clearTimeout(timer121);voice121(op)}
+ }
+ const health1111=card(4,t('Touchdiagnose','Touch diagnostics'),t('Seit dem Start · Nach einer Geste erneut abrufen.','Since startup · Refresh after a gesture.'))
+ const read1111=el('button',health1111,t('Touch prüfen','Check touch'))
+ const result1111=el('p',health1111);result1111.setAttribute('role','status')
+ read1111.onclick=async()=>{
+  try{
+   const r=await exchange62('touch1111')
+   result1111.textContent=[r.ready?t('Sensor bereit','Sensor ready'):t('Sensor fehlt','Sensor missing'),r.wait?t('Display loslassen','Release display'):'',r.away?t('Abwesend','Away'):'',r.mail?t('Post vorhanden','Mail present'):'',r.blocked?t('Ton hängt','Audio stalled'):'',...t(['Kontakte','Streicheln','Kitzeln','Sensor-Neustarts','Busfehler in Folge','Audiostopps','Seite'],['Contacts','Strokes','Tickles','Panel resets','Consecutive errors','Audio stops','Page']).map((v,i)=>v+' '+r[['contacts','stroke','tickle','reset','faults','audio','page'][i]])].filter(Boolean).join(' · ')
+  }catch{result1111.textContent=t('Verbindung und Kopplung prüfen','Check connection and pairing')}
+ }
+ const diag=card(4,t('Health Monitor · 12.1.0','Health Monitor · 12.1.0'),t('Lokale Messwerte seit dem Start. Die letzte Phase ist ein Hinweis auf den Zeitpunkt, keine Fehlerursache.','Local readings since startup. The last phase indicates timing only.'))
  const badge82=el('strong',diag,t('Noch keine Messung','Awaiting data'))
  badge82.style.cssText='display:block;margin:12px 0;font-size:18px'
  const progress82=el('progress',diag)
@@ -904,7 +1008,7 @@ function wave100(parent,t){
    const resetName=n=>n===4?t('Programmabsturz','Panic'):n===9?t('Spannungseinbruch','Brownout'):[5,6,7].includes(n)?t('Zeitüberschreitung','Watchdog'):String(n)
    metric(t('Fehlerstarts seit RTC-Reset','Fault boots since RTC reset'),count)
    if(count)metric(t('Letzter Fehler','Last fault'),resetName(reason)+' · '+phases[stage]+' · '+seconds+' s')
-   snapshot82={version:'11.1.0-rc1',source:'M02',uptimeSeconds:a[0],freeBytes:a[6],minFreeBytes:a[7],largestBlock:a[8],psramFreeBytes:a[10],lowPS,windows,elapsedSeconds:elapsed,flags,verdict,faults:count,lastFault:{reason,stage,seconds},touchResets:a[15],wifiDrops:a[16],maxLoopMs:a[19]}
+   snapshot82={version:'12.1.0',source:'M02',uptimeSeconds:a[0],freeBytes:a[6],minFreeBytes:a[7],largestBlock:a[8],psramFreeBytes:a[10],lowPS,windows,elapsedSeconds:elapsed,flags,verdict,faults:count,lastFault:{reason,stage,seconds},touchResets:a[15],wifiDrops:a[16],maxLoopMs:a[19]}
    save82.disabled=false
   }catch{stop82();save82.disabled=true;badge82.textContent=t('⚪ Keine aktuellen Daten','⚪ No current data');result.textContent=t('Abruf fehlgeschlagen. Verbindung und Kopplung prüfen.','Read failed. Check connection and pairing.')}
   finally{refresh.disabled=false}

@@ -1,4 +1,4 @@
-# Nookik OS 11.1.0-rc2
+# Nookik OS 12.1.0
 
 [Skill standard and migration guide](docs/nss/README.md) · NSS 1.0 RC
 

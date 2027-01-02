@@ -56,6 +56,10 @@ std::atomic<bool> englishVoice{false};
 #include "Profiles61.h"
 #include "Diagnostics802.h"
 namespace Mic84 {bool mute90(int,int);void badge90();void disable90();}
+#include "Stability1111.h"
+Stability1111::Watch watch1111;
+Stability1111::Touch touch1111;
+std::atomic<uint32_t> pulse1111{0};
 #include "TouchMenu.h"
 #include "FeelingTiles39.h"
 #include "EnvironmentM02.h"
@@ -63,6 +67,7 @@ namespace Mic84 {bool mute90(int,int);void badge90();void disable90();}
 #include "Profiles61UI.h"
 #include "Control85.h"
 #define NK_CONTROL85
+#include "Stream121.h"
 #include "Mic84.h"
 #include "LocalStudio111.h"
 #include "NssM02.h"
@@ -72,6 +77,7 @@ namespace Mic84 {bool mute90(int,int);void badge90();void disable90();}
 #include "EmotionalTick95.h"
 #include "ExtensionConfig.h"
 #include "RecoveryM02.h"
+#include "ShouldersM02.h"
 
 #include "Okay89.h"
 void play(void *) {
@@ -81,7 +87,7 @@ void play(void *) {
     ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
     bool complete = true;
     bool stopped = false;
-    ++audioRuns;
+    ++pulse1111; ++audioRuns;
     int gain = 0;
     const bool notice=NoticeVoice::active.load();
     NoticeVoice::Decoder decoder;
@@ -105,6 +111,7 @@ void play(void *) {
     if(clip==91||clip==92)total=11200;
     if(clip==94)total=UI::Family94::count/2;
     if(clip==89)total=8960;
+    if(clip==121)total=Stream121::samples.load();
     for (size_t offset = 0; offset < total; offset += frames) {
       size_t n = min(frames, total - offset);
       int v = volumePct.load()*gain54/100;
@@ -112,7 +119,7 @@ void play(void *) {
       if (stopVoice.load()) {target=0; stopped=true;}
       for (size_t i = 0; i < n; i++) {
         int g = gain + (target - gain) * int(i + 1) / int(n);
-        mono[i]=clip==94?UI::Family94::pcm[offset+i]:(clip==91||clip==92)?Care91::hello(offset+i,clip==92):clip==89?Okay89::sample(offset+i):family?reinterpret_cast<const int16_t*>(Family33::buffer+8)[offset+i]:(clip||expressive)?samples[offset+i]:notice?decoder.next():int16_t(hello[offset+i]);
+        mono[i]=clip==121?Stream121::pcm[offset+i]:clip==94?UI::Family94::pcm[offset+i]:(clip==91||clip==92)?Care91::hello(offset+i,clip==92):clip==89?Okay89::sample(offset+i):family?reinterpret_cast<const int16_t*>(Family33::buffer+8)[offset+i]:(clip||expressive)?samples[offset+i]:notice?decoder.next():int16_t(hello[offset+i]);
         stereo[2 * i] = stereo[2 * i + 1] = mono[i] * g / 10000;
       }
       gain = target;
@@ -123,6 +130,7 @@ void play(void *) {
         break;
       }
       if (stopped) break;
+      ++pulse1111;
       speech = int(1000 * Face::level(mono, n));
     }
     memset(stereo,0,sizeof stereo);
@@ -224,6 +232,7 @@ void setup() {
   ready = true;
 }
 void loop() {
+  ShouldersM02::tick(Rescue804::safe || Net::ota || !ready);
   if(Rescue804::safe){Mic84::stop();Rescue804::tick();return;}
   if (!ready) {
     delay(500);
@@ -236,6 +245,9 @@ void loop() {
   Diag802::sample(now,Net::online);
   if (Serial.available()) {
     int key = Serial.read();
+#if defined(NOOKIK_SG90_BENCH) && NOOKIK_SG90_BENCH && ARDUINO_USB_CDC_ON_BOOT
+    if(key=='!'){ShouldersM02::command(!Net::ota && !page);return;}
+#endif
     if (key == 'd') {
       repaint = page != 0;
       face.turns = (face.turns + 1) % 4;
@@ -344,9 +356,13 @@ void loop() {
     Personality63::set(traits);
    Evo75::boot();init61=true;}
   Diag802::rtc.stage=5;
+  if(watch1111.check(millis(),speech.load()>=0,pulse1111.load())){
+    stopVoice=true;audioError=true;
+  }
   menuLoop(millis());
   Diag802::rtc.stage=6;
   LocalStudio111::sync();
+  Mic84::service121();
   Mic84::service90();
   Mic84::tick();
   Companion::tick();
@@ -409,10 +425,11 @@ void loop() {
   bool sleep52=Control85::nap||(!Control85::showTime&&displayCycle.enabled&&(scheduled52||Living51::sleeping(now-UI::activity,12,life51,LocalBehavior::present,em51.energy)));
   if(sleep52&&page==18&&UI::Play::automatic)UI::Play::close(false);
   if(demo51||sleep52){displayCycle.running=false;displayCycle.phase=0;displayCycle.clockPhase=false;}
-  if(page||sleep52||demo51||scheduled52)UI::InitiativeUI54::kind=0;
+  if(Stream121::stage!=0||page||sleep52||demo51||scheduled52)UI::InitiativeUI54::kind=0;
   if(page||sleep52||demo51||scheduled52||speech.load()>=0||greetingPending||Net::ota||now-UI::activity<90000u)Life58::cancel();
   if(UI::InitiativeUI54::kind||Life58::active>=0)displayCycle.started=now;
   bool clockNow=!(UI::Emotional95::rating&&int32_t(UI::Emotional95::until-now)>0)&&!demo51&&!sleep52&&displayCycle.showClock(now,(!page||(page==34&&UI::News35::passive)||(page==18&&UI::Play::automatic)||(page==23&&MiniSkills::passive)) && speech.load()<0 && !greetingPending,ClockFace::enabled);
+  if(Stream121::stage!=0){clockNow=false;displayCycle.running=false;displayCycle.phase=0;displayCycle.clockPhase=false;}
   if(Control85::active&&!Mic84::auto90){clockNow=false;displayCycle.running=false;displayCycle.phase=0;displayCycle.clockPhase=false;}
   if(Control85::showTime&&!scheduled52){clockNow=true;displayCycle.running=false;}
   if(page==23&&MiniSkills::passive&&(!displayCycle.running||displayCycle.phase<5)){
@@ -445,8 +462,8 @@ void loop() {
   wasBubble=bubble;
   if(bubble)moment=true;
   if(mood||moment)clockNow=false;
-  bool weatherNow=!page&&touchOK && !mood && !moment && displayCycle.weatherPhase();
-  bool feelingsNow=!page&&touchOK && !mood && !moment && displayCycle.feelingsPhase();
+  bool weatherNow=!Stream121::stage&&!page&&touchOK && !mood && !moment && displayCycle.weatherPhase();
+  bool feelingsNow=!Stream121::stage&&!page&&touchOK && !mood && !moment && displayCycle.feelingsPhase();
   NssM02::observe(clockNow,weatherNow,feelingsNow,mood||sleep52||page==35||page==91||page==93||page==94||page==98);
   if(clockNow||weatherNow||feelingsNow||page){simulatedArms59.stop();face.body.clear();}
   if(Control85::toast88){
@@ -475,7 +492,8 @@ void loop() {
         if(!Inbox::icon)UI::heart(213,397);
       }else UI::weatherView(now,true);
       Mic84::badge90();
-    if(Inbox::icon)Inbox::envelope();
+    if(Stream121::stage!=0)Mic84::draw121(now);
+    else if(Inbox::icon)Inbox::envelope();
       panel.flush();
       lastDraw=now;
     }
@@ -489,7 +507,7 @@ void loop() {
   int level = speech.load();
   const bool empathetic95=UI::Emotional95::rating&&int32_t(UI::Emotional95::until-now)>0&&!sleep52&&!scheduled52&&!mood&&!moment&&!LocalBehavior::care.quiet;
   const int currentPose=dialogPose>=0?dialogPose:empathetic95?EC95::pose(UI::Emotional95::rating):LocalBehavior::emotion.expression(LocalBehavior::present);
-  bool busy51=dialogPose>=0||moment||mood||level>=0||greetingPending||
+  bool busy51=Stream121::stage!=0||dialogPose>=0||moment||mood||level>=0||greetingPending||
       Net::ota||NoticeVoice::active.load()||Family33::playing.load();
   #ifdef NOOKIK_LIVING_GAZE
   busy51=busy51||tracking45;
@@ -578,7 +596,7 @@ void loop() {
     }else UI::label("erhalten",233,401,20,UI::white);
     UI::label(SocialMood::family32?"Sonst: OK":"Antippen",233,429,20,UI::mint,175);
     panel.flush();
-  }else if(Mic84::config90.enabled||Mic84::on||preview60||Inbox::icon||bubble||I54::kind||Life58::active>=0){
+  }else if(Stream121::stage!=0||Mic84::config90.enabled||Mic84::on||preview60||Inbox::icon||bubble||I54::kind||Life58::active>=0){
     unsigned turns=face.turns;
     face.turns=0;
     face.frame(now,level<0?-1:level*.001f,currentPose);
@@ -587,8 +605,9 @@ void loop() {
     panel.fillScreen(0);
     panel.draw16bitRGBBitmap(33,50,face.buf,400,300);
     Mic84::badge90();
-    if(Inbox::icon)Inbox::envelope();
-    if(preview60){
+    if(Stream121::stage!=0)Mic84::draw121(now);
+    else if(Inbox::icon)Inbox::envelope();
+    if(!Stream121::stage&&preview60){
       const char* de[]={"","Nicken","Anschmiegen","Lachen","Winken","Zuhören","Strecken"};
       const char* en[]={"","Nod","Lean in","Laugh","Wave","Listen","Stretch"};
       unsigned elapsed=now-face.body.started;

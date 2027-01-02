@@ -21,7 +21,7 @@ esp_err_t home(httpd_req_t* r){
   httpd_resp_set_hdr(r,"Cache-Control","no-store");
   httpd_resp_set_hdr(r,"X-Frame-Options","DENY");
   char policy[320];
-  snprintf(policy,sizeof policy,"default-src 'none'; script-src 'sha256-%s'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",englishVoice?webENHash:webUIHash);
+  snprintf(policy,sizeof policy,"default-src 'none'; script-src 'sha256-%s'; style-src 'unsafe-inline'; connect-src 'self' http://127.0.0.1:18920; img-src data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",englishVoice?webENHash:webUIHash);
   httpd_resp_set_hdr(r,"Content-Security-Policy",policy);
   httpd_resp_set_hdr(r,"Referrer-Policy","no-referrer");
   httpd_resp_set_hdr(r,"X-Content-Type-Options","nosniff");
@@ -60,10 +60,11 @@ bool start(){
   cfg.httpd.recv_wait_timeout=4;
   cfg.httpd.send_wait_timeout=4;
   if(httpd_ssl_start(&server,&cfg)!=ESP_OK)return false;
-  httpd_uri_t root={}, endpoint={};
+  httpd_uri_t root={}, endpoint={}, voice={};
+  voice.uri="/voice121";voice.method=HTTP_POST;voice.handler=Stream121::api;
   root.uri="/";root.method=HTTP_GET;root.handler=home;
   endpoint.uri="/v1";endpoint.method=HTTP_POST;endpoint.handler=api;
-  if(httpd_register_uri_handler(server,&root)!=ESP_OK || httpd_register_uri_handler(server,&endpoint)!=ESP_OK){
+  if(httpd_register_uri_handler(server,&voice)!=ESP_OK || httpd_register_uri_handler(server,&root)!=ESP_OK || httpd_register_uri_handler(server,&endpoint)!=ESP_OK){
     httpd_ssl_stop(server);return false;
   }
   if(storageOK && prefs.isKey("phone"))prefs.remove("phone");
@@ -94,6 +95,30 @@ int run(const Request& q,char* out){
   }
   if(!strncmp(c,"robot1:",7))return request64(c+7,q.auth,out);
   if(!token[0]||strlen(q.auth)!=32||memcmp(token,q.auth,32))return 401;
+  if(!strncmp(c,"voice121:",9)){
+    const char* op=c+9;
+    if(!strcmp(op,"off")){Mic84::disable90();}
+    else if(Profiles61::current.paused()||Profiles61::current.id==1||Net::ota)return 409;
+    else if(!strcmp(op,"link"))return Stream121::link(out);
+    else if(!strcmp(op,"start")){
+      if(page||Mic84::busy()||(Mic84::on&&!Mic84::auto90)||!Control85::load86()||!Stream121::begin(millis()))return 409;
+      Mic84::auto90=true;Mic84::start();
+      if(!Mic84::on){Mic84::auto90=false;return 409;}
+      Control85::cal87={};Control85::engine->reset(-1);Control85::active=true;
+    }else if(!strcmp(op,"finish")&&Stream121::stage==Stream121::Record){Stream121::finish();Mic84::stop();}
+    else if(!strcmp(op,"stop")){Stream121::Guard g;if(!g.ok)return 409;Stream121::reset();Mic84::stop();}
+    else if(strcmp(op,"state"))return 400;
+    snprintf(out,320,"{\"online\":%d,\"stage\":%d,\"level\":%u}",int(Stream121::live(millis())),Stream121::stage.load(),Mic84::meter.level);return 200;
+  }
+  if(!strcmp(c,"brain120")){
+    if(Profiles61::current.paused()||Profiles61::current.id==1||Net::ota)return 403;
+    int e[6];LocalBehavior::readFeelings(e);
+    const auto v=Personality63::values();
+    snprintf(out,320,"{\"allowed\":true,\"traits\":[%d,%d,%d,%d,%d,%d,%d,%d],\"feelings\":[%d,%d,%d,%d,%d,%d]}",v[0],v[1],v[2],v[3],v[4],v[5],v[6],v[7],e[0],e[1],e[2],e[3],e[4],e[5]);return 200;
+  }
+  if(!strcmp(c,"touch1111")){
+    snprintf(out,320,"{\"ready\":%d,\"contacts\":%u,\"stroke\":%u,\"tickle\":%u,\"reset\":%u,\"faults\":%u,\"audio\":%u,\"blocked\":%d,\"mail\":%d,\"away\":%d,\"page\":%d,\"wait\":%d}",int(touchOK),unsigned(touch1111.contacts),unsigned(touch1111.strokes),unsigned(touch1111.tickles),touchResets,busFaults,unsigned(watch1111.stalls),int(watch1111.stuck),int(Inbox::icon),int(!LocalBehavior::present),page,int(touch1111.release));return 200;
+  }
   if(!strncmp(c,"studio:",7))return LocalStudio111::request(c+7,out);
   if(!strncmp(c,"nss:",4))return NssM02::status(c+4,out);
   if(!strncmp(c,"sf98:",5))return UI::Help98::request(c+5,out);
