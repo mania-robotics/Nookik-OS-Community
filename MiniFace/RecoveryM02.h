@@ -21,13 +21,13 @@ void boot(){
 }
 void rescue(){
  safe=true;
- Serial.println("Nookik Recovery 12.1.0 - hold screen 2s or send R");
+ Serial.println("Nookik Recovery 12.1.3 - hold screen 2s or send R");
  if(!hasScreen)return;
  screen.fillScreen(0x0843);
  if(!hasPanel)return;
  screen.setBrightness(130);
  panel.fillScreen(UI::bg);
- UI::label("Nookik 12.1.0",233,105,20,UI::mint);
+ UI::label("Nookik 12.1.3",233,105,20,UI::mint);
  UI::label(englishVoice?"Safe mode":"Sicherer Modus",233,165,28);
  UI::label(String("Reset ")+int(esp_reset_reason())+" / "+int(Diag802::previous),233,217);
  UI::label(englishVoice?"Hold for 2 seconds":"2 Sekunden halten",233,285);

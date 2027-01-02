@@ -77,7 +77,6 @@ std::atomic<uint32_t> pulse1111{0};
 #include "EmotionalTick95.h"
 #include "ExtensionConfig.h"
 #include "RecoveryM02.h"
-#include "ShouldersM02.h"
 
 #include "Okay89.h"
 void play(void *) {
@@ -232,7 +231,6 @@ void setup() {
   ready = true;
 }
 void loop() {
-  ShouldersM02::tick(Rescue804::safe || Net::ota || !ready);
   if(Rescue804::safe){Mic84::stop();Rescue804::tick();return;}
   if (!ready) {
     delay(500);
@@ -245,9 +243,6 @@ void loop() {
   Diag802::sample(now,Net::online);
   if (Serial.available()) {
     int key = Serial.read();
-#if defined(NOOKIK_SG90_BENCH) && NOOKIK_SG90_BENCH && ARDUINO_USB_CDC_ON_BOOT
-    if(key=='!'){ShouldersM02::command(!Net::ota && !page);return;}
-#endif
     if (key == 'd') {
       repaint = page != 0;
       face.turns = (face.turns + 1) % 4;

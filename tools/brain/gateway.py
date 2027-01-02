@@ -25,6 +25,7 @@ BASE = "http://" + HOST
 ORIGINS = {BASE, "https://nookik.local", "http://127.0.0.1:18921"}
 CODE = secrets.token_urlsafe(12)
 LOCK = threading.Lock()
+PROBE_LOCK = threading.Lock()
 HISTORY = {}
 LIMIT = max(0, min(10000, int(os.getenv("NOOKIK_CENTS", "0"))))
 LEDGER = Path.home() / ".nookik-home-brain"
@@ -260,7 +261,12 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
         except (ValueError, TypeError):
             return self.reply(400, {})
-        if not LOCK.acquire(timeout=5):
+        # A local tone test must remain usable during a cold Whisper start.
+        independent = (
+            self.path == "/voice121" and origin == BASE and d.get("op") in ("probe", "status")
+        )
+        guard = PROBE_LOCK if independent else LOCK
+        if not guard.acquire(timeout=0 if independent else 5):
             return self.reply(429, {})
         try:
             try:
@@ -272,7 +278,7 @@ class Handler(BaseHTTPRequestHandler):
             except Exception:
                 result = (503, {})
         finally:
-            LOCK.release()
+            guard.release()
         self.reply(*result)
 
 

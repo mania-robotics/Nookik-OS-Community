@@ -2,7 +2,7 @@
 globalThis.voice121=function({add,box,choice,t,request,local,code,mode,share,context,line,session,send}){
  const section=add('section')
  section.style.cssText+=';border-top:1px solid #47737c;padding-top:12px'
- add('strong','Natural Voice · 12.1.1',section)
+ add('strong','Natural Voice · 12.1.3',section)
  add('p',t('Nur lokal · Whisper auf dem Mac. Maximal 12 Sekunden pro Frage.','Local only · Whisper on Mac. Up to 12 seconds per question.'),section)
  const wake=choice(t('Nach angelerntem Aktivierungswort frei sprechen','Free chat after trained wake phrase'))
  if(local)wake.parentNode.remove()
@@ -151,17 +151,74 @@ globalThis.voice121=function({add,box,choice,t,request,local,code,mode,share,con
     const source=unit.ac.createBufferSource()
     source.buffer=buffer;source.connect(unit.ac.destination);source.onended=done;source.start()
     result.textContent=t('Mac-Audio erzeugt · ','Mac audio generated · ')+r.ms+t(' ms. Hörst du den Testsatz?',' ms. Can you hear the test phrase?')
-   }catch{if(probe===unit){result.textContent=t('Hörtest fehlgeschlagen','Voice test failed');resetProbe()}}
+   }catch(error){
+    if(probe===unit){
+     result.textContent=error.message==='429'?t('Sprachdienst beschäftigt. Kurz warten und erneut testen.','Voice service busy. Retry shortly.'):t('Hörtest fehlgeschlagen. Home Brain und Safari-Audio prüfen.','Test failed. Check Home Brain and Safari audio.')
+     resetProbe()
+    }
+   }
   }
   window.addEventListener('pagehide',resetProbe)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)resetProbe()})
   box.addEventListener('toggle',()=>{if(!box.open)resetProbe()})
   const token=add('input','',section);token.type='password';token.autocomplete='off';token.placeholder=t('Sprachcode aus nookik.local','Voice code from nookik.local')
+  const address=add('input','',section)
+  address.placeholder=t('Optional · lokale IP des Mini','Optional · Mini LAN IP')
+  address.setAttribute('aria-label',address.placeholder)
+  address.autocomplete='off'
+  token.setAttribute('aria-label',token.placeholder)
+  token.autocapitalize='none';token.spellcheck=false
   const status=add('p','',section)
-  const poll=async op=>{try{const r=await call(op,{code:token.value.trim()});token.value='';status.textContent='Mini · '+(r.state==='voice-error'?t('Sprachdialog fehlgeschlagen. Mikrofon und Mac-Stimme prüfen.','Voice failed. Check microphone and Mac voice.'):r.state)}catch{status.textContent=t('Code und Zertifikat prüfen','Check code and certificate')}}
+  status.setAttribute('role','status')
+  const labels={
+   connecting:['Verbindung wird aufgebaut …','Connecting …'],
+   ready:['Verbunden · bereit','Connected · ready'],
+   off:['Nicht verbunden','Disconnected'],
+   listening:['Ich höre zu','Listening'],sending:['Übertrage Sprache','Sending speech'],
+   thinking:['Ich denke nach','Thinking'],playing:['Ich spreche','Speaking'],
+   pair:['Code ungültig oder abgelaufen. Neu koppeln.','Invalid or expired code. Pair again.'],
+   expired:['30 Minuten vorbei. Neu koppeln.','Session expired. Pair again.'],
+   certificate:['Gerätezertifikat passt nicht zum Build.','Certificate does not match the device build.'],
+   dns:['nookik.local nicht gefunden. Lokale IP eintragen und erneut verbinden.','Name not found. Enter the local IP and reconnect.'],
+   timeout:['Keine Antwort. WLAN prüfen oder lokale IP eintragen.','No reply. Check Wi-Fi or enter the local IP.'],
+   protocol:['Sprachschnittstelle fehlt. Firmware prüfen.','Voice endpoint missing. Check firmware.'],
+   tls:['Gesicherte Verbindung fehlgeschlagen.','Secure connection failed.'],
+   unreachable:['Nicht erreichbar. WLAN und Geräteadresse prüfen.','Unreachable. Check Wi-Fi and device address.'],
+   'voice-error':['Sprachdialog fehlgeschlagen. Mikrofon und Stimme prüfen.','Check microphone and voice.']
+  }
+  let refresh,serial=0
+  async function poll(op){
+   clearTimeout(refresh)
+   const id=++serial
+   const linking=op==='link'
+   const value=token.value.trim().toLowerCase()
+   if(linking&&!/^[a-f0-9]{32}$/.test(value)){
+    status.textContent=t('Bitte den vollständigen 32-stelligen Sprachcode einfügen.','Paste the complete 32-character voice code.');return
+   }
+   if(linking)status.textContent=t(...labels.connecting)
+   try{
+    const r=await call(op,linking?{code:value,address:address.value.trim()}:{})
+    if(id!==serial)return
+    if(!r.pairing1213){
+     status.textContent=t('Bitte Home Brain im Terminal mit Ctrl+C beenden und neu starten.','Stop Home Brain with Ctrl+C in Terminal and restart it.');return
+    }
+    if(linking)token.value=''
+    status.textContent='Mini · '+t(...(labels[r.state]||labels.unreachable))
+   }catch(e){
+    if(id!==serial)return
+    status.textContent=e.message==='422'?t('Nur eine lokale IPv4-Adresse ohne https:// eingeben.','Enter a private IPv4 address without https://.'):e.message==='429'?t('Home Brain beschäftigt …','Home Brain busy …'):e.message==='409'?t('Gerätezertifikat fehlt.','Missing device certificate.'):t('Home Brain nicht erreichbar.','Home Brain unavailable.')
+    if(e.message!=='429')return
+   }
+   if(!document.hidden&&box.open)refresh=setTimeout(()=>poll('status'),1600)
+  }
   b('Mini verbinden','Connect Mini').onclick=()=>poll('link')
   b('Mini trennen','Disconnect Mini').onclick=()=>poll('unlink')
   b('Verbindung prüfen','Check connection').onclick=()=>poll('status')
+  const update=()=>{clearTimeout(refresh);if(box.open&&!document.hidden)poll('status')}
+  box.addEventListener('toggle',update)
+  document.addEventListener('visibilitychange',update)
+  update()
+
  }
  return close
 }

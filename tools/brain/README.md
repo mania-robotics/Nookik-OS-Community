@@ -1,3 +1,7 @@
+## Pairing 12.1.3
+
+Restart the local gateway after updating. Pair in the Mini settings and copy the 32-character voice code into Home Brain. The code is valid for 30 minutes. If mDNS is unavailable, supply the Mini's private IPv4 address. HTTPS still checks nookik.local. Put only your own public device certificates in the runtime trust/mini.pem file under Release121 or Release1213. Each certificate has a separate trust context. Rebuilds can issue a new device identity. Never distribute device keys.
+
 # Natural Voice 12.1
 
 Install numpy and faster-whisper in the gateway environment. Set NOOKIK_BUILD to an absolute private runtime folder containing whisper121/ (local multilingual CTranslate2 Whisper Base including tokenizer), Release121/trust/mini.pem (only trusted public device certificates from your own build for nookik.local), and Release121/Voice121 (compile with swiftc Voice121.swift -o "$NOOKIK_BUILD/Release121/Voice121" on macOS). Keep keys outside the repository. Runtime, models, certificates and Apple voices are excluded. Test system speech before relying on playback.

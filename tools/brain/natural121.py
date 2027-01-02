@@ -4,9 +4,11 @@
 import base64
 import concurrent.futures
 import http.client
+import ipaddress
 import os
 import re
 import secrets
+import socket
 import ssl
 import subprocess
 import tempfile
@@ -125,11 +127,44 @@ def dialogue(run, pcm, lang, sid, origin, ctx=None):
     return result, voice
 
 
-def bridge(stop, token, run, lock):
+def contexts():
+    # Self-signed Mini certificates have identical names. Never merge trust stores.
+    roots = [RELEASE / "trust" / "mini.pem", BUILD / "Release1213" / "trust" / "mini.pem"]
+    pem = "".join(f.read_text() for f in roots if f.is_file())
+    certs = re.findall(r"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", pem, re.S)
+    if not certs:
+        raise ValueError("missing device certificate")
+    return [ssl.create_default_context(cadata=cert) for cert in dict.fromkeys(certs)]
+
+
+def local_address(value):
+    if not isinstance(value, str):
+        raise ValueError
+    if not value.strip():
+        return ""
+    ip = ipaddress.IPv4Address(value.strip())
+    if not any(
+        ip in ipaddress.ip_network(net) for net in ("192.168.0.0/16", "10.0.0.0/8", "172.16.0.0/12")
+    ):
+        raise ValueError
+    return str(ip)
+
+
+def connection(ctx, address):
+    conn = http.client.HTTPSConnection("nookik.local", 443, context=ctx, timeout=4)
+    if address:
+        # Keep hostname verification, SNI and Host intact when bypassing mDNS.
+        with socket.create_connection((address, 443), timeout=4) as raw:
+            conn.sock = ctx.wrap_socket(raw, server_hostname="nookik.local")
+    return conn
+
+
+def bridge(stop, token, run, lock, address="", stores=None):
     global STATE
     session = secrets.token_hex(16)
-    ctx = ssl.create_default_context(cafile=str(RELEASE / "trust" / "mini.pem"))
-    ctx.check_hostname = True
+    stores = stores or contexts()
+    current = 0
+    failures = 0
     turn = None
     data = bytearray()
     deadline = time.monotonic() + 1800
@@ -141,7 +176,7 @@ def bridge(stop, token, run, lock):
     while not stop.is_set() and time.monotonic() < deadline:
         try:
             if conn is None:
-                conn = http.client.HTTPSConnection("nookik.local", 443, context=ctx, timeout=3)
+                conn = connection(stores[current], address)
             block = audio[sent : sent + 8192]
             final = "1" if block and sent + len(block) == len(audio) else flag
             conn.request(
@@ -151,6 +186,9 @@ def bridge(stop, token, run, lock):
                 {"X-Voice": token, "X-Turn": str(turn or 0), "X-End": final},
             )
             r = conn.getresponse()
+            if stop.is_set():
+                break
+            failures = 0
             if r.status == 401:
                 STATE = "pair"
                 break
@@ -197,11 +235,29 @@ def bridge(stop, token, run, lock):
                     flag = "2"
                     STATE = "voice-error"
             stop.wait(0.01 if phase == 2 or sent < len(audio) else 0.08 if phase else 0.45)
-        except Exception:
+        except Exception as exc:
             if conn:
                 conn.close()
             conn = None
-            STATE = "unreachable"
+            if stop.is_set():
+                break
+            if isinstance(exc, ssl.SSLCertVerificationError):
+                failures += 1
+                if failures >= len(stores):
+                    STATE = "certificate"
+                    break
+                current = (current + 1) % len(stores)
+                continue
+            if isinstance(exc, socket.gaierror):
+                STATE = "dns"
+            elif isinstance(exc, ssl.SSLError):
+                STATE = "tls"
+            elif isinstance(exc, (ValueError, AttributeError)):
+                STATE = "protocol"
+            elif isinstance(exc, TimeoutError):
+                STATE = "timeout"
+            else:
+                STATE = "unreachable"
             data.clear()
             audio = b""
             future = None
@@ -209,7 +265,7 @@ def bridge(stop, token, run, lock):
             stop.wait(1)
     if conn:
         conn.close()
-    if not stop.is_set() and STATE != "pair":
+    if not stop.is_set() and STATE not in ("pair", "certificate"):
         STATE = "expired"
 
 
@@ -220,7 +276,11 @@ def dispatch(run, lock, d, origin, local):
         if not local:
             return 403, {}
         lang = "en" if d.get("lang") == "en" else "de"
-        phrase = "Hello, I am Nookik. Can you hear me?" if lang == "en" else "Hallo, ich bin Nookik. Hörst du mich?"
+        phrase = (
+            "Hello, I am Nookik. Can you hear me?"
+            if lang == "en"
+            else "Hallo, ich bin Nookik. Hörst du mich?"
+        )
         try:
             pcm = speak(phrase, lang)
         except (OSError, ValueError, EOFError, subprocess.SubprocessError, wave.Error):
@@ -233,18 +293,26 @@ def dispatch(run, lock, d, origin, local):
             code = d.get("code", "")
             if not re.fullmatch("[a-f0-9]{32}", code):
                 return 400, {}
-            if not (RELEASE / "trust" / "mini.pem").is_file():
+            try:
+                address = local_address(d.get("address", ""))
+            except ValueError:
+                return 422, {}
+            try:
+                stores = contexts()
+            except (OSError, ValueError):
                 return 409, {}
             if BRIDGE:
                 BRIDGE.set()
             BRIDGE = threading.Event()
             STATE = "connecting"
-            threading.Thread(target=bridge, args=(BRIDGE, code, run, lock), daemon=True).start()
+            threading.Thread(
+                target=bridge, args=(BRIDGE, code, run, lock, address, stores), daemon=True
+            ).start()
         if op == "unlink":
             if BRIDGE:
                 BRIDGE.set()
             STATE = "off"
-        return 200, {"state": STATE}
+        return 200, {"state": STATE, "pairing1213": True}
     sid = d.get("session", "")
     if not isinstance(sid, str) or not re.fullmatch("[a-zA-Z0-9-]{24,64}", sid):
         return 400, {}

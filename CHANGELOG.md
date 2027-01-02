@@ -1,3 +1,7 @@
+# 12.1.3 · Mini pairing · 2027-01-02
+
+Copy field, live status and separate device certificate stores. See tools/brain/README.md.
+
 # 12.1.0 · Natural Voice · 2027-01-02
 
 Local Whisper, spoken replies and temporary Mini pairing. Device acceptance pending. See tools/brain/README.md.

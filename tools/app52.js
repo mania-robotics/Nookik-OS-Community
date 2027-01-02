@@ -915,15 +915,42 @@ function wave100(parent,t){
   if(!r.allowed)throw Error('403')
   return {traits:r.traits,feelings:r.feelings}
  })
- const nv121=card(4,'Natural Voice · 12.1',t('Am Mac den Code eingeben. Für „Hey Nookik“ das Aktivierungswort anlernen und den Dauerbetrieb einschalten. Alternativ direkt aufnehmen.','Enter code on Mac. Train the wake word and enable listening or start manually.'))
- const link121=el('code',nv121),msg121=el('p',nv121),wave121=el('meter',nv121)
- link121.style.overflowWrap='anywhere';wave121.max=4000
+ const nv121=card(4,'Natural Voice · 12.1.3',t('Am Mac den Code eingeben. Für „Hey Nookik“ das Aktivierungswort anlernen und den Dauerbetrieb einschalten. Alternativ direkt aufnehmen.','Enter code on Mac. Train the wake word and enable listening or start manually.'))
+ const panel121=el('div',nv121)
+ panel121.style.cssText='display:none;padding:14px;border:1px solid #488787;border-radius:16px;margin:12px 0'
+ const label121=el('label',panel121,t('Sprachcode für den Mac','Voice code for Mac'))
+ const link121=el('input',panel121)
+ label121.htmlFor=link121.id='miniVoiceCode121'
+ link121.readOnly=true;link121.autocomplete='off';link121.spellcheck=false
+ link121.style.cssText='box-sizing:border-box;width:100%;font:16px monospace;user-select:text;-webkit-user-select:text;margin:10px 0'
+ function select121(){link121.focus();link121.select();link121.setSelectionRange(0,link121.value.length)}
+ link121.onclick=select121
+ const copy121=el('button',panel121,t('Code kopieren','Copy code'))
+ copy121.type='button';copy121.style.width='100%'
+ const info121=el('p',panel121)
+ info121.setAttribute('role','status')
+ let expiry121
+ function clear121(){clearTimeout(expiry121);link121.value='';panel121.style.display='none';info121.textContent=''}
+ window.addEventListener('pagehide',clear121)
+ copy121.onclick=async()=>{
+  if(!link121.value)return
+  let ok=false
+  try{await navigator.clipboard.writeText(link121.value);ok=true}
+  catch{select121();try{ok=document.execCommand('copy')}catch{}}
+  info121.textContent=ok?t('Kopiert. Im Home Brain einfügen.','Copied. Paste into Home Brain.'):t('Code markiert. Zum Kopieren gedrückt halten.','Code selected. Press and hold to copy.')
+ }
+ const msg121=el('p',nv121),wave121=el('meter',nv121)
+ wave121.max=4000
  let timer121
  async function voice121(op){
   try{
    const r=await exchange62('voice121:'+op)
-   if(r.code){link121.textContent=r.code;return}
-   if(op==='off')link121.textContent=''
+   if(r.code){
+    clear121();link121.value=r.code;panel121.style.display='block'
+    info121.textContent=t('30 Minuten gültig. Nur im Home Brain eingeben.','Valid for 30 minutes. Use only in Home Brain.')
+    expiry121=setTimeout(clear121,1800000);msg121.textContent='';return
+   }
+   if(op==='off'||r.online)clear121()
    wave121.value=r.level||0
    msg121.textContent=r.online?t(['Verbunden','Ich höre zu','Übertragen','Ich denke nach','Bereit','Ich spreche'],['Connected','Listening','Sending','Thinking','Ready','Speaking'])[r.stage]:t('Home Brain nicht verbunden','Home Brain disconnected')
    if(r.stage)timer121=setTimeout(()=>voice121('state'),450)
